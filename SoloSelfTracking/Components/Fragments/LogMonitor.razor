@@ -57,7 +57,6 @@
             Client.txt monitor
     </button>
 </div>
-<script src="js/notifications.js"></script>
 
 @code {
     private const string StorageKey = "terminal-file-path";
@@ -76,7 +75,7 @@
     private Task? _pollingTask;
 
     private bool _enableTpScrollAlarm = false;
-    private readonly int MAX_HIDEOUT_BEFORE_TP_SCROLL_ALARM = 35;
+    private readonly int MAX_HIDEOUT_BEFORE_TP_SCROLL_ALARM = 2;
     private List<string> _detectedHideoutLines = new List<string>();
     private List<string> _detectedDeathLines = new List<string>();
 
@@ -274,6 +273,9 @@
             case "Repository":
             case "Tunnels":
                 result = location;
+                break;
+            case "Eye of the Storm":
+                result = "Sirus";
                 break;
             case "Absence of Patience and Wisdom":
                 result = "Exarch";

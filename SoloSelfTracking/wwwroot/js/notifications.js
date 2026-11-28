@@ -1,21 +1,84 @@
-﻿var warningnotification = new Audio('../audio/545495__ienba__notification.wav')
-var calmingnotification = new Audio('../audio/511437__theojt__relaxing-short-music.mp3')
-var startnotification = new Audio('../audio/495004__evretro__alert-video-game-sound.wav')
-var stopnotification = new Audio('../audio/535840__evretro__8-bit-mini-win-sound-effect.wav')
+﻿var calmingnotification = new Audio('../audio/511437__theojt__relaxing-short-music.mp3')
+
+let strudelInitialization = null;
+
+async function initializeStrudel() {
+    strudelInitialization = window.initStrudel();
+    await strudelInitialization;
+}
+
+async function playStrudelSound(pattern, duration = 2) {
+    try {
+        await initializeStrudel();
+        await window.evaluate(pattern);
+    }
+    catch (error) {
+        console.error("Failed to play Strudel sound:", error);
+    }
+}
+
+
 window.notificationUtilities = {
     warning: async function (text) {
         toastr.warning(text);
-        warningnotification.play();
+        await playStrudelSound(`
+            all(x => x.mask(time.lt(1)))
+            setcps(2)
+
+            $: note("C5 E5 G5")
+              .s("triangle")
+              .attack(0.01)
+              .decay(0.12)
+              .sustain(0)
+              .release(0.12)
+              .gain(0.2)
+        `);
     },
     calm: async function () {
         calmingnotification.play();
     },
     startTimer: async function (text) {
         toastr.info(text);
-        startnotification.play();
+        await playStrudelSound(`
+            all(x => x.mask(time.lt(1)))
+            setcps(3)
+            $: note("C4 Eb4 Gb4 A4 C5")
+              .s("sawtooth")
+              .attack(0.005)
+              .decay(0.12)
+              .sustain(0.1)
+              .release(0.08)
+              .gain(0.2)
+
+            $: note("C2 ~ Gb2 ~")
+              .s("sawtooth")
+              .attack(0.01)
+              .decay(0.3)
+              .sustain(0)
+              .release(0.15)
+              .gain(0.3)
+        `);
     },
     stopTimer: async function (text) {
         toastr.info(text);
-        stopnotification.play();
+        await playStrudelSound(`
+            all(x => x.mask(time.lt(1)))
+            setcps(3)
+            $: note("E5 G5 C6 E6 G6 C7")
+                .s("sawtooth")
+                .attack(0.005)
+                .decay(0.12)
+                .sustain(0)
+                .release(0.08)
+                .gain(0.15)
+
+            $: note("C4 ~ G4 ~ C5 ~")
+                .s("triangle")
+                .attack(0.01)
+                .decay(0.2)
+                .sustain(0)
+                .release(0.1)
+                .gain(0.15)
+        `);
     },
 };
