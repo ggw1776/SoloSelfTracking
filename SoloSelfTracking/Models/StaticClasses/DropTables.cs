@@ -180,17 +180,6 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.MantleOfDreams, 0f),
             new(Gems.GreaterDevourSupport, 5f),
             new(MiscItems.TraumaticReliquaryKey, 1f),
-            new(Currencies.OrbOfIntention, 33f),
-            new(Currencies.TemplarAstrolabe, 33f),
-            new(Currencies.ChaoticAstrolabe, 7.5f),
-            new(Currencies.DeceptiveAstrolabe, 7.5f),
-            new(Currencies.FruitingAstrolabe, 7.5f),
-            new(Currencies.FungalAstrolabe, 7.5f),
-            new(Currencies.GraspingAstrolabe, 7.5f),
-            new(Currencies.LightlessAstrolabe, 7.5f),
-            new(Currencies.NamelessAstrolabe, 7.5f),
-            new(Currencies.RunicAstrolabe, 7.5f),
-            new(Currencies.TimelessAstrolabe, 7.5f),
             new(DivinationCards.Monochrome, 3f),
             new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfFearsHead, 0f),
@@ -204,16 +193,6 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(MiscItems.LonleyReliquaryKey,1f),
             new(Uniques.BoundByDestiny, 10f),
             new(Gems.FrostmageSupport, 5f),
-            new(Currencies.TemplarAstrolabe, 33f),
-            new(Currencies.ChaoticAstrolabe, 7.5f),
-            new(Currencies.DeceptiveAstrolabe, 7.5f),
-            new(Currencies.FruitingAstrolabe, 7.5f),
-            new(Currencies.FungalAstrolabe, 7.5f),
-            new(Currencies.GraspingAstrolabe, 7.5f),
-            new(Currencies.LightlessAstrolabe, 7.5f),
-            new(Currencies.NamelessAstrolabe, 7.5f),
-            new(Currencies.RunicAstrolabe, 7.5f),
-            new(Currencies.TimelessAstrolabe, 7.5f),
             new(DivinationCards.Monochrome, 3f),
             new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfNeglectsCube, 0f),
@@ -227,16 +206,6 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(MiscItems.ReverentReliquaryKey,1f),
             new(Uniques.BoundByDestiny, 10f),
             new(Gems.CongregationSupport, 5f),
-            new(Currencies.TemplarAstrolabe, 33f),
-            new(Currencies.ChaoticAstrolabe, 7.5f),
-            new(Currencies.DeceptiveAstrolabe, 7.5f),
-            new(Currencies.FruitingAstrolabe, 7.5f),
-            new(Currencies.FungalAstrolabe, 7.5f),
-            new(Currencies.GraspingAstrolabe, 7.5f),
-            new(Currencies.LightlessAstrolabe, 7.5f),
-            new(Currencies.NamelessAstrolabe, 7.5f),
-            new(Currencies.RunicAstrolabe, 7.5f),
-            new(Currencies.TimelessAstrolabe, 7.5f),
             new(DivinationCards.Monochrome, 3f),
             new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfDreadsHead, 0f),
@@ -323,6 +292,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Currencies.OrbOfDominance, 3f),
             new(MiscItems.FragmentofKnowledge, 50f),
             new(MiscItems.FragmentofShape, 50f),
+            new(MiscItems.VaultOpened, 0f),
             new(Visceras.ShapersHead, 0f)
         ];
 
@@ -345,6 +315,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(DivinationCards.VoidOfTheElements, 0.5f),
             new(MiscItems.FragmentofTerror, 50f),
             new(MiscItems.FragmentofEmptiness, 50f),
+            new(MiscItems.VaultOpened, 0f),
             new(Visceras.EldersHead, 0f)
         ];
         public readonly static List<DropTableEntry> Cortex =
@@ -356,6 +327,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Gems.GreaterKineticInstabilitySupport, 10f),
             new(DivinationCards.TheHook, 5f),
             new(DivinationCards.ImperfectMemories, 0.5f),
+            new(MiscItems.VaultOpened, 0f),
             new(Visceras.VenariusScripture, 0f)
         ];
         public readonly static List<DropTableEntry> Sirus =
@@ -368,6 +340,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Currencies.OrbOfDominance, 5f),
             new(Currencies.AwakenersOrb, 20f),
             new(DivinationCards.AFateWorseThanDeath, 4f),
+            new(MiscItems.VaultOpened, 0f),
             new(Visceras.SirusHeadBody, 0f),
             new(Visceras.SirusHeadMind, 0f),
             new(Visceras.SirusHeadSoul, 0f)
@@ -384,6 +357,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Gems.InvertTheRulesSupport, 10f),
             new(Currencies.OrbOfConflict, 32f),
             new(DivinationCards.AuspiciousAmbitions, 0.05f),
+            new(MiscItems.VaultOpened, 0f),
             new(Visceras.MavensOrrery, 0f)
         ];
 
@@ -399,6 +373,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Currencies.EldrichChaosOrb, 5f),
             new(Currencies.EldrichExaltedOrb, 5f),
             new(DivinationCards.AuspiciousAmbitions, 1f),
+            new(MiscItems.VaultOpened, 0f),
             new(Visceras.SearingExarchsDescry, 0f)
         ];
 
@@ -414,6 +389,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Currencies.EldrichChaosOrb, 5f),
             new(Currencies.EldrichExaltedOrb, 5f),
             new(DivinationCards.AuspiciousAmbitions, 1f),
+            new(MiscItems.VaultOpened, 0f),
             new(Visceras.EaterOfWorldsHead, 0f)
         ];
 
@@ -437,17 +413,8 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.BoundByDestiny, 10f),  //todo bbd handling
             new(Gems.GreaterDevourSupport, 5f),
             new(Currencies.OrbOfIntention, 33f),
-            new(Currencies.TemplarAstrolabe, 33f),
-            new(Currencies.ChaoticAstrolabe, 7.5f),
-            new(Currencies.DeceptiveAstrolabe, 7.5f),
-            new(Currencies.FruitingAstrolabe, 7.5f),
-            new(Currencies.FungalAstrolabe, 7.5f),
-            new(Currencies.GraspingAstrolabe, 7.5f),
-            new(Currencies.LightlessAstrolabe, 7.5f),
-            new(Currencies.NamelessAstrolabe, 7.5f),
-            new(Currencies.RunicAstrolabe, 7.5f),
-            new(Currencies.TimelessAstrolabe, 7.5f),
             new(DivinationCards.Monochrome, 3f),
+            new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfFearsHead, 0f)
         ];
         public readonly static List<DropTableEntry> IncarnationOfNeglect = [
@@ -457,17 +424,8 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.LegacyoftheRose, 2f),
             new(Uniques.BoundByDestiny, 10f),
             new(Gems.FrostmageSupport, 5f),
-            new(Currencies.TemplarAstrolabe, 33f),
-            new(Currencies.ChaoticAstrolabe, 7.5f),
-            new(Currencies.DeceptiveAstrolabe, 7.5f),
-            new(Currencies.FruitingAstrolabe, 7.5f),
-            new(Currencies.FungalAstrolabe, 7.5f),
-            new(Currencies.GraspingAstrolabe, 7.5f),
-            new(Currencies.LightlessAstrolabe, 7.5f),
-            new(Currencies.NamelessAstrolabe, 7.5f),
-            new(Currencies.RunicAstrolabe, 7.5f),
-            new(Currencies.TimelessAstrolabe, 7.5f),
             new(DivinationCards.Monochrome, 3f),
+            new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfNeglectsCube, 0f)
         ];
         public readonly static List<DropTableEntry> IncarnationOfDread = [
@@ -488,6 +446,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Currencies.RunicAstrolabe, 7.5f),
             new(Currencies.TimelessAstrolabe, 7.5f),
             new(DivinationCards.Monochrome, 3f),
+            new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfDreadsHead, 0f)
         ];
 
