@@ -2239,3 +2239,10 @@ min-width:250px;
     -webkit-mask-position: center;
     -webkit-mask-size: contain;
 }
+
+.timeline-chart {
+    background: var(--poe-panel);
+    border: 1px solid var(--poe-border);
+    border-radius: var(--poe-radius);
+    padding: 12px;
+}

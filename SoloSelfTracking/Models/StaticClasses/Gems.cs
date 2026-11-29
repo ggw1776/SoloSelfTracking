@@ -11,8 +11,8 @@
         public static readonly GemItem EclipseSupport = new("Eclipse Support");
         public static readonly GemItem InvertTheRulesSupport = new("Invert The Rules Support");
         public static readonly GemItem GreaterKineticInstabilitySupport = new("Greater Kinetic Instability Support");
-        public static readonly GemItem OverheatSupport = new("Overheat Support");
-        public static readonly GemItem GluttonySupport = new("Gluttony Support");
+        public static readonly GemItem OverheatSupport = new("Overheat Support", "Overheat_Support_inventory_icon.png");
+        public static readonly GemItem GluttonySupport = new("Gluttony Support", "Gluttony_Support_inventory_icon.png");
         public static readonly GemItem VaalSacrificeSupport = new("Vaal Sacrifice Support");
         public static readonly GemItem GreaterDevourSupport = new("Greater Devour Support");
         public static readonly GemItem FrostmageSupport = new("Frostmage Support");
@@ -20,10 +20,10 @@
 
         public static readonly GemItem UnholyTrinitySupport = new("Unholy Trinity Support", "Unholy_Trinity_Support_inventory_icon.png");
         public static readonly GemItem CastOnWardBreakSupport = new("Cast On Ward Break Support", "cast_on_ward_break.png");
-        public static readonly GemItem OverloadedIntensitySupport = new("Overloaded Intensity Support");
+        public static readonly GemItem OverloadedIntensitySupport = new("Overloaded Intensity Support", "Overloaded_Intensity_Support_inventory_icon.png");
         public static readonly GemItem ScornfulHeraldSupport = new("Scornful Herald Support", "Scornful_Herald_Support_inventory_icon.png");
         public static readonly GemItem PactOfLycia = new("Pact Of Lycia", "Pact_of_Lycia_inventory_icon.png");
-        public static readonly GemItem CommunionSupport = new("Communion Support");
+        public static readonly GemItem CommunionSupport = new("Communion Support", "Communion_Support_inventory_icon.png");
         public static readonly GemItem EldrichBlasphemySupport = new("Eldrich Blasphemy Support");
         public static readonly GemItem CrystalfallSupport = new("Crystalfall Support");
 

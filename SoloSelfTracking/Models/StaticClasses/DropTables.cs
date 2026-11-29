@@ -271,7 +271,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(MiscItems.VaultOpened, 0f)
         ];
 
-        public readonly static List<DropTableEntry> Ziggaurat =
+        public readonly static List<DropTableEntry> Ziggurat =
         [
             new(Uniques.Wraithlord, 5f),
             new(Gems.CommunionSupport, 5f),

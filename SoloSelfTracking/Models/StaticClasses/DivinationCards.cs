@@ -27,7 +27,7 @@
         public static DivinationCard AstralProtection = new("Astral Protection");
         public static DivinationCard AtzirisArsenal = new("Atziri's Arsenal");
         public static DivinationCard Audacity = new("Audacity");
-        public static DivinationCard AuspiciousAmbitions = new("Auspicious Ambitions");
+        public static DivinationCard AuspiciousAmbitions = new("Auspicious Ambitions", "Auspicious_Ambitions_card_art.png");
         public static DivinationCard AvianPursuit = new("Avian Pursuit");
         public static DivinationCard AzureRage = new("Azure Rage");
         public static DivinationCard AzyransReward = new("Azyran's Reward");

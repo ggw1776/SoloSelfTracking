@@ -2,17 +2,17 @@
 {
     public static class MiscItems
     {
-        public static readonly MiscItem VisceralReliquaryKey = new("Visceral Reliquary Key");
+        public static readonly MiscItem VisceralReliquaryKey = new("Visceral Reliquary Key", "78px-Visceral_Reliquary_Key_inventory_icon.png");
 
         public static readonly MiscItem OublietteReliquaryKey = new("Oubliette Reliquary Key");
         public static readonly MiscItem CosmicReliquaryKey = new("Cosmic Reliquary Key");
-        public static readonly MiscItem DecayingReliquaryKey = new("Decaying Reliquary Key");
-        public static readonly MiscItem CurioOfDecay = new("Curio Of Decay");
+        public static readonly MiscItem DecayingReliquaryKey = new("Decaying Reliquary Key", "78px-Decaying_Reliquary_Key_inventory_icon.png");
+        public static readonly MiscItem CurioOfDecay = new("Curio Of Decay", "78px-Primordial_Fragment_(4_of_4)_inventory_icon.png");
         public static readonly MiscItem ShinyReliquaryKey = new("Shiny Reliquary Key");
         public static readonly MiscItem CurioOfPotential = new("Curio Of Potential");
         public static readonly MiscItem ForgottenReliquaryKey = new("Forgotten Reliquary Key");
-        public static readonly MiscItem ArchiveReliquaryKey = new("Archive Reliquary Key");
-        public static readonly MiscItem CurioOfConsumption = new("Curio Of Consumption");
+        public static readonly MiscItem ArchiveReliquaryKey = new("Archive Reliquary Key", "78px-Archive_Reliquary_Key_inventory_icon.png");
+        public static readonly MiscItem CurioOfConsumption = new("Curio Of Consumption", "78px-Primordial_Fragment_(2_of_4)_inventory_icon.png");
         public static readonly MiscItem Beauty = new("Beauty");
         public static readonly MiscItem TraumaticReliquaryKey = new("Traumatic Reliquary Key");
         public static readonly MiscItem LonleyReliquaryKey = new("Lonley Reliquary Key");
@@ -74,6 +74,6 @@
         public static readonly MiscItem SoulCoreOfIntellect = new("Soul Core Of Intellect");
 
         public static readonly MiscItem RoyalVisage = new("Royal Visage");
-        public static readonly MiscItem VaultOpened = new("Vault Opened");
+        public static readonly MiscItem VaultOpened = new("Vault Opened", "magic-portal.svg");
     }
 }
