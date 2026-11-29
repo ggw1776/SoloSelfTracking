@@ -26,10 +26,12 @@ namespace SoloSelfTracking.Repositories
         public async Task<List<KillRecord>> GetBossesAsync(IReadOnlyList<string> bosses)
         {
             await using var db = await _dbFactory.CreateDbContextAsync();
+            var normalizedBosses = bosses
+                .Select(x => x.ToUpper())
+                .ToList();
 
             return await db.KillRecords
-                .Where(k => bosses.Contains(
-                    k.Boss, StringComparer.OrdinalIgnoreCase))
+                .Where(k => normalizedBosses.Contains(k.Boss.ToUpper()))
                 .OrderByDescending(x => x.Date)
                 .ToListAsync();
         }

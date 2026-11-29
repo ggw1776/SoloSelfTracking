@@ -81,4 +81,35 @@ window.notificationUtilities = {
                 .gain(0.15)
         `);
     },
+    death: async function () {
+        toastr.info("You died!")
+        await playStrudelSound(`
+            all(x => x.mask(time.lt(1)))
+            setcps(1.5)
+
+            $: note("E5 D5 C5 Bb4 C5 Bb4 C5 Bb4 Ab4 G4 E4")
+              .s("triangle")
+              .attack(0.001)
+              .decay(0.16)
+              .sustain(0)
+              .release(0.12)
+              .gain(0.18)
+
+            $: note("C3 B2 Bb2 A2 Ab2 G2")
+              .s("sawtooth")
+              .attack(0.005)
+              .decay(0.22)
+              .sustain(0)
+              .release(0.2)
+              .gain(0.18)
+
+            $: note("~ ~ ~ ~ [C2 Eb3 G2]")
+              .s("sine")
+              .attack(0.01)
+              .decay(0.8)
+              .sustain(0)
+              .release(0.5)
+              .gain(0.3)
+        `);
+    }
 };

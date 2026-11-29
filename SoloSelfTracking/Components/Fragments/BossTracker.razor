@@ -954,8 +954,8 @@ else
         if (UserSettings.EnableTimerSounds && !_performanceTracker.IsRunning)
         {
             await JS.InvokeAsync<string?>("notificationUtilities.startTimer", "Timer Started");
-            await _performanceTracker.StartTimer();
         }
+        await _performanceTracker.StartTimer();
         await Task.CompletedTask;
     }
 
@@ -964,15 +964,21 @@ else
         if (UserSettings.EnableTimerSounds && _performanceTracker.IsRunning)
         {
             await JS.InvokeAsync<string?>("notificationUtilities.stopTimer", "Timer Paused");
-            await _performanceTracker.StopTimer();
         }
-
+        await _performanceTracker.StopTimer();
         await Task.CompletedTask;
     }
 
     private async Task HandleDeathTrigger()
     {
         await _performanceTracker.IncreaseDeaths();
+
+        if (UserSettings.EnableTimerSounds && _performanceTracker.IsRunning)
+        {
+            await JS.InvokeAsync<string?>("notificationUtilities.death", "Timer Paused");
+        }
+        await _performanceTracker.StopTimer();
+
         StateHasChanged();
         await Task.CompletedTask;
     }
