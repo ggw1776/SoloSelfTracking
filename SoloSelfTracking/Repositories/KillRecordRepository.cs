@@ -23,6 +23,27 @@ namespace SoloSelfTracking.Repositories
                 .ToListAsync();
         }
 
+        public async Task<List<KillRecord>> GetBossesAsync(IReadOnlyList<string> bosses)
+        {
+            await using var db = await _dbFactory.CreateDbContextAsync();
+            var normalizedBosses = bosses
+                .Select(x => x.ToUpper())
+                .ToList();
+
+            return await db.KillRecords
+                .Where(k => normalizedBosses.Contains(k.Boss.ToUpper()))
+                .OrderByDescending(x => x.Date)
+                .ToListAsync();
+        }
+
+        public async Task<int> GetNextId()
+        {
+            var completeHistory = await GetAllAsync();
+            return completeHistory.Count > 0
+            ? completeHistory.Max(x => x.Id) + 1
+            : 0;
+        }
+
         public async Task<KillRecord?> GetByIdAsync(int id)
         {
             await using var db = await _dbFactory.CreateDbContextAsync();

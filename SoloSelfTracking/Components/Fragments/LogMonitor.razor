@@ -57,7 +57,6 @@
             Client.txt monitor
     </button>
 </div>
-<script src="js/notifications.js"></script>
 
 @code {
     private const string StorageKey = "terminal-file-path";
@@ -274,6 +273,9 @@
             case "Repository":
             case "Tunnels":
                 result = location;
+                break;
+            case "Eye of the Storm":
+                result = "Sirus";
                 break;
             case "Absence of Patience and Wisdom":
                 result = "Exarch";
