@@ -445,12 +445,7 @@ else
     {
         try
         {
-            var records = await Repository.GetAllAsync();
-
-            History = records
-                .Where(k => Bosses.Contains(
-                    k.Boss, StringComparer.OrdinalIgnoreCase))
-                .ToList();
+            History = (await Repository.GetBossesAsync(Bosses)).ToList();
         }
         finally
         {

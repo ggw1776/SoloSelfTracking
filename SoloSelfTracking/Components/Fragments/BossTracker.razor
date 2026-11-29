@@ -393,7 +393,7 @@ else
                             }
                             else if (HasWings.HasValue && HasWings == true)
                             {
-                                <td title="IIR">@string.Format("{0}%/{1} Wings", kill.MapQuantity, kill.MapRarity, kill.Wings)</td>
+                                <td title="IIR">@string.Format("{0}%/{1} Wings", kill.MapRarity, kill.Wings)</td>
                             }
                             else
                             {
@@ -590,15 +590,9 @@ else
         if (Bosses.Count > 0)
             SelectedBoss = Bosses[0];
 
-        var completeHistory = await Repository.GetAllAsync();
+        KillHistory = await Repository.GetBossesAsync(Bosses);
 
-        KillHistory = completeHistory
-            .Where(x => Bosses.Contains(x.Boss))
-            .ToList();
-
-        _nextKillId = completeHistory.Count > 0
-            ? completeHistory.Max(x => x.Id) + 1
-            : 0;
+        _nextKillId = await Repository.GetNextId();
 
         UserSettings = await UserSettingsRepository.GetAsync();
         _navigateService = TriggerNavigateService;
@@ -933,6 +927,7 @@ else
         _mapDivCards = 0;
         _mapMaps = 0;
         _mapAtlasDrops = 0;
+        _wings = 0;
     }
 
 
