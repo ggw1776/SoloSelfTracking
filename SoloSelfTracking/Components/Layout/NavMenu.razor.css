@@ -99,6 +99,9 @@
 .bi-mapping-fill-nav-menu {
     background-image: url('../../img/treasure-map.svg');
 }
+.bi-timeline-fill-nav-menu {
+    background-image: url('../../img/backward-time.svg');
+}
 
 .nav-item {
     font-size: 0.9rem;

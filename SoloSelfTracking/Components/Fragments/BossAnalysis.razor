@@ -5,6 +5,7 @@
 @rendermode InteractiveServer
 @inject KillRecordRepository Repository
 @inject IJSRuntime JS
+@inject SettingsRepository Settings
 
 <PageTitle>@Title</PageTitle>
 
@@ -74,57 +75,60 @@ else
         </div>
     </div>
 
-    <section class="mb-5">
-        <h4>Record Timeline</h4>
+    @if (UserSettings.EnableTimeline)
+    {
+        <section class="mb-5">
+            <h4>Record Timeline</h4>
 
-        <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
-            <div>
-                <label class="form-label">From</label>
-                <InputDate @bind-Value="timelineStartDate"
-                           @bind-Value:after="UpdateTimelineAsync"
-                           class="form-control" />
+            <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+                <div>
+                    <label class="form-label">From</label>
+                    <InputDate @bind-Value="timelineStartDate"
+                               @bind-Value:after="UpdateTimelineAsync"
+                               class="form-control" />
+                </div>
+
+                <div>
+                    <label class="form-label">To</label>
+                    <InputDate @bind-Value="timelineEndDate"
+                               @bind-Value:after="UpdateTimelineAsync"
+                               class="form-control" />
+                </div>
+
+                <button class="btn btn-outline-secondary"
+                        @onclick="ResetTimelineDates">
+                    Reset dates
+                </button>
             </div>
 
-            <div>
-                <label class="form-label">To</label>
-                <InputDate @bind-Value="timelineEndDate"
-                           @bind-Value:after="UpdateTimelineAsync"
-                           class="form-control" />
-            </div>
+            @if (TimelineKills.Count == 0)
+            {
+                <p class="text-muted">No records in the selected date range.</p>
+            }
+            else
+            {
+                <div class="timeline-chart">
+                    <ApexChart TItem="TimelinePoint"
+                               @ref="timelineChart"
+                               Options="timelineOptions"
+                               XAxisType="XAxisType.Datetime"
+                               Height="400">
 
-            <button class="btn btn-outline-secondary"
-                    @onclick="ResetTimelineDates">
-                Reset dates
-            </button>
-        </div>
+                        @foreach (var group in TimelineGroups)
+                        {
+                            <ApexPointSeries TItem="TimelinePoint"
+                                             Items="group.Points"
+                                             Name="@group.Boss"
+                                             SeriesType="SeriesType.Scatter"
+                                             XValue="@(p => p.Date)"
+                                             YValue="@(p => Math.Round((decimal)p.Lane, 2))" />
+                        }
 
-        @if (TimelineKills.Count == 0)
-        {
-            <p class="text-muted">No records in the selected date range.</p>
-        }
-        else
-        {
-            <div class="timeline-chart">
-                <ApexChart TItem="TimelinePoint"
-                           @ref="timelineChart"
-                           Options="timelineOptions"
-                           XAxisType="XAxisType.Datetime"
-                           Height="400">
-
-                    @foreach (var group in TimelineGroups)
-                    {
-                        <ApexPointSeries TItem="TimelinePoint"
-                                         Items="group.Points"
-                                         Name="@group.Boss"
-                                         SeriesType="SeriesType.Scatter"
-                                         XValue="@(p => p.Date)"
-                                         YValue="@(p => Math.Round((decimal)p.Lane, 2))" />
-                    }
-
-                </ApexChart>
-            </div>
-        }
-    </section>
+                    </ApexChart>
+                </div>
+            }
+        </section>
+    }
 
     @if (Bosses.Count > 1)
     {
@@ -339,6 +343,8 @@ else
 
     [Parameter]
     public bool OnePortal { get; set; } = false;
+
+    private Settings UserSettings; 
 
     private List<KillRecord> History = new();
     private bool isLoading = true;
@@ -564,8 +570,15 @@ else
     {
         try
         {
-            History = await Repository.GetBossesAsync(Bosses);
-
+            if (Bosses.Count == 1 && string.Equals(Bosses.Single(), "All"))
+            {
+                History = await Repository.GetAllAsync();
+            }
+            else
+            {
+                History = await Repository.GetBossesAsync(Bosses);
+            }
+            UserSettings = await Settings.GetAsync();
             if (History.Count > 0)
             {
                 timelineStartDate = History.Min(k => k.Date).Date;
