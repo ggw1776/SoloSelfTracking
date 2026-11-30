@@ -246,7 +246,7 @@ else if (ShowSoloTitle)
                                 @onclick="(args) =>
                                 {
                                     if (args.CtrlKey)
-                                        HandleCtrlClick(drop);
+                                        HandleCtrlClick(drop.Item.DisplayName);
                                     else
                                         ToggleDrop(drop);
                                 }"
@@ -437,7 +437,12 @@ else
                                     var it = ItemIndex.FindItem(drop.Drop);
                                     @if(it != null)
                                     {
-                                        <span class="badge bg-secondary me-1 mb-1">
+                                        <span class="badge bg-secondary me-1 mb-1" 
+                                              @onclick="(args) =>
+                                                {
+                                                    if (args.CtrlKey)
+                                                        HandleCtrlClick(it.DisplayName);
+                                                }">
                                             <ItemHoverInfo Item="it">
                                                 @drop.Drop
                                                 @if (drop.Count > 1)
@@ -620,9 +625,9 @@ else
         }
     }
 
-    private async Task HandleCtrlClick(DropOption drop)
+    private async Task HandleCtrlClick(string dropName)
     {
-        var path = string.Format("https://www.poewiki.net/index.php?search={0}", drop.Item.DisplayName);
+        var path = string.Format("https://www.poewiki.net/index.php?search={0}", dropName);
         await JS.InvokeVoidAsync("open", path, "_blank");
         return;
     }

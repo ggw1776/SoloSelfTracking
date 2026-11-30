@@ -4,6 +4,7 @@
 @using ApexCharts
 @rendermode InteractiveServer
 @inject KillRecordRepository Repository
+@inject IJSRuntime JS
 
 <PageTitle>@Title</PageTitle>
 
@@ -271,7 +272,12 @@ else
                                 <td>
                                     @if(it != null)
                                     {
-                                        <span class="badge bg-secondary me-1 mb-1">
+                                        <span class="badge bg-secondary me-1 mb-1" 
+                                        @onclick="(args) =>
+                                        {
+                                            if (args.CtrlKey)
+                                                HandleCtrlClick(it.DisplayName);
+                                        }">
                                             <ItemHoverInfo Item="it">
                                                 @row.Item
                                             </ItemHoverInfo>
@@ -616,6 +622,13 @@ else
         timelineEndDate = History.Max(k => k.Date).Date;
 
         await UpdateTimelineAsync();
+    }
+
+    private async Task HandleCtrlClick(string dropName)
+    {
+        var path = string.Format("https://www.poewiki.net/index.php?search={0}", dropName);
+        await JS.InvokeVoidAsync("open", path, "_blank");
+        return;
     }
 
     private sealed class DropRateRow
