@@ -181,7 +181,7 @@
         public static DivinationCard ShardOfFate = new("Shard of Fate");
         public static DivinationCard SilenceAndFrost = new("Silence and Frost");
         public static DivinationCard SocietysRemorse = new("Society's Remorse");
-        public static DivinationCard SomethingDark = new("Something Dark");
+        public static DivinationCard SomethingDark = new("Something Dark", "Something_Dark_card_art.png");
         public static DivinationCard SoulQuenched = new("Soul Quenched");
         public static DivinationCard SquanderedProsperity = new("Squandered Prosperity");
         public static DivinationCard StruckByLightning = new("Struck by Lightning");
@@ -260,7 +260,7 @@
         public static DivinationCard TheEnforcer = new("The Enforcer");
         public static DivinationCard TheEnlightened = new("The Enlightened");
         public static DivinationCard TheEnthusiasts = new("The Enthusiasts");
-        public static DivinationCard TheEscape = new("The Escape");
+        public static DivinationCard TheEscape = new("The Escape", "The_Escape_card_art.png");
         public static DivinationCard TheEternalWar = new("The Eternal War");
         public static DivinationCard TheEthereal = new("The Ethereal");
         public static DivinationCard TheExplorer = new("The Explorer");

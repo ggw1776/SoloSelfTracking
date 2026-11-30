@@ -33,7 +33,7 @@
         public static readonly MiscItem Curiosity = new("Curiosity");
         public static readonly MiscItem ZorathsEyeoftheInevitable = new("Zorath's Eye of the Inevitable");
         public static readonly MiscItem ZorathsEyeoftheEndless = new("Zorath's Eye of the Endless");
-        public static readonly MiscItem FleshofXesht = new("Flesh of Xesht");
+        public static readonly MiscItem FleshofXesht = new("Flesh of Xesht", "78px-Flesh_of_Xesht_inventory_icon.png");
 
         public static readonly MiscItem VialofDominance = new("Vial of Dominance");
         public static readonly MiscItem VialofSummoning = new("Vial of Summoning");
