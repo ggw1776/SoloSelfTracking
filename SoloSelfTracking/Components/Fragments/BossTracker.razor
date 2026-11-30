@@ -243,7 +243,13 @@ else if (ShowSoloTitle)
                                     : "btn-outline-secondary")
                             @(isMatch ? "drop-search-match" : "")
                             @(!string.IsNullOrWhiteSpace(DropSearch) && !isMatch ? "drop-search-dimmed" : "")"
-                                @onclick="() => ToggleDrop(drop)"
+                                @onclick="(args) =>
+                                {
+                                    if (args.CtrlKey)
+                                        HandleCtrlClick(drop);
+                                    else
+                                        ToggleDrop(drop);
+                                }"
                                 @oncontextmenu="() => DecrementDrop(drop)"
                                 @oncontextmenu:preventDefault>
 
@@ -612,6 +618,13 @@ else
             SelectedDrops.Clear();
             StateHasChanged();
         }
+    }
+
+    private async Task HandleCtrlClick(DropOption drop)
+    {
+        var path = string.Format("https://www.poewiki.net/index.php?search={0}", drop.Item.DisplayName);
+        await JS.InvokeVoidAsync("open", path, "_blank");
+        return;
     }
 
     private void ToggleDrop(DropOption drop)
