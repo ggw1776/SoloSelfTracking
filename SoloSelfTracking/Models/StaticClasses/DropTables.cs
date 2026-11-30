@@ -222,7 +222,8 @@ namespace SoloSelfTracking.Models.StaticClasses
         [
             new(Uniques.TheSandsofTime, 6f),
             new(Uniques.TheBrokenElegy, 40f),
-            new(Uniques.ScreamsoftheDesiccated, 54f),
+            new(Uniques.ScreamsoftheDesiccatedOneShrine, 50f),
+            new(Uniques.ScreamsoftheDesiccatedTwoShrines, 4f),
             new(Gems.TransfusionSupport, 10f)
         ];
 

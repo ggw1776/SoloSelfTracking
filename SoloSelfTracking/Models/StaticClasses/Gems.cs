@@ -35,7 +35,7 @@
         public static readonly GemItem HexpassSupport = new("Hexpass Support");
         public static readonly GemItem FoulgraspSupport = new("Foulgrasp Support", "Foulgrasp_Support_inventory_icon.png");
         public static readonly GemItem HivebornSupport = new("Hiveborn Support", "Hiveborn_Support_inventory_icon.png");
-        public static readonly GemItem TransfusionSupport = new("Transfusion Support");
+        public static readonly GemItem TransfusionSupport = new("Transfusion Support", "Transfusion_Support_inventory_icon.png");
 
         public static readonly GemItem GreaterSpellEchoSupport = new("Greater Spell Echo Support");
     }
