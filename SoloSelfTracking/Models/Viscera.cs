@@ -11,6 +11,7 @@ namespace SoloSelfTracking.Models
             Name = name;
             VisceraType = type;
             ExplicitModifiers.Add(affix);
+            IconUrl = "/img/item/misc/250px-Covens_league_banner.png";
         }
     }
 }

@@ -1,8 +1,11 @@
 ﻿@using SoloSelfTracking.Models
 @using SoloSelfTracking.Repositories
 @using SoloSelfTracking.Utilities
+@using ApexCharts
 @rendermode InteractiveServer
 @inject KillRecordRepository Repository
+@inject IJSRuntime JS
+@inject SettingsRepository Settings
 
 <PageTitle>@Title</PageTitle>
 
@@ -31,7 +34,7 @@ else
         <div class="mb-3">
             <label class="form-label">@Noun filter</label>
             <select class="form-select" style="max-width: 300px"
-                    @bind="selectedBoss">
+                    @bind="selectedBoss" @bind:after="UpdateTimelineAsync">
                 <option value="All bosses">All @NounPlural</option>
                 @foreach (var boss in BossOptions)
                 {
@@ -71,6 +74,61 @@ else
             </div>
         </div>
     </div>
+
+    @if (UserSettings.EnableTimeline)
+    {
+        <section class="mb-5">
+            <h4>Record Timeline</h4>
+
+            <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+                <div>
+                    <label class="form-label">From</label>
+                    <InputDate @bind-Value="timelineStartDate"
+                               @bind-Value:after="UpdateTimelineAsync"
+                               class="form-control" />
+                </div>
+
+                <div>
+                    <label class="form-label">To</label>
+                    <InputDate @bind-Value="timelineEndDate"
+                               @bind-Value:after="UpdateTimelineAsync"
+                               class="form-control" />
+                </div>
+
+                <button class="btn btn-outline-secondary"
+                        @onclick="ResetTimelineDates">
+                    Reset dates
+                </button>
+            </div>
+
+            @if (TimelineKills.Count == 0)
+            {
+                <p class="text-muted">No records in the selected date range.</p>
+            }
+            else
+            {
+                <div class="timeline-chart">
+                    <ApexChart TItem="TimelinePoint"
+                               @ref="timelineChart"
+                               Options="timelineOptions"
+                               XAxisType="XAxisType.Datetime"
+                               Height="400">
+
+                        @foreach (var group in TimelineGroups)
+                        {
+                            <ApexPointSeries TItem="TimelinePoint"
+                                             Items="group.Points"
+                                             Name="@group.Boss"
+                                             SeriesType="SeriesType.Scatter"
+                                             XValue="@(p => p.Date)"
+                                             YValue="@(p => Math.Round((decimal)p.Lane, 2))" />
+                        }
+
+                    </ApexChart>
+                </div>
+            }
+        </section>
+    }
 
     @if (Bosses.Count > 1)
     {
@@ -164,6 +222,8 @@ else
         </section>
     }
 
+
+
     <section class="mb-5">
         <h4>Drop-rate analysis</h4>
 
@@ -216,7 +276,12 @@ else
                                 <td>
                                     @if(it != null)
                                     {
-                                        <span class="badge bg-secondary me-1 mb-1">
+                                        <span class="badge bg-secondary me-1 mb-1" 
+                                        @onclick="(args) =>
+                                        {
+                                            if (args.CtrlKey)
+                                                HandleCtrlClick(it.DisplayName);
+                                        }">
                                             <ItemHoverInfo Item="it">
                                                 @row.Item
                                             </ItemHoverInfo>
@@ -279,6 +344,8 @@ else
     [Parameter]
     public bool OnePortal { get; set; } = false;
 
+    private Settings UserSettings; 
+
     private List<KillRecord> History = new();
     private bool isLoading = true;
 
@@ -289,6 +356,64 @@ else
 
     private string bossSortColumn = "Boss";
     private bool bossSortDescending;
+
+    private ApexChart<TimelinePoint> timelineChart = default!;
+
+    private DateTime? timelineStartDate;
+    private DateTime? timelineEndDate;
+
+    private ApexChartOptions<TimelinePoint> timelineOptions = new()
+    {
+        Chart = new Chart
+        {
+            Zoom = new Zoom
+            {
+                Enabled = true,
+                Type = AxisType.X
+            }
+        },
+        Theme = new Theme
+        {
+            Mode = Mode.Dark
+        },
+        Yaxis = new List<YAxis>
+        {
+            new YAxis
+            {
+                Show = true,
+                Title = new AxisTitle
+                {
+                    Text = "Time (Minutes)"
+                }
+            }
+        }
+    };
+
+    private List<KillRecord> TimelineKills =>
+        FilteredKills
+            .Where(k =>
+                (!timelineStartDate.HasValue ||
+                    k.Date >= timelineStartDate.Value.Date) &&
+                (!timelineEndDate.HasValue ||
+                    k.Date < timelineEndDate.Value.Date.AddDays(1)))
+            .OrderBy(k => k.Date)
+            .ToList();
+
+    private List<TimelineSeries> TimelineGroups =>
+        TimelineKills
+            .GroupBy(k => k.Boss)
+            .OrderBy(g => g.Key)
+            .Select((group, index) => new TimelineSeries
+            {
+                Boss = group.Key,
+                Points = group.Select(k => new TimelinePoint
+                {
+                    Date = k.Date,
+                    Lane = k.ElapsedTime.TotalMinutes
+                }).ToList()
+            })
+            .ToList();
+
 
     private List<string> BossOptions => History
         .Select(k => k.Boss)
@@ -445,7 +570,20 @@ else
     {
         try
         {
-            History = (await Repository.GetBossesAsync(Bosses)).ToList();
+            if (Bosses.Count == 1 && string.Equals(Bosses.Single(), "All"))
+            {
+                History = await Repository.GetAllAsync();
+            }
+            else
+            {
+                History = await Repository.GetBossesAsync(Bosses);
+            }
+            UserSettings = await Settings.GetAsync();
+            if (History.Count > 0)
+            {
+                timelineStartDate = History.Min(k => k.Date).Date;
+                timelineEndDate = History.Max(k => k.Date).Date;
+            }
         }
         finally
         {
@@ -482,6 +620,30 @@ else
         }
     }
 
+    private async Task UpdateTimelineAsync()
+    {
+        if (timelineChart is not null)
+            await timelineChart.UpdateSeriesAsync();
+    }
+
+    private async Task ResetTimelineDates()
+    {
+        if (History.Count == 0)
+            return;
+
+        timelineStartDate = History.Min(k => k.Date).Date;
+        timelineEndDate = History.Max(k => k.Date).Date;
+
+        await UpdateTimelineAsync();
+    }
+
+    private async Task HandleCtrlClick(string dropName)
+    {
+        var path = string.Format("https://www.poewiki.net/index.php?search={0}", dropName);
+        await JS.InvokeVoidAsync("open", path, "_blank");
+        return;
+    }
+
     private sealed class DropRateRow
     {
         public string Boss { get; set; } = string.Empty;
@@ -510,5 +672,17 @@ else
         public double AverageMapDivCards { get; set; }
         public double AverageAtlasDrops { get; set; }
         public double AverageWings { get; set; }
+    }
+
+    private sealed class TimelinePoint
+    {
+        public DateTime Date { get; set; }
+        public double Lane { get; set; }
+    }
+
+    private sealed class TimelineSeries
+    {
+        public string Boss { get; set; } = string.Empty;
+        public List<TimelinePoint> Points { get; set; } = new();
     }
 }

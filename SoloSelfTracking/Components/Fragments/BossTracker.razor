@@ -90,11 +90,6 @@ else if (ShowSoloTitle)
                                type="number"
                                @bind="_mapMaps" />
                     </div>
-                    <div class="map-stat">
-                        <label for="mapScarabs">More Scarabs</label>
-                        <input id="mapScarabs"
-                               type="number"
-                               @bind="_mapScarabs" />
                     </div>
                     <div class="map-stat">
                         <label for="mapCurrency">More Currency</label>
@@ -243,7 +238,13 @@ else if (ShowSoloTitle)
                                     : "btn-outline-secondary")
                             @(isMatch ? "drop-search-match" : "")
                             @(!string.IsNullOrWhiteSpace(DropSearch) && !isMatch ? "drop-search-dimmed" : "")"
-                                @onclick="() => ToggleDrop(drop)"
+                                @onclick="(args) =>
+                                {
+                                    if (args.CtrlKey)
+                                        HandleCtrlClick(drop.Item.DisplayName);
+                                    else
+                                        ToggleDrop(drop);
+                                }"
                                 @oncontextmenu="() => DecrementDrop(drop)"
                                 @oncontextmenu:preventDefault>
 
@@ -389,7 +390,7 @@ else
                         {
                             @if(NightmareMods.HasValue && NightmareMods == true)
                             {
-                                <td title="IIR/Pack Size/Maps/Scarabs/Currency/Div Cards">@string.Format("{0}%/{1}%/{2}%/{3}%/{4}%/{5}%/{6}%", kill.MapRarity, kill.MapAtlasDrops, kill.MapMonsterPackSize, kill.MapMaps, kill.MapScarabs, kill.MapCurrency, kill.MapDivCards)</td>
+                                <td title="IIR/Pack Size/Maps/Currency/Div Cards">@string.Format("{0}%/{1}%/{2}%/{3}%/{4}%/{5}%", kill.MapRarity, kill.MapAtlasDrops, kill.MapMonsterPackSize, kill.MapMaps, kill.MapCurrency, kill.MapDivCards)</td>
                             }
                             else if (HasWings.HasValue && HasWings == true)
                             {
@@ -431,7 +432,12 @@ else
                                     var it = ItemIndex.FindItem(drop.Drop);
                                     @if(it != null)
                                     {
-                                        <span class="badge bg-secondary me-1 mb-1">
+                                        <span class="badge bg-secondary me-1 mb-1" 
+                                              @onclick="(args) =>
+                                                {
+                                                    if (args.CtrlKey)
+                                                        HandleCtrlClick(it.DisplayName);
+                                                }">
                                             <ItemHoverInfo Item="it">
                                                 @drop.Drop
                                                 @if (drop.Count > 1)
@@ -612,6 +618,13 @@ else
             SelectedDrops.Clear();
             StateHasChanged();
         }
+    }
+
+    private async Task HandleCtrlClick(string dropName)
+    {
+        var path = string.Format("https://www.poewiki.net/index.php?search={0}", dropName);
+        await JS.InvokeVoidAsync("open", path, "_blank");
+        return;
     }
 
     private void ToggleDrop(DropOption drop)

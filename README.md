@@ -31,6 +31,8 @@ Existing tools are focused on trade and track things like div/hour. This tool wi
 nightmare map tracking and tracking for many bosses, incursions (tbd make this actually descriptive later), anomaly rush
 all pages support copy/paste for maps and drops. only simulacrum currently supports unid'd uniques.
 
+control + click on items to navigate to poe wiki
+
 
 # PLANNED FEATURES
 
