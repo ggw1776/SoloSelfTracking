@@ -4,19 +4,20 @@
     {
         public static readonly MiscItem VisceralReliquaryKey = new("Visceral Reliquary Key", "78px-Visceral_Reliquary_Key_inventory_icon.png");
 
-        public static readonly MiscItem OublietteReliquaryKey = new("Oubliette Reliquary Key");
-        public static readonly MiscItem CosmicReliquaryKey = new("Cosmic Reliquary Key");
+        public static readonly MiscItem OublietteReliquaryKey = new("Oubliette Reliquary Key", "78px-Oubliette_Reliquary_Key_inventory_icon.png");
+        public static readonly MiscItem CosmicReliquaryKey = new("Cosmic Reliquary Key", "78px-Cosmic_Reliquary_Key_inventory_icon.png");
         public static readonly MiscItem DecayingReliquaryKey = new("Decaying Reliquary Key", "78px-Decaying_Reliquary_Key_inventory_icon.png");
         public static readonly MiscItem CurioOfDecay = new("Curio Of Decay", "78px-Primordial_Fragment_(4_of_4)_inventory_icon.png");
-        public static readonly MiscItem ShinyReliquaryKey = new("Shiny Reliquary Key");
-        public static readonly MiscItem CurioOfPotential = new("Curio Of Potential");
-        public static readonly MiscItem ForgottenReliquaryKey = new("Forgotten Reliquary Key");
+        public static readonly MiscItem CurioOfAbsorption = new("Curio Of Absorption", "78px-Primordial_Fragment_(1_of_4)_inventory_icon.png");
+        public static readonly MiscItem ShinyReliquaryKey = new("Shiny Reliquary Key", "78px-Shiny_Reliquary_Key_inventory_icon.png");
+        public static readonly MiscItem CurioOfPotential = new("Curio Of Potential", "78px-Primordial_Fragment_(3_of_4)_inventory_icon.png");
+        public static readonly MiscItem ForgottenReliquaryKey = new("Forgotten Reliquary Key", "78px-Forgotten_Reliquary_Key_inventory_icon.png");
         public static readonly MiscItem ArchiveReliquaryKey = new("Archive Reliquary Key", "78px-Archive_Reliquary_Key_inventory_icon.png");
         public static readonly MiscItem CurioOfConsumption = new("Curio Of Consumption", "78px-Primordial_Fragment_(2_of_4)_inventory_icon.png");
         public static readonly MiscItem Beauty = new("Beauty");
-        public static readonly MiscItem TraumaticReliquaryKey = new("Traumatic Reliquary Key");
-        public static readonly MiscItem LonleyReliquaryKey = new("Lonley Reliquary Key");
-        public static readonly MiscItem ReverentReliquaryKey = new("Reverent Reliquary Key");
+        public static readonly MiscItem TraumaticReliquaryKey = new("Traumatic Reliquary Key", "78px-Traumatic_Reliquary_Key_inventory_icon.png");
+        public static readonly MiscItem LonleyReliquaryKey = new("Lonley Reliquary Key", "78px-Lonely_Reliquary_Key_inventory_icon.png");
+        public static readonly MiscItem ReverentReliquaryKey = new("Reverent Reliquary Key", "78px-Reverent_Reliquary_Key_inventory_icon.png");
 
         public static readonly MiscItem AwakeningFragment = new("Awakening Fragment", "78px-Awakening_Fragment_inventory_icon.png");
         public static readonly MiscItem RealityFragment = new("Reality Fragment", "78px-Reality_Fragment_inventory_icon.png");
@@ -31,30 +32,14 @@
 
         public static readonly MiscItem DoryanisMachinarium = new("Doryanis Machinarium");
         public static readonly MiscItem Curiosity = new("Curiosity");
-        public static readonly MiscItem ZorathsEyeoftheInevitable = new("Zorath's Eye of the Inevitable");
-        public static readonly MiscItem ZorathsEyeoftheEndless = new("Zorath's Eye of the Endless");
+        public static readonly MiscItem ZorathsEyeoftheInevitable = new("Zorath's Eye of the Inevitable", "78px-Zorath's_Eye_of_the_Inevitable_inventory_icon.png");
+        public static readonly MiscItem ZorathsEyeoftheEndless = new("Zorath's Eye of the Endless", "78px-Zorath's_Eye_of_the_Endless_inventory_icon.png");
         public static readonly MiscItem FleshofXesht = new("Flesh of Xesht", "78px-Flesh_of_Xesht_inventory_icon.png");
 
-        public static readonly MiscItem VialofDominance = new("Vial of Dominance");
-        public static readonly MiscItem VialofSummoning = new("Vial of Summoning");
-        public static readonly MiscItem VialofAwakening = new("Vial of Awakening");
-        public static readonly MiscItem VialoftheRitual = new("Vial of the Ritual");
-        public static readonly MiscItem VialofFate = new("Vial of Fate");
-        public static readonly MiscItem VialofConsequence = new("Vial of Consequence");
-        public static readonly MiscItem VialofTranscendence = new("Vial of Transcendence");
-        public static readonly MiscItem VialoftheGhost = new("Vial of the Ghost");
-        public static readonly MiscItem VialofSacrifice = new("Vial of Sacrifice");
-        public static readonly MiscItem CitaqualotlBase = new("Citaqualotl Base");
-        public static readonly MiscItem GuatelitziBase = new("Guatelitzi Base");
-        public static readonly MiscItem MatatlBase = new("Matatl Base");
-        public static readonly MiscItem PuhuarteBase = new("Puhuarte Base");
-        public static readonly MiscItem TacatiBase = new("Tacati Base");
-        public static readonly MiscItem XopecBase = new("Xopec Base");
-
-        public static readonly MiscItem FragmentofKnowledge = new("Fragment of Knowledge");
-        public static readonly MiscItem FragmentofShape = new("Fragment of Shape");
-        public static readonly MiscItem FragmentofTerror = new("Fragment of Terror");
-        public static readonly MiscItem FragmentofEmptiness = new("Fragment of Emptiness");
+        public static readonly MiscItem FragmentofKnowledge = new("Fragment of Knowledge", "Fragment_of_Knowledge_inventory_icon.png");
+        public static readonly MiscItem FragmentofShape = new("Fragment of Shape", "Fragment_of_Shape_inventory_icon.png");
+        public static readonly MiscItem FragmentofTerror = new("Fragment of Terror", "Fragment_of_Emptiness_inventory_icon.png");
+        public static readonly MiscItem FragmentofEmptiness = new("Fragment of Emptiness", "Fragment_of_Emptiness_inventory_icon.png");
 
         public static readonly MiscItem RiversEnd = new("River's End");
         public static readonly MiscItem SyndicateHideout = new("Syndicate Hideout");
@@ -68,12 +53,12 @@
         public static readonly MiscItem CourtofChaos = new("Court of Chaos");
         public static readonly MiscItem UnchartedExpedition = new("Uncharted Expedition");
 
-        public static readonly MiscItem SoulCoreOfInstability = new("Soul Core Of Instability");
-        public static readonly MiscItem SoulCoreOfMight = new("Soul Core Of Might");
-        public static readonly MiscItem SoulCoreOfFinesse = new("Soul Core Of Finesse");
-        public static readonly MiscItem SoulCoreOfIntellect = new("Soul Core Of Intellect");
+        public static readonly MiscItem SoulCoreOfInstability = new("Soul Core Of Instability", "78px-Soul_Core_of_Instability_inventory_icon.png");
+        public static readonly MiscItem SoulCoreOfMight = new("Soul Core Of Might", "78px-Soul_Core_of_Might_inventory_icon.png");
+        public static readonly MiscItem SoulCoreOfFinesse = new("Soul Core Of Finesse", "78px-Soul_Core_of_Finesse_inventory_icon.png");
+        public static readonly MiscItem SoulCoreOfIntellect = new("Soul Core Of Intellect", "78px-Soul_Core_of_Intellect_inventory_icon.png");
 
-        public static readonly MiscItem RoyalVisage = new("Royal Visage");
+        public static readonly MiscItem RoyalVisage = new("Royal Visage", "78px-Mortal_Set_inventory_icon.png");
         public static readonly MiscItem VaultOpened = new("Vault Opened", "magic-portal.svg");
     }
 }

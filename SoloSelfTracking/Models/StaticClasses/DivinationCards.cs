@@ -6,7 +6,7 @@
         public static DivinationCard ADabOfInk = new("A Dab of Ink");
         public static DivinationCard ADustyMemory = new("A Dusty Memory");
         public static DivinationCard AFamiliarCall = new("A Familiar Call");
-        public static DivinationCard AFateWorseThanDeath = new("A Fate Worse Than Death");
+        public static DivinationCard AFateWorseThanDeath = new("A Fate Worse Than Death", "A_Fate_Worse_Than_Death_card_art.png");
         public static DivinationCard AModestRequest = new("A Modest Request");
         public static DivinationCard AMothersPartingGift = new("A Mother's Parting Gift");
         public static DivinationCard ANoteInTheWind = new("A Note in the Wind");
@@ -56,7 +56,7 @@
         public static DivinationCard ChaoticDisposition = new("Chaotic Disposition");
         public static DivinationCard ChasingRisk = new("Chasing Risk");
         public static DivinationCard Checkmate = new("Checkmate");
-        public static DivinationCard ChokingGuilt = new("Choking Guilt");
+        public static DivinationCard ChokingGuilt = new("Choking Guilt", "Choking_Guilt_card_art.png");
         public static DivinationCard CostlyCurio = new("Costly Curio");
         public static DivinationCard CouncilOfCats = new("Council of Cats");
         public static DivinationCard CovetedPossession = new("Coveted Possession");
@@ -120,7 +120,7 @@
         public static DivinationCard HuntersReward = new("Hunter's Reward");
         public static DivinationCard ISeeBrothers = new("I See Brothers");
         public static DivinationCard ImmortalResolve = new("Immortal Resolve");
-        public static DivinationCard ImperfectMemories = new("Imperfect Memories");
+        public static DivinationCard ImperfectMemories = new("Imperfect Memories", "Imperfect_Memories_card_art.png");
         public static DivinationCard ImperialLegacy = new("Imperial Legacy");
         public static DivinationCard JackInTheBox = new("Jack in the Box");
         public static DivinationCard JudgingVoices = new("Judging Voices");
@@ -151,7 +151,7 @@
         public static DivinationCard MightIsRight = new("Might is Right");
         public static DivinationCard MiseryInDarkness = new("Misery in Darkness");
         public static DivinationCard Mitts = new("Mitts");
-        public static DivinationCard Monochrome = new("Monochrome");
+        public static DivinationCard Monochrome = new("Monochrome", "Monochrome_card_art.png");
         public static DivinationCard MoreIsNeverEnough = new("More is Never Enough");
         public static DivinationCard NoTraces = new("No Traces");
         public static DivinationCard NooksCrown = new("Nook's Crown");
@@ -295,7 +295,7 @@
         public static DivinationCard TheHeroicShot = new("The Heroic Shot");
         public static DivinationCard TheHiveOfKnowledge = new("The Hive of Knowledge");
         public static DivinationCard TheHoarder = new("The Hoarder");
-        public static DivinationCard TheHook = new("The Hook");
+        public static DivinationCard TheHook = new("The Hook", "The_Hook_card_art.png");
         public static DivinationCard TheHunger = new("The Hunger");
         public static DivinationCard TheImmortal = new("The Immortal");
         public static DivinationCard TheIncantation = new("The Incantation");
@@ -455,7 +455,7 @@
         public static DivinationCard Vanity = new("Vanity");
         public static DivinationCard VilePower = new("Vile Power");
         public static DivinationCard ViniasToken = new("Vinia's Token");
-        public static DivinationCard VoidOfTheElements = new("Void of the Elements");
+        public static DivinationCard VoidOfTheElements = new("Void of the Elements", "Void_of_the_Elements_card_art.png");
         public static DivinationCard VolatilePower = new("Volatile Power");
         public static DivinationCard WealthAndPower = new("Wealth and Power");
         public static DivinationCard WhenCurrentsBlaze = new("When Currents Blaze");
