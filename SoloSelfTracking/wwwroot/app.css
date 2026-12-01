@@ -2309,3 +2309,16 @@ min-width:250px;
     border: none !important;
     margin-top: 20px;
 }
+
+.unowned {
+    border: 1px solid #AA0000;
+    filter: grayscale(20%);
+    opacity: 1;
+    color: #FF0000;
+}
+
+    .unowned:hover {
+        border-color: var(--poe-red-hover);
+        filter: grayscale(0%);
+        opacity: 1;
+    }
