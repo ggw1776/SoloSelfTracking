@@ -255,7 +255,7 @@
         public static DivinationCard TheEldritchDecay = new("The Eldritch Decay");
         public static DivinationCard TheEmptiness = new("The Emptiness");
         public static DivinationCard TheEncroachingDarkness = new("The Encroaching Darkness");
-        public static DivinationCard TheEndlessDarkness = new("The Endless Darkness");
+        public static DivinationCard TheEndlessDarkness = new("The Endless Darkness", "The_Endless_Darkness_card_art.png");
         public static DivinationCard TheEndurance = new("The Endurance");
         public static DivinationCard TheEnforcer = new("The Enforcer");
         public static DivinationCard TheEnlightened = new("The Enlightened");
