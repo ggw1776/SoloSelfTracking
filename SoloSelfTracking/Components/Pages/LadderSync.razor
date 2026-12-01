@@ -93,6 +93,13 @@
 
     private async Task LoadLeaguesAsync()
     {
+        var lastUpdateDiff = DateTime.UtcNow - LastUpdated;
+        if (lastUpdateDiff < TimeSpan.FromMinutes(5))
+        {
+            ErrorMessage = string.Format("Please wait {0} seconds between requests", (int)(TimeSpan.FromMinutes(5) - lastUpdateDiff).TotalSeconds);
+            return;
+        }
+
         IsLoading = true;
         ErrorMessage = string.Empty;
         Leagues.Clear();
@@ -123,13 +130,21 @@
         if (string.IsNullOrWhiteSpace(SelectedLeague))
             return;
 
+        
+        var lastUpdateDiff = DateTime.UtcNow - LastUpdated;
+        if (lastUpdateDiff < TimeSpan.FromMinutes(5))
+        {
+            ErrorMessage = string.Format("Please wait {0} seconds between requests", (int)(TimeSpan.FromMinutes(5) - lastUpdateDiff).TotalSeconds);
+            return;
+        }
+
         IsLoading = true;
         ErrorMessage = string.Empty;
         OwnershipData.Clear();
 
         try
         {
-            var result = await PoELadder.GetUserOwnershipAsync(UserId.Trim(), SelectedLeague);
+            var result = await PoELadder.GetFilteredUserOwnershipAsync(UserId.Trim(), SelectedLeague, "owned", "active");
             OwnershipData = LadderRecord.ExtractOwnership(result);
             LadderData = new LadderRecord()
             {

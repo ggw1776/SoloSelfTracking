@@ -1351,15 +1351,15 @@ namespace SoloSelfTracking.Models.StaticClasses
 
         public static readonly Unique ReplicaPoorjoysAsylum = new("Replica Poorjoy's Asylum", EItemType.Map);
 
-        public static readonly Unique GrandSpectrumCrit = new("Grand Spectrum (Crit)", EItemType.CobaltJewel, "Grand_Spectrum_(Cobalt_Jewel,_crit_chance)_inventory_icon.png");
-        public static readonly Unique GrandSpectrumMinion = new("Grand Spectrum (Minion)", EItemType.CobaltJewel, "78px-Grand_Spectrum_(Cobalt_Jewel,_minion_crit_multi)_inventory_icon.png");
-        public static readonly Unique GrandSpectrumPowercharge = new("Grand Spectrum (Power Charge)", EItemType.CobaltJewel, "78px-Grand_Spectrum_(Cobalt_Jewel,_power_charge)_inventory_icon.png");
-        public static readonly Unique GrandSpectrumEnduranceCharge = new("Grand Spectrum (Endurance Charge)", EItemType.CrimsonJewel, "78px-Grand_Spectrum_(Crimson_Jewel,_endurance_charge)_inventory_icon.png");
-        public static readonly Unique GrandSpectrumLife = new("Grand Spectrum (Life)", EItemType.CrimsonJewel, "78px-Grand_Spectrum_(Crimson_Jewel,_life)_inventory_icon.png");
-        public static readonly Unique GrandSpectrumResistance = new("Grand Spectrum (Resistance)", EItemType.CrimsonJewel, "Grand_Spectrum_(Crimson_Jewel,_resistance)_inventory_icon.png");
-        public static readonly Unique GrandSpectrumAvoidAilment = new("Grand Spectrum (Avoid Ailments)", EItemType.ViridianJewel, "78px-Grand_Spectrum_(Viridian_Jewel,_ailment_avoidance)_inventory_icon.png");
+        public static readonly Unique GrandSpectrumCrit = new("Grand Spectrum (Critical Strike Chance)", EItemType.CobaltJewel, "Grand_Spectrum_(Cobalt_Jewel,_crit_chance)_inventory_icon.png");
+        public static readonly Unique GrandSpectrumMinion = new("Grand Spectrum (Critical Strike Multiplier)", EItemType.CobaltJewel, "78px-Grand_Spectrum_(Cobalt_Jewel,_minion_crit_multi)_inventory_icon.png");
+        public static readonly Unique GrandSpectrumPowercharge = new("Grand Spectrum (Power Charges)", EItemType.CobaltJewel, "78px-Grand_Spectrum_(Cobalt_Jewel,_power_charge)_inventory_icon.png");
+        public static readonly Unique GrandSpectrumEnduranceCharge = new("Grand Spectrum (Endurance Charges)", EItemType.CrimsonJewel, "78px-Grand_Spectrum_(Crimson_Jewel,_endurance_charge)_inventory_icon.png");
+        public static readonly Unique GrandSpectrumLife = new("Grand Spectrum (Max Life)", EItemType.CrimsonJewel, "78px-Grand_Spectrum_(Crimson_Jewel,_life)_inventory_icon.png");
+        public static readonly Unique GrandSpectrumResistance = new("Grand Spectrum (Elemental Resist)", EItemType.CrimsonJewel, "Grand_Spectrum_(Crimson_Jewel,_resistance)_inventory_icon.png");
+        public static readonly Unique GrandSpectrumAvoidAilment = new("Grand Spectrum (Avoid Elemental Ailments)", EItemType.ViridianJewel, "78px-Grand_Spectrum_(Viridian_Jewel,_ailment_avoidance)_inventory_icon.png");
         public static readonly Unique GrandSpectrumElementalDamage = new("Grand Spectrum (Elemental Damage)", EItemType.ViridianJewel, "Grand_Spectrum_(Viridian_Jewel,_elemental_damage)_inventory_icon.png");
-        public static readonly Unique GrandSpectrumFrenzyCharge = new("Grand Spectrum (Frenzy Charge)", EItemType.ViridianJewel, "78px-Grand_Spectrum_(Viridian_Jewel,_frenzy_charge)_inventory_icon.png");
+        public static readonly Unique GrandSpectrumFrenzyCharge = new("Grand Spectrum (Frenzy Charges)", EItemType.ViridianJewel, "78px-Grand_Spectrum_(Viridian_Jewel,_frenzy_charge)_inventory_icon.png");
 
         public static readonly Unique PutridSeed = new("Putrid Seed", EItemType.MyceliumCore, "78px-Mycelium_Core_inventory_icon.png");
 
