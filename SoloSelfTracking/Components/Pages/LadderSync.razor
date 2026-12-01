@@ -1,0 +1,248 @@
+﻿@page "/ladder"
+@using System.Text.Json
+@using SoloSelfTracking.Models
+@using SoloSelfTracking.Repositories
+@using SoloSelfTracking.Utilities.API
+@inject PoELadderApiAdapter PoELadder
+@inject LadderRepository LadderRepository
+@rendermode InteractiveServer
+
+<PageTitle>Ladder Integration</PageTitle>
+
+<h3>Ladder Integration</h3>
+
+<div class="ladder-panel">
+    <div class="form-group">
+        <label for="userId">Path of Exile User ID</label>
+        <div class="input-group">
+            <input id="userId"
+                   class="form-control"
+                   @bind="UserId"
+                   placeholder="Account name-discriminator" />
+            <button class="btn btn-primary"
+                    @onclick="LoadLeaguesAsync"
+                    disabled="@string.IsNullOrWhiteSpace(UserId)">
+                Load Leagues
+            </button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="league">League</label>
+        <select id="league"
+                class="form-select"
+                @bind="SelectedLeague"
+                disabled="@(Leagues.Count == 0)">
+            <option value="">Select a league...</option>
+            @foreach (var league in Leagues)
+            {
+                <option value="@league">@league</option>
+            }
+        </select>
+    </div>
+
+    <button class="btn btn-primary"
+            @onclick="DownloadOwnershipAsync"
+            disabled="@(IsLoading || string.IsNullOrWhiteSpace(SelectedLeague))">
+        Download Ownership Data
+    </button>
+
+    @if (IsLoading)
+    {
+        <p class="status-message">Loading...</p>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <p class="error-message">@ErrorMessage</p>
+    }
+
+    @if (OwnershipData.Count > 0)
+    {
+        <div class="ownership-summary">
+            <h4>Ownership Data</h4>
+            <p>@OwnershipData.Count entries downloaded.</p>
+        </div>
+    }
+</div>
+
+@code {
+    private string UserId { get; set; } = string.Empty;
+    private string SelectedLeague { get; set; } = string.Empty;
+    private DateTime LastUpdated { get; set; }
+
+    private List<string> Leagues { get; set; } = new();
+    private List<string> OwnershipData { get; set; } = new();
+
+    private bool IsLoading { get; set; }
+    private string ErrorMessage { get; set; } = string.Empty;
+
+    private LadderRecord LadderData;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        LadderData = await LadderRepository.GetAsync();
+        UserId = LadderData.Username;
+        SelectedLeague = LadderData.League;
+        OwnershipData = LadderData.OwnedUniques;
+        LastUpdated = LadderData.LastUpdate;
+    }
+
+    private async Task LoadLeaguesAsync()
+    {
+        IsLoading = true;
+        ErrorMessage = string.Empty;
+        Leagues.Clear();
+        SelectedLeague = string.Empty;
+        OwnershipData.Clear();
+
+        try
+        {
+            var result = await PoELadder.GetUserLaddersAsync(UserId.Trim());
+
+            Leagues = ExtractLeagues(result);
+
+            if (Leagues.Count == 0)
+                ErrorMessage = "No leagues were found for this user.";
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Failed to load leagues: {ex.Message}";
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    private async Task DownloadOwnershipAsync()
+    {
+        if (string.IsNullOrWhiteSpace(SelectedLeague))
+            return;
+
+        IsLoading = true;
+        ErrorMessage = string.Empty;
+        OwnershipData.Clear();
+
+        try
+        {
+            var result = await PoELadder.GetUserOwnershipAsync(
+                UserId.Trim(),
+                SelectedLeague);
+
+            OwnershipData = ExtractOwnership(result);
+            LadderData = new LadderRecord()
+            {
+                LastUpdate = DateTime.UtcNow,
+                Username = UserId,
+                League = SelectedLeague,
+                OwnedUniques = OwnershipData
+            };
+            await LadderRepository.SaveAsync(LadderData);
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Failed to download ownership data: {ex.Message}";
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    private static List<string> ExtractLeagues(JsonElement result)
+    {
+        var leagues = new List<string>();
+
+        if (result.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var entry in result.EnumerateArray())
+            {
+                if (entry.ValueKind == JsonValueKind.String)
+                {
+                    var value = entry.GetString();
+                    if (!string.IsNullOrWhiteSpace(value))
+                        leagues.Add(value);
+                }
+                else if (entry.ValueKind == JsonValueKind.Object)
+                {
+                    var value = GetStringProperty(
+                        entry,
+                        "ladderIdentifier",
+                        "identifier",
+                        "league",
+                        "name");
+
+                    if (!string.IsNullOrWhiteSpace(value))
+                        leagues.Add(value);
+                }
+            }
+        }
+
+        return leagues.Distinct().OrderBy(x => x).ToList();
+    }
+
+    private static List<string> ExtractOwnership(JsonElement result)
+    {
+        var ownership = new List<string>();
+
+        void AddEntry(JsonElement entry)
+        {
+            if (entry.ValueKind == JsonValueKind.String)
+            {
+                var value = entry.GetString();
+
+                if (!string.IsNullOrWhiteSpace(value))
+                    ownership.Add(value);
+
+                return;
+            }
+
+            if (entry.ValueKind == JsonValueKind.Object)
+            {
+                if (entry.TryGetProperty("name", out var name) &&
+                    name.ValueKind == JsonValueKind.String)
+                {
+                    var value = name.GetString();
+
+                    if (!string.IsNullOrWhiteSpace(value))
+                        ownership.Add(value);
+
+                    return;
+                }
+            }
+
+            ownership.Add(entry.GetRawText());
+        }
+
+        if (result.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var entry in result.EnumerateArray())
+                AddEntry(entry);
+        }
+        else if (result.ValueKind != JsonValueKind.Null &&
+                 result.ValueKind != JsonValueKind.Undefined)
+        {
+            AddEntry(result);
+        }
+
+        return ownership;
+    }
+
+    private static string? GetStringProperty(
+        JsonElement element,
+        params string[] propertyNames)
+    {
+        foreach (var propertyName in propertyNames)
+        {
+            if (element.TryGetProperty(propertyName, out var value) &&
+                value.ValueKind == JsonValueKind.String)
+            {
+                return value.GetString();
+            }
+        }
+
+        return null;
+    }
+}

@@ -18,6 +18,8 @@ namespace SoloSelfTracking.Data
         public DbSet<Settings> Settings => Set<Settings>();
         public DbSet<FateRecord> FateRecords => Set<FateRecord>();
         public DbSet<RegexRecord> RegexRecords => Set<RegexRecord>();
+        public DbSet<LadderRecord> LadderRecords => Set<LadderRecord>();
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -111,6 +113,9 @@ namespace SoloSelfTracking.Data
                 .HasKey(x => x.Id);
 
             modelBuilder.Entity<RegexRecord>()
+                .HasKey(x => x.Id);
+
+            modelBuilder.Entity<LadderRecord>()
                 .HasKey(x => x.Id);
         }
     }

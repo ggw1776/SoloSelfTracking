@@ -147,6 +147,32 @@ namespace SoloSelfTracking.Migrations
                     b.UseTphMappingStrategy();
                 });
 
+            modelBuilder.Entity("SoloSelfTracking.Models.LadderRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("LastUpdate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("League")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.PrimitiveCollection<string>("OwnedUniques")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LadderRecords");
+                });
+
             modelBuilder.Entity("SoloSelfTracking.Models.RegexRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -218,6 +244,9 @@ namespace SoloSelfTracking.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("EnableLab")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("EnableLadder")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("EnableLogReader")

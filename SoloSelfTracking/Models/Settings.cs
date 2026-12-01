@@ -42,5 +42,6 @@
         public bool EnableKingsmarchShipping { get; set; } = true;
         public bool EnableKingsmarchMapping { get; set; } = true;
         public bool EnableBlight { get; set; } = true;
+        public bool EnableLadder { get; set; } = true;
     }
 }
