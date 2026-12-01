@@ -40,7 +40,7 @@ builder.Services.AddHttpClient<PoELadderApiAdapter>(client =>
 
     client.Timeout = TimeSpan.FromSeconds(30);
 
-    client.DefaultRequestHeaders.UserAgent.ParseAdd("SoloSelfTracking/alpha-0.19.0");
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("SoloSelfTracking/alpha-0.19.1");
 });
 
 
