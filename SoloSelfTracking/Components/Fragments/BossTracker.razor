@@ -1006,7 +1006,7 @@ else
     private string GetOwned(string itemName)
     {
         var item = ItemIndex.FindItem(itemName);
-        if (!UserSettings.EnableLadder || item == null || item.GetType() != typeof(Unique))
+        if (!UserSettings.EnableLadder || item == null || item.GetType() != typeof(Unique) || item.BaseType.ToString().Contains("Relic"))
             return string.Empty;
 
         return LadderRecords?.OwnedUniques?.Contains(itemName, StringComparer.OrdinalIgnoreCase) == true ? string.Empty : "unowned";
