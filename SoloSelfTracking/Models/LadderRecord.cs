@@ -46,42 +46,14 @@ namespace SoloSelfTracking.Models
         {
             var ownership = new List<string>();
 
-            void AddEntry(JsonElement entry)
-            {
-                if (entry.ValueKind == JsonValueKind.String)
-                {
-                    var value = entry.GetString();
-
-                    if (!string.IsNullOrWhiteSpace(value))
-                        ownership.Add(value);
-
-                    return;
-                }
-
-                if (entry.ValueKind == JsonValueKind.Object)
-                {
-                    if (entry.TryGetProperty("name", out var name) &&
-                        name.ValueKind == JsonValueKind.String)
-                    {
-                        var value = name.GetString();
-
-                        if (!string.IsNullOrWhiteSpace(value))
-                            ownership.Add(value);
-
-                        return;
-                    }
-                }
-                ownership.Add(entry.GetRawText());
-            }
-
             if (result.ValueKind == JsonValueKind.Array)
             {
                 foreach (var entry in result.EnumerateArray())
-                    AddEntry(entry);
+                    AddEntry(ref ownership, entry);
             }
             else if (result.ValueKind != JsonValueKind.Null && result.ValueKind != JsonValueKind.Undefined)
             {
-                AddEntry(result);
+                AddEntry(ref ownership, result);
             }
 
             return ownership;
@@ -99,6 +71,43 @@ namespace SoloSelfTracking.Models
             }
 
             return null;
+        }
+
+        private static void AddEntry(ref List<string> ownership, JsonElement entry)
+        {
+            if (entry.ValueKind == JsonValueKind.String)
+            {
+                var value = entry.GetString();
+
+                if (!string.IsNullOrWhiteSpace(value))
+                    ownership.Add(value);
+
+                return;
+            }
+
+            if (entry.ValueKind == JsonValueKind.Object)
+            {
+                if (entry.TryGetProperty("owned", out var owned) &&
+                    owned.ValueKind == JsonValueKind.False)
+                    return;
+
+                if (entry.TryGetProperty("name", out var name) &&
+                    name.ValueKind == JsonValueKind.String)
+                {
+                    var value = name.GetString();
+
+                    if (entry.TryGetProperty("disambiguation", out var disambiguation) &&
+                        disambiguation.ValueKind == JsonValueKind.String)
+                        value = string.Format("{0} ({1})", value, disambiguation);
+
+
+                        if (!string.IsNullOrWhiteSpace(value))
+                        ownership.Add(value);
+
+                    return;
+                }
+            }
+            ownership.Add(entry.GetRawText());
         }
     }
 }
