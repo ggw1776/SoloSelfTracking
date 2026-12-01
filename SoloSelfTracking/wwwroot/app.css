@@ -2246,3 +2246,79 @@ min-width:250px;
     border-radius: var(--poe-radius);
     padding: 12px;
 }
+
+
+.ladder-panel {
+    background: var(--poe-panel);
+    border: 1px solid var(--poe-border);
+    border-radius: var(--poe-radius);
+    padding: 1rem;
+    max-width: 650px;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.4rem;
+        color: var(--poe-gold);
+    }
+
+.ladder-panel input,
+.ladder-panel select {
+    background: var(--poe-bg-secondary);
+    color: var(--poe-text);
+    border: 1px solid var(--poe-border);
+    border-radius: var(--poe-radius);
+}
+
+    .ladder-panel input:focus,
+    .ladder-panel select:focus {
+        border-color: var(--poe-gold);
+        box-shadow: none;
+    }
+
+.ladder-panel button {
+    border-radius: var(--poe-radius);
+}
+
+.status-message {
+    margin-top: 1rem;
+    color: var(--poe-gold);
+}
+
+.error-message {
+    margin-top: 1rem;
+    color: var(--poe-red-hover);
+}
+
+.ownership-summary {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--poe-border);
+}
+
+    .ownership-summary h4 {
+        color: var(--poe-gold);
+    }
+
+.ssf-footer {
+    text-align: center;
+    border: none !important;
+    margin-top: 20px;
+}
+
+.unowned {
+    border: 1px solid #AA0000;
+    filter: grayscale(20%);
+    opacity: 1;
+    color: #FF0000;
+}
+
+    .unowned:hover {
+        border-color: var(--poe-red-hover);
+        filter: grayscale(0%);
+        opacity: 1;
+    }

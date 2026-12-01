@@ -522,6 +522,31 @@
             </div>
         </div>
 
+        
+        <div class="settings-section">
+            <h5>Integrations</h5>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableLadder">
+                        Enable PoE Ladder Integration
+                    </label>
+                    <p>
+                        Shows the configuration page for PoE Ladder Integration. When enabled, adds an indicator for uncollected uniques. In addition, periodically updates your Ladder completion status every 2 hours.
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="EnableLadder"
+                           type="checkbox"
+                           checked="@StoredSettings.EnableLadder"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.EnableLadder), e)" />
+                           <span class="setting-slider"></span>
+                       </label>
+            </div>
+        </div>
+
         <div class="settings-section">
             <h5>Fun Settings</h5>
 
@@ -701,6 +726,9 @@
                 break;
             case nameof(StoredSettings.EnableTimerSounds):
                 StoredSettings.EnableTimerSounds = value;
+                break;
+            case nameof(StoredSettings.EnableLadder):
+                StoredSettings.EnableLadder = value;
                 break;
             default:
                 return;

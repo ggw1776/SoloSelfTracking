@@ -25,18 +25,18 @@
         public static readonly GemItem PactOfLycia = new("Pact Of Lycia", "Pact_of_Lycia_inventory_icon.png");
         public static readonly GemItem CommunionSupport = new("Communion Support", "Communion_Support_inventory_icon.png");
         public static readonly GemItem EldritchBlasphemySupport = new("Eldritch Blasphemy Support", "Eldritch_Blasphemy_Support_inventory_icon.png");
-        public static readonly GemItem CrystalfallSupport = new("Crystalfall Support");
+        public static readonly GemItem CrystalfallSupport = new("Crystalfall Support", "Crystalfall_Support_inventory_icon.png");
 
-        public static readonly GemItem GreaterUnleashSupport = new("Greater Unleash Support");
-        public static readonly GemItem PacifismSupport = new("Pacifism Support");
-        public static readonly GemItem MachinationsSupport = new("Machinations Support");
-        public static readonly GemItem VaalTemptationSupport = new("Vaal Temptation Support");
+        public static readonly GemItem GreaterUnleashSupport = new("Greater Unleash Support", "Greater_Unleash_Support_inventory_icon.png");
+        public static readonly GemItem PacifismSupport = new("Pacifism Support", "Pacifism_Support_inventory_icon.png");
+        public static readonly GemItem MachinationsSupport = new("Machinations Support", "Machinations_Support_inventory_icon.png");
+        public static readonly GemItem VaalTemptationSupport = new("Vaal Temptation Support", "Vaal_Temptation_Support_inventory_icon.png");
         public static readonly GemItem HextoadSupport = new("Hextoad Support", "Hextoad_Support_inventory_icon.png");
         public static readonly GemItem HexpassSupport = new("Hexpass Support", "Hexpass_Support_inventory_icon.png");
         public static readonly GemItem FoulgraspSupport = new("Foulgrasp Support", "Foulgrasp_Support_inventory_icon.png");
         public static readonly GemItem HivebornSupport = new("Hiveborn Support", "Hiveborn_Support_inventory_icon.png");
         public static readonly GemItem TransfusionSupport = new("Transfusion Support", "Transfusion_Support_inventory_icon.png");
 
-        public static readonly GemItem GreaterSpellEchoSupport = new("Greater Spell Echo Support");
+        public static readonly GemItem GreaterSpellEchoSupport = new("Greater Spell Echo Support", "Greater_Spell_Echo_Support_inventory_icon.png");
     }
 }

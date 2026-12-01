@@ -8,6 +8,7 @@
 @inject KillRecordRepository Repository
 @inject SettingsRepository UserSettingsRepository
 @inject TriggerService TriggerNavigateService
+@inject LadderRepository LadderRepository
 @inject IJSRuntime JS
 
 <PageTitle>@Title</PageTitle>
@@ -236,7 +237,8 @@ else if (ShowSoloTitle)
                                     ? "btn-success"
                                     : "btn-outline-secondary")
                             @(isMatch ? "drop-search-match" : "")
-                            @(!string.IsNullOrWhiteSpace(DropSearch) && !isMatch ? "drop-search-dimmed" : "")"
+                            @(!string.IsNullOrWhiteSpace(DropSearch) && !isMatch ? "drop-search-dimmed" : "")
+                            @GetOwned(drop.Item.DisplayName)"
                                 @onclick="(args) =>
                                 {
                                     if (args.CtrlKey)
@@ -572,6 +574,7 @@ else
 
     private Settings UserSettings;
     private TriggerService _navigateService;
+    private LadderRecord LadderRecords;
 
     private List<DropOption> CurrentDrops =>
         string.IsNullOrEmpty(SelectedBoss)
@@ -607,6 +610,11 @@ else
         _navigateService.OnTriggerDeathAsync = HandleDeathTrigger;
 
         IsSmartDisplay = UserSettings.EnableSmartDisplay || ForceSmartDisplay;
+
+        if (UserSettings.EnableLadder)
+        {
+            LadderRecords = await LadderRepository.GetAsync();
+        }
     }
 
     private void SelectBoss(string boss)
@@ -993,5 +1001,14 @@ else
 
         StateHasChanged();
         await Task.CompletedTask;
+    }
+
+    private string GetOwned(string itemName)
+    {
+        var item = ItemIndex.FindItem(itemName);
+        if (!UserSettings.EnableLadder || item == null || item.GetType() != typeof(Unique) || item.BaseType.ToString().Contains("Relic"))
+            return string.Empty;
+
+        return LadderRecords?.OwnedUniques?.Contains(itemName, StringComparer.OrdinalIgnoreCase) == true ? string.Empty : "unowned";
     }
 }

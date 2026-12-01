@@ -2,7 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using SoloSelfTracking.Components;
 using SoloSelfTracking.Data;
 using SoloSelfTracking.Repositories;
+using SoloSelfTracking.Services;
 using SoloSelfTracking.Utilities;
+using SoloSelfTracking.Utilities.API;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,9 +30,21 @@ builder.Services.AddScoped<IncursionRecordRepository>();
 builder.Services.AddScoped<SettingsRepository>();
 builder.Services.AddScoped<FateRecordRepository>();
 builder.Services.AddScoped<RegexRecordRepository>();
+builder.Services.AddScoped<LadderRepository>();
 
 builder.Services.AddScoped<TriggerService>();
 
+builder.Services.AddHttpClient<PoELadderApiAdapter>(client =>
+{
+    client.BaseAddress = new Uri("https://poeladder.com/");
+
+    client.Timeout = TimeSpan.FromSeconds(30);
+
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("SoloSelfTracking/alpha-0.19.0");
+});
+
+
+builder.Services.AddHostedService<PoELadderUpdateService>();
 
 
 var app = builder.Build();

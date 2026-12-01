@@ -117,7 +117,7 @@
         public static DivinationCard Hubris = new("Hubris");
         public static DivinationCard Humility = new("Humility");
         public static DivinationCard HuntersResolve = new("Hunter's Resolve");
-        public static DivinationCard HuntersReward = new("Hunter's Reward");
+        public static DivinationCard HuntersReward = new("Hunter's Reward", "Hunter's_Reward_card_art.png");
         public static DivinationCard ISeeBrothers = new("I See Brothers");
         public static DivinationCard ImmortalResolve = new("Immortal Resolve");
         public static DivinationCard ImperfectMemories = new("Imperfect Memories", "Imperfect_Memories_card_art.png");
@@ -179,7 +179,7 @@
         public static DivinationCard ScholarOfTheSeas = new("Scholar of the Seas");
         public static DivinationCard SevenYearsBadLuck = new("Seven Years Bad Luck");
         public static DivinationCard ShardOfFate = new("Shard of Fate");
-        public static DivinationCard SilenceAndFrost = new("Silence and Frost");
+        public static DivinationCard SilenceAndFrost = new("Silence and Frost", "Silence_and_Frost_card_art.png");
         public static DivinationCard SocietysRemorse = new("Society's Remorse");
         public static DivinationCard SomethingDark = new("Something Dark", "Something_Dark_card_art.png");
         public static DivinationCard SoulQuenched = new("Soul Quenched");
