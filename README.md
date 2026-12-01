@@ -24,15 +24,24 @@ Existing tools are focused on trade and track things like div/hour. This tool wi
 
 # CURRENT FEATURES
 
-<img width="1904" height="912" alt="image" src="https://github.com/user-attachments/assets/a48dad75-7ea7-4ce0-8c2e-e2271dd7fb24" />
-<img width="1912" height="808" alt="image" src="https://github.com/user-attachments/assets/94a7303f-1b2b-4a1d-967c-dbde7f70038d" />
+<img width="1485" height="1028" alt="image" src="https://github.com/user-attachments/assets/bf8375fe-f86f-4c26-ad60-a264d7c5309f" />
 
+<img width="1488" height="1028" alt="image" src="https://github.com/user-attachments/assets/d0eebf12-0b26-46e6-9ad7-fa5fcf6755bd" />
 
-nightmare map tracking and tracking for many bosses, incursions (tbd make this actually descriptive later), anomaly rush
-all pages support copy/paste for maps and drops. only simulacrum currently supports unid'd uniques.
-
-control + click on items to navigate to poe wiki
-
+- Tracking for boss kills, kill time, and drops
+- Copy/paste handling to import drops from PoE into the tracker
+- Control + Click on items to navigate to its PoE Wiki page
+- Configurable settings to hide or show trackers that you're interested in
+- Client.txt monitor that reminds you to restock teleport scrolls, automatically starts timers for (most) boss areas, and automatically stops timers when you die/return to your hideout.
+- Viscera/Fate Rush tracking (WIP)
+- Anomaly Rush tracking (auto controls currently out of date as of 3.30)
+- Simulacrum tracking, including tracking drops from each wave
+- Tracking for: Sanctum, Lab, Heist, Incursion, Blight, Nightmare Maps, Bosses, Invitation Bosses, Uber Bosses
+- Log for T0 Uniques
+- Timelines to visualize bossing history
+- Regex Storage
+- Search widgets for poewiki and poedb
+- PoE Ladder Integration to show missing uniques
 
 # PLANNED FEATURES
 
