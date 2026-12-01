@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using SoloSelfTracking.Components;
 using SoloSelfTracking.Data;
 using SoloSelfTracking.Repositories;
+using SoloSelfTracking.Services;
 using SoloSelfTracking.Utilities;
 using SoloSelfTracking.Utilities.API;
 
@@ -42,6 +43,8 @@ builder.Services.AddHttpClient<PoELadderApiAdapter>(client =>
     client.DefaultRequestHeaders.UserAgent.ParseAdd("SoloSelfTracking/alpha-0.19.0");
 });
 
+
+builder.Services.AddHostedService<PoELadderUpdateService>();
 
 
 var app = builder.Build();

@@ -62,6 +62,7 @@
         <div class="ownership-summary">
             <h4>Ownership Data</h4>
             <p>@OwnershipData.Count entries downloaded.</p>
+            <p>Last Updated: @LastUpdated.ToLocalTime()</p>
         </div>
     }
 </div>
@@ -84,6 +85,7 @@
     {
         LadderData = await LadderRepository.GetAsync();
         UserId = LadderData.Username;
+        Leagues.Add(LadderData.League);
         SelectedLeague = LadderData.League;
         OwnershipData = LadderData.OwnedUniques;
         LastUpdated = LadderData.LastUpdate;
@@ -101,7 +103,7 @@
         {
             var result = await PoELadder.GetUserLaddersAsync(UserId.Trim());
 
-            Leagues = ExtractLeagues(result);
+            Leagues = LadderRecord.ExtractLeagues(result);
 
             if (Leagues.Count == 0)
                 ErrorMessage = "No leagues were found for this user.";
@@ -127,11 +129,8 @@
 
         try
         {
-            var result = await PoELadder.GetUserOwnershipAsync(
-                UserId.Trim(),
-                SelectedLeague);
-
-            OwnershipData = ExtractOwnership(result);
+            var result = await PoELadder.GetUserOwnershipAsync(UserId.Trim(), SelectedLeague);
+            OwnershipData = LadderRecord.ExtractOwnership(result);
             LadderData = new LadderRecord()
             {
                 LastUpdate = DateTime.UtcNow,
@@ -149,100 +148,5 @@
         {
             IsLoading = false;
         }
-    }
-
-    private static List<string> ExtractLeagues(JsonElement result)
-    {
-        var leagues = new List<string>();
-
-        if (result.ValueKind == JsonValueKind.Array)
-        {
-            foreach (var entry in result.EnumerateArray())
-            {
-                if (entry.ValueKind == JsonValueKind.String)
-                {
-                    var value = entry.GetString();
-                    if (!string.IsNullOrWhiteSpace(value))
-                        leagues.Add(value);
-                }
-                else if (entry.ValueKind == JsonValueKind.Object)
-                {
-                    var value = GetStringProperty(
-                        entry,
-                        "ladderIdentifier",
-                        "identifier",
-                        "league",
-                        "name");
-
-                    if (!string.IsNullOrWhiteSpace(value))
-                        leagues.Add(value);
-                }
-            }
-        }
-
-        return leagues.Distinct().OrderBy(x => x).ToList();
-    }
-
-    private static List<string> ExtractOwnership(JsonElement result)
-    {
-        var ownership = new List<string>();
-
-        void AddEntry(JsonElement entry)
-        {
-            if (entry.ValueKind == JsonValueKind.String)
-            {
-                var value = entry.GetString();
-
-                if (!string.IsNullOrWhiteSpace(value))
-                    ownership.Add(value);
-
-                return;
-            }
-
-            if (entry.ValueKind == JsonValueKind.Object)
-            {
-                if (entry.TryGetProperty("name", out var name) &&
-                    name.ValueKind == JsonValueKind.String)
-                {
-                    var value = name.GetString();
-
-                    if (!string.IsNullOrWhiteSpace(value))
-                        ownership.Add(value);
-
-                    return;
-                }
-            }
-
-            ownership.Add(entry.GetRawText());
-        }
-
-        if (result.ValueKind == JsonValueKind.Array)
-        {
-            foreach (var entry in result.EnumerateArray())
-                AddEntry(entry);
-        }
-        else if (result.ValueKind != JsonValueKind.Null &&
-                 result.ValueKind != JsonValueKind.Undefined)
-        {
-            AddEntry(result);
-        }
-
-        return ownership;
-    }
-
-    private static string? GetStringProperty(
-        JsonElement element,
-        params string[] propertyNames)
-    {
-        foreach (var propertyName in propertyNames)
-        {
-            if (element.TryGetProperty(propertyName, out var value) &&
-                value.ValueKind == JsonValueKind.String)
-            {
-                return value.GetString();
-            }
-        }
-
-        return null;
     }
 }
