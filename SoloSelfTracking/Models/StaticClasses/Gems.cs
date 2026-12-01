@@ -24,7 +24,7 @@
         public static readonly GemItem ScornfulHeraldSupport = new("Scornful Herald Support", "Scornful_Herald_Support_inventory_icon.png");
         public static readonly GemItem PactOfLycia = new("Pact Of Lycia", "Pact_of_Lycia_inventory_icon.png");
         public static readonly GemItem CommunionSupport = new("Communion Support", "Communion_Support_inventory_icon.png");
-        public static readonly GemItem EldrichBlasphemySupport = new("Eldrich Blasphemy Support");
+        public static readonly GemItem EldritchBlasphemySupport = new("Eldritch Blasphemy Support", "Eldritch_Blasphemy_Support_inventory_icon.png");
         public static readonly GemItem CrystalfallSupport = new("Crystalfall Support");
 
         public static readonly GemItem GreaterUnleashSupport = new("Greater Unleash Support");

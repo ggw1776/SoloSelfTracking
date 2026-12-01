@@ -310,7 +310,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.Nebuloch, 8f),
             new(Uniques.Shimmeron, 8f),
             new(Uniques.WatchersEye, 40f),
-            new(Gems.EldrichBlasphemySupport, 10f),
+            new(Gems.EldritchBlasphemySupport, 10f),
             new(Currencies.OrbOfDominance, 2f),
             new(Currencies.EldersExaltedOrb, 12f),
             new(DivinationCards.VoidOfTheElements, 0.5f),
