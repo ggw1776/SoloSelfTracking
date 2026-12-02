@@ -1,11 +1,16 @@
 ﻿@page "/ladder"
-@using System.Text.Json
+@using SoloSelfTracking.Interfaces
 @using SoloSelfTracking.Models
 @using SoloSelfTracking.Repositories
+@using SoloSelfTracking.Utilities
 @using SoloSelfTracking.Utilities.API
+@using Microsoft.JSInterop
 @inject PoELadderApiAdapter PoELadder
 @inject LadderRepository LadderRepository
 @rendermode InteractiveServer
+@implements IPastable
+@inject IJSRuntime JS
+@implements IAsyncDisposable
 
 <PageTitle>Ladder Integration</PageTitle>
 
@@ -63,6 +68,7 @@
             <h4>Ownership Data</h4>
             <p>@OwnershipData.Count entries downloaded.</p>
             <p>Last Updated: @LastUpdated.ToLocalTime()</p>
+            <p>Paste an item on this page to check if it has been collected.</p>
         </div>
     }
 </div>
@@ -79,6 +85,8 @@
     private string ErrorMessage { get; set; } = string.Empty;
 
     private LadderRecord LadderData;
+    private IJSObjectReference? _pasteModule;
+    private DotNetObjectReference<LadderSync>? _dotNetReference;
 
 
     protected override async Task OnInitializedAsync()
@@ -89,6 +97,20 @@
         SelectedLeague = LadderData.League;
         OwnershipData = LadderData.OwnedUniques;
         LastUpdated = LadderData.LastUpdate;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        _pasteModule = await JS.InvokeAsync<IJSObjectReference>(
+            "import", "./js/pastehelper.js");
+
+        _dotNetReference = DotNetObjectReference.Create(this);
+
+        await _pasteModule.InvokeVoidAsync(
+            "attachPasteHandler", _dotNetReference);
     }
 
     private async Task LoadLeaguesAsync()
@@ -130,7 +152,7 @@
         if (string.IsNullOrWhiteSpace(SelectedLeague))
             return;
 
-        
+
         var lastUpdateDiff = DateTime.UtcNow - LastUpdated;
         if (lastUpdateDiff < TimeSpan.FromMinutes(5))
         {
@@ -163,5 +185,56 @@
         {
             IsLoading = false;
         }
+    }
+
+    [JSInvokable]
+    public async Task<bool> HandlePastedItem(string pastedText)
+    {
+        var lines = pastedText.Split(
+            new[] { "\r\n", "\n", "\r" },
+            StringSplitOptions.RemoveEmptyEntries);
+
+        if (lines.Length < 3)
+            return false;
+
+        var possibleNames = lines.Take(3).Select(x => x.Trim()).ToList();
+        Item? item = null;
+        foreach (var name in possibleNames)
+        {
+            var adjustedName = name.Replace("Foulborn ", "");
+            item = ItemIndex.FindItem(adjustedName);
+            if (item != null && item.GetType() == typeof(Unique))
+                break;                
+        }
+
+        var result = false;
+        if (item is not null)
+        {
+            if (OwnershipData.Contains(item.DisplayName))
+            {
+                await JS.InvokeAsync<string?>("notificationUtilities.success", string.Format("You've collected {0} in {1}.", item.DisplayName, SelectedLeague));
+            }
+            else
+            {
+                await JS.InvokeAsync<string?>("notificationUtilities.error", string.Format("You've haven't collected {0} in {1}.", item.DisplayName, SelectedLeague));
+            }
+            result = true;
+        }
+        return result;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_pasteModule is not null)
+        {
+            try
+            {
+                await _pasteModule.InvokeVoidAsync("detachPasteHandler");
+                await _pasteModule.DisposeAsync();
+            }
+            catch (Exception e) { }
+        }
+
+        _dotNetReference?.Dispose();
     }
 }

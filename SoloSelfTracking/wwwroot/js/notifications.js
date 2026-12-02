@@ -19,6 +19,12 @@ async function playStrudelSound(pattern, duration = 2) {
 
 
 window.notificationUtilities = {
+    success: async function (text) {
+        toastr.success(text);
+    },
+    error: async function (text) {
+        toastr.error(text);
+    },
     warning: async function (text) {
         toastr.warning(text);
         await playStrudelSound(`
