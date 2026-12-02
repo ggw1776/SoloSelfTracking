@@ -1296,8 +1296,10 @@ namespace SoloSelfTracking.Models.StaticClasses
         public readonly static List<DropTableEntry> Heist =
         [
             new(Currencies.OrbOfAnnulment, 0f, true),
+            new(Currencies.OrbOfChance, 0f, true),
             new(Currencies.AncientOrb, 0f, true),
             new(Currencies.ChaosOrb, 0f, true),
+            new(Currencies.ExaltedOrb, 0f, true),
             new(Currencies.DivineOrb, 0f, true),
             new(Currencies.TemperingOrb, 0f, true),
             new(Currencies.TailoringOrb, 0f, true),
