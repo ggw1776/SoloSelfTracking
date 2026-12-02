@@ -80,6 +80,46 @@
                            <span class="setting-slider"></span>
                        </label>
             </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="ShowReportedRate">
+                        Show Reported Drop Rate
+                    </label>
+                    <p>
+                        Shows the reported drop rate for items in the analysis page, as sourced from the PoE Wiki.
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="ShowReportedRate"
+                           type="checkbox"
+                           checked="@StoredSettings.ShowReportedRate"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.ShowReportedRate), e)" />
+                           <span class="setting-slider"></span>
+                       </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="ShowExpectedDrops">
+                        Show Expected Drops
+                    </label>
+                    <p>
+                        Shows the number of expected drops for an item, based on the reported rate and the number of kills for that boss. Rounds down.
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="ShowExpectedDrops"
+                           type="checkbox"
+                           checked="@StoredSettings.ShowExpectedDrops"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.ShowExpectedDrops), e)" />
+                           <span class="setting-slider"></span>
+                       </label>
+            </div>
         </div>
 
         <div class="settings-section">
@@ -770,6 +810,12 @@
                 StoredSettings.ShowZeroDrops = value;
                 break;
             case nameof(StoredSettings.EnableLinkDirectory):
+                StoredSettings.EnableLinkDirectory = value;
+                break;
+            case nameof(StoredSettings.ShowReportedRate):
+                StoredSettings.EnableLinkDirectory = value;
+                break;
+            case nameof(StoredSettings.ShowExpectedDrops):
                 StoredSettings.EnableLinkDirectory = value;
                 break;
             default:
