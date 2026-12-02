@@ -1,7 +1,8 @@
-﻿@using SoloSelfTracking.Models
+﻿@using ApexCharts
+@using SoloSelfTracking.Models
+@using SoloSelfTracking.Models.StaticClasses
 @using SoloSelfTracking.Repositories
 @using SoloSelfTracking.Utilities
-@using ApexCharts
 @rendermode InteractiveServer
 @inject KillRecordRepository Repository
 @inject IJSRuntime JS
@@ -267,6 +268,8 @@ else
                     <tbody>
                         @foreach (var row in DropRateRows)
                         {
+                            @if (!UserSettings.ShowZeroDrops && row.DropCount == 0)
+                                continue;
                             var it = ItemIndex.FindItem(row.Item);
                             <tr @key="(row.Boss, row.Item)">
                                 @if (Bosses.Count > 1)
@@ -438,23 +441,31 @@ else
             {
                 var bossKills = group.ToList();
 
-                var items = bossKills
-                    .SelectMany(k => k.Drops).Select(d => d.Drop)
+                var recordedItems = bossKills
+                    .SelectMany(k => k.Drops)
+                    .Select(d => d.Drop);
+
+                var tableItems = GetDropTable(group.Key).Select(d => d.Drop.DisplayName);
+
+                var items = recordedItems
+                    .Concat(tableItems)
                     .Distinct(StringComparer.OrdinalIgnoreCase);
 
                 foreach (var item in items)
                 {
                     var matchingKills = bossKills.Count(k =>
-                        k.Drops.Select(d => d.Drop).Contains(
-                            item, StringComparer.OrdinalIgnoreCase));
-
-                    int dropCount = bossKills.Sum(k =>
-                    k.Drops
-                        .Where(d => string.Equals(
+                        k.Drops.Any(d => string.Equals(
                             d.Drop,
                             item,
-                            StringComparison.OrdinalIgnoreCase))
-                        .Sum(d => Math.Max(1, d.Count)));
+                            StringComparison.OrdinalIgnoreCase)));
+
+                    int dropCount = bossKills.Sum(k =>
+                        k.Drops
+                            .Where(d => string.Equals(
+                                d.Drop,
+                                item,
+                                StringComparison.OrdinalIgnoreCase))
+                            .Sum(d => Math.Max(1, d.Count)));
 
                     rows.Add(new DropRateRow
                     {
@@ -482,6 +493,16 @@ else
                 ? sorted.Reverse()
                 : sorted).ToList();
         }
+    }
+
+    private static List<DropTableEntry> GetDropTable(string boss)
+    {
+        var property = typeof(DropTables).GetField(
+            boss.Replace(" ", ""),
+            System.Reflection.BindingFlags.Public |
+            System.Reflection.BindingFlags.Static);
+
+        return property?.GetValue(null) as List<DropTableEntry> ?? new();
     }
 
     private List<BossStat> BossStats

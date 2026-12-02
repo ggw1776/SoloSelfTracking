@@ -403,7 +403,7 @@ namespace SoloSelfTracking.Models.StaticClasses
         public static readonly Viscera VaalAppendageLow = new("Vaal Appendage (Low)", EVisceraType.UpperLimb, "+(0.2-0.3) metres to Melee Strike Range");
         public static readonly Viscera VaalAppendageMed = new("Vaal Appendage (Med)", EVisceraType.UpperLimb, "+(0.4-0.5) metres to Melee Strike Range");
         public static readonly Viscera VenariusScripture = new("Venarius' Scripture", EVisceraType.UpperLimb, "Consecrated Ground you create applies (8-10)% increased Damage taken to Enemies");
-        public static readonly Viscera VenariusScriptureUber = new("Venarius' Scripture", EVisceraType.UpperLimb, "Effects of Consecrated Ground you create Linger for 4 seconds");
+        public static readonly Viscera VenariusScriptureUber = new("Venarius' Scripture (Uber)", EVisceraType.UpperLimb, "Effects of Consecrated Ground you create Linger for 4 seconds");
         public static readonly Viscera VendigoClawsHigh = new("Vendigo Claws (High)", EVisceraType.UpperLimb, "(25-40)% increased Damage with Hits against Chilled Enemies");
         public static readonly Viscera VendigoClawsLow = new("Vendigo Claws (Low)", EVisceraType.UpperLimb, "Adds (10-15) to (25-35) Cold Damage to Unarmed Attacks");
         public static readonly Viscera VendigoClawsMed = new("Vendigo Claws (Med)", EVisceraType.UpperLimb, "Adds (25-35) to (50-75) Cold Damage to Unarmed Attacks");

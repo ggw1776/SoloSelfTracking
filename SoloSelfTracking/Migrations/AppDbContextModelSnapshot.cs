@@ -306,6 +306,9 @@ namespace SoloSelfTracking.Migrations
                     b.Property<bool>("EnableWombgifts")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("ShowZeroDrops")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.ToTable("Settings");

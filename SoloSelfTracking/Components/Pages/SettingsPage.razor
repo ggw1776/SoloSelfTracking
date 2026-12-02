@@ -55,8 +55,30 @@
                            checked="@StoredSettings.EnableSmartDisplay"
                            @onchange="e => UpdateSetting(
                                nameof(StoredSettings.EnableSmartDisplay), e)" />
-<span class="setting-slider"></span>
-</label>
+                           <span class="setting-slider"></span>
+                       </label>
+            </div>
+
+            
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="ShowZeroDrops">
+                        Show Items with Zero Drops
+                    </label>
+                    <p>
+                        Shows items that you've never dropped in the drop analysis page.
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="ShowZeroDrops"
+                           type="checkbox"
+                           checked="@StoredSettings.ShowZeroDrops"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.ShowZeroDrops), e)" />
+                           <span class="setting-slider"></span>
+                       </label>
             </div>
         </div>
 
@@ -729,6 +751,9 @@
                 break;
             case nameof(StoredSettings.EnableLadder):
                 StoredSettings.EnableLadder = value;
+                break;
+            case nameof(StoredSettings.ShowZeroDrops):
+                StoredSettings.ShowZeroDrops = value;
                 break;
             default:
                 return;
