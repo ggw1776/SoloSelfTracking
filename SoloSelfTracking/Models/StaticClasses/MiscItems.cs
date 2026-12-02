@@ -38,7 +38,7 @@
 
         public static readonly MiscItem FragmentofKnowledge = new("Fragment of Knowledge", "Fragment_of_Knowledge_inventory_icon.png");
         public static readonly MiscItem FragmentofShape = new("Fragment of Shape", "Fragment_of_Shape_inventory_icon.png");
-        public static readonly MiscItem FragmentofTerror = new("Fragment of Terror", "Fragment_of_Emptiness_inventory_icon.png");
+        public static readonly MiscItem FragmentofTerror = new("Fragment of Terror", "Fragment_of_Terror_inventory_icon.png");
         public static readonly MiscItem FragmentofEmptiness = new("Fragment of Emptiness", "Fragment_of_Emptiness_inventory_icon.png");
 
         public static readonly MiscItem RiversEnd = new("River's End");
