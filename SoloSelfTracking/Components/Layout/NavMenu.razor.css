@@ -105,6 +105,9 @@
 .bi-ladder-fill-nav-menu {
     background-image: url('../../img/ladder.svg');
 }
+.bi-links-fill-nav-menu {
+    background-image: url('../../img/crossed-chains.svg');
+}
 
 .nav-item {
     font-size: 0.9rem;

@@ -25,6 +25,14 @@
                 </NavLink>
             </div>
         }
+        @if (StoredSettings != null && StoredSettings.EnableLinkDirectory)
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="links">
+                    <span class="bi bi-links-fill-nav-menu" aria-hidden="true"></span> Links
+                </NavLink>
+            </div>
+        }
 
         
         @if (StoredSettings != null && StoredSettings.EnableMappingStrats)

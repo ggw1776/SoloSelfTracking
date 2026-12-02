@@ -173,6 +173,25 @@ namespace SoloSelfTracking.Migrations
                     b.ToTable("LadderRecords");
                 });
 
+            modelBuilder.Entity("SoloSelfTracking.Models.LinkRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Link")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LinkRecords");
+                });
+
             modelBuilder.Entity("SoloSelfTracking.Models.RegexRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -247,6 +266,9 @@ namespace SoloSelfTracking.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("EnableLadder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("EnableLinkDirectory")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("EnableLogReader")
