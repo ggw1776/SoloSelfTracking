@@ -31,8 +31,8 @@
         public static readonly CurrencyItem GreaterEldritchIchor = new("Greater Eldritch Ichor", "Adds a Greater Eater of Worlds implicit modifier to\r\na Body Armour, Boots, Gloves or Helmet\r\nThis replaces any existing implicit modifiers other than Searing Exarch implicit modifiers", "78px-Greater_Eldritch_Ichor_inventory_icon.png");
         public static readonly CurrencyItem GrandEldritchIchor = new("Grand Eldritch Ichor", "Adds a Grand Eater of Worlds implicit modifier to\r\na Body Armour, Boots, Gloves or Helmet\r\nThis replaces any existing implicit modifiers other than Searing Exarch implicit modifiers", "78px-Greater_Eldritch_Ichor_inventory_icon.png");
         public static readonly CurrencyItem VeiledExaltedOrb = new("Veiled Exalted Orb", "Removes a random modifier and adds a random Veiled modifier to a rare item", "78px-Veiled_Exalted_Orb_inventory_icon.png");
-        public static readonly CurrencyItem AllflameEmberOfKulemak = new("Allflame Ember Of Kulemak", "Substitutes Monster Packs in Area\r\nPack Leaders are random Syndicate Members which\r\ncan have random Syndicate Gear equipped\r\nPack Monsters revive after Final Map Boss has been slain");
-        public static readonly CurrencyItem CorruptedCatalyst = new("Tainted Catalyst", "Applies a random quality type and amount of quality to a Corrupted ring, amulet or belt\r\nReplaces other quality types");
+        public static readonly CurrencyItem AllflameEmberOfKulemak = new("Allflame Ember Of Kulemak", "Substitutes Monster Packs in Area\r\nPack Leaders are random Syndicate Members which\r\ncan have random Syndicate Gear equipped\r\nPack Monsters revive after Final Map Boss has been slain", "78px-Allflame_Ember_of_Kulemak_inventory_icon.png");
+        public static readonly CurrencyItem CorruptedCatalyst = new("Tainted Catalyst", "Applies a random quality type and amount of quality to a Corrupted ring, amulet or belt\r\nReplaces other quality types", "78px-Tainted_Catalyst_inventory_icon.png");
 
         public static readonly CurrencyItem ArmourersScrap = new("Armourer's Scrap", "Improves the quality of an armour", "armorscrap.png" );
         public static readonly CurrencyItem BlacksmithsWhetstone = new("Blacksmith's Whetstone", "Improves the quality of a weapon", "Blacksmith's_Whetstone_inventory_icon.png");
@@ -85,8 +85,8 @@
         public static readonly CurrencyItem ReflectiveOil = new("Reflective Oil", "", "78px-Reflective_Oil_inventory_icon.png");
         public static readonly CurrencyItem PrismaticOil = new("Prismatic Oil", "", "Prismatic_Oil_inventory_icon.png");
 
-        public static readonly CurrencyItem AllflameEmberOfPropagation = new("Allflame Ember of Propagation", "");
-        public static readonly CurrencyItem AllflameEmberOfTheEthereal = new("Allflame Ember of the Ethereal", "");
+        public static readonly CurrencyItem AllflameEmberOfPropagation = new("Allflame Ember of Propagation", "", "78px-Allflame_Ember_of_Propagation_inventory_icon.png");
+        public static readonly CurrencyItem AllflameEmberOfTheEthereal = new("Allflame Ember of the Ethereal", "", "78px-Allflame_Ember_of_the_Ethereal_inventory_icon.png");
         public static readonly CurrencyItem FoulbornAugment = new("Foulborn Orb of Augmentation", "Augments a magic item with a new random modifier with\r\nhigher level modifiers being more likely", "78px-Foulborn_Orb_of_Augmentation_inventory_icon.png");
         public static readonly CurrencyItem FoulbornExalt = new("Foulborn Exalted Orb", "Augments a rare item with a new random modifier with\r\nhigher level modifiers being more likely", "78px-Foulborn_Exalted_Orb_inventory_icon.png");
         public static readonly CurrencyItem FoulbornRegal = new("Foulborn Regal Orb", "Upgrades a magic item to a rare item with higher level\r\nmodifiers being more likely", "78px-Foulborn_Regal_Orb_inventory_icon.png");

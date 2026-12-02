@@ -538,7 +538,7 @@ namespace SoloSelfTracking.Models.StaticClasses
         [
             new(Uniques.AhkelisMountain, 1f),
             new(Uniques.CerberusLimb, 60f),
-            new(MiscItems.DoryanisMachinarium, 16f),
+            new(Uniques.DoryanisMachinarium, 16f),
             new(Uniques.PutembosValley, 8f),
             new(Uniques.UzazasMeadow, 8f),
             new(MiscItems.Curiosity, 40f)

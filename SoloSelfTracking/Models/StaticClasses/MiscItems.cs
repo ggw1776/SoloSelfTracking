@@ -30,8 +30,7 @@
         public static readonly MiscItem BlazingFragment = new("Blazing Fragment", "78px-Blazing_Fragment_inventory_icon.png");
         public static readonly MiscItem DevouringFragment = new("Devouring Fragment", "78px-Devouring_Fragment_inventory_icon.png");
 
-        public static readonly MiscItem DoryanisMachinarium = new("Doryanis Machinarium");
-        public static readonly MiscItem Curiosity = new("Curiosity");
+        public static readonly MiscItem Curiosity = new("Curiosity", "231px-Vaal_Aspect_(2_of_4)_inventory_icon.png");
         public static readonly MiscItem ZorathsEyeoftheInevitable = new("Zorath's Eye of the Inevitable", "78px-Zorath's_Eye_of_the_Inevitable_inventory_icon.png");
         public static readonly MiscItem ZorathsEyeoftheEndless = new("Zorath's Eye of the Endless", "78px-Zorath's_Eye_of_the_Endless_inventory_icon.png");
         public static readonly MiscItem FleshofXesht = new("Flesh of Xesht", "78px-Flesh_of_Xesht_inventory_icon.png");
