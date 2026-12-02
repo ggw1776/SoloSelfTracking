@@ -411,6 +411,20 @@
                 </label>
             </div>
 
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableLinkDirectory">Link Directory</label>
+                    <p>Show or hide the Link Directory page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableLinkDirectory" type="checkbox"
+                           checked="@StoredSettings.EnableLinkDirectory"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableLinkDirectory), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
             <div class="setting-row">
                 <div class="setting-info">
                     <label for="EnableHeist">Heist</label>
@@ -754,6 +768,9 @@
                 break;
             case nameof(StoredSettings.ShowZeroDrops):
                 StoredSettings.ShowZeroDrops = value;
+                break;
+            case nameof(StoredSettings.EnableLinkDirectory):
+                StoredSettings.EnableLinkDirectory = value;
                 break;
             default:
                 return;

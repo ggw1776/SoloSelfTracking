@@ -44,5 +44,6 @@
         public bool EnableKingsmarchMapping { get; set; } = true;
         public bool EnableBlight { get; set; } = true;
         public bool EnableLadder { get; set; } = true;
+        public bool EnableLinkDirectory { get; set; } = true;
     }
 }

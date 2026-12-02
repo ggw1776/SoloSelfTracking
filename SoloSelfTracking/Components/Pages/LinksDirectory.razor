@@ -1,0 +1,157 @@
+﻿@page "/links"
+@rendermode InteractiveServer
+
+@using SoloSelfTracking.Models
+@using SoloSelfTracking.Repositories
+@inject IJSRuntime JS
+
+@inject LinkRecordRepository Repository
+
+<div class="regex-directory">
+
+    <div class="regex-directory-header">
+        <h5>Link Repository</h5>
+        <button class="btn btn-primary" @onclick="() => ShowAddModal = true">
+            Add Link
+        </button>
+    </div>
+
+    @if (LinkRecords.Count == 0)
+    {
+        <p class="empty-message">No links have been added yet.</p>
+    }
+    else
+    {
+        <div class="regex-list">
+            @foreach (var record in LinkRecords)
+            {
+                <div class="regex-record" @key="record">
+                    <div class="regex-record-info">
+
+                        <div class="regex-pattern-container">
+                            <button class="regex-icon-button regex-copy-button"
+                                    title="Copy regex"
+                                    @onclick="() => CopyLink(record.Link)">
+                                <img src="img/copy.png" alt="Copy" />
+                            </button>
+                            
+                            <code class="regex-record-pattern">
+                                <a target="_blank" rel="noopener noreferrer" href="@record.Link">@record.Description</a>
+                            </code>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-sm btn-outline-danger"
+                            title="Delete link"
+                            @onclick="() => DeleteLink(record)">
+                        Delete
+                    </button>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@if (ShowAddModal)
+{
+    <div class="regex-modal-backdrop" @onclick="CloseModal">
+        <div class="regex-modal" @onclick:stopPropagation="true">
+            <div class="regex-modal-header">
+                <h5>Add Link</h5>
+                <button class="regex-modal-close" @onclick="CloseModal">
+                    ×
+                </button>
+            </div>
+
+            <div class="regex-input-group">
+                <label for="regexInput">Link</label>
+                <input id="regexInput"
+                       type="text"
+                       class="form-control"
+                       @bind="NewLink"
+                       placeholder="Enter link..." />
+            </div>
+
+            <div class="regex-input-group">
+                <label for="descriptionInput">Description</label>
+                <input id="descriptionInput"
+                       type="text"
+                       class="form-control"
+                       @bind="NewDescription"
+                       placeholder="Enter a description..." />
+            </div>
+
+            <div class="regex-modal-actions">
+                <button class="btn btn-secondary" @onclick="CloseModal">
+                    Cancel
+                </button>
+
+                <button class="btn btn-primary"
+                        @onclick="AddLink">
+                    Add
+                </button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<LinkRecord> LinkRecords = new();
+
+    private string NewLink = string.Empty;
+    private string NewDescription = string.Empty;
+    private int _nextId = 1;
+    private bool ShowAddModal;
+
+    protected override async Task OnInitializedAsync()
+    {
+        LinkRecords = await Repository.GetAllAsync();
+
+        _nextId = LinkRecords.Count > 0
+                    ? LinkRecords.Max(x => x.Id) + 1
+                    : 0;
+    }
+
+    private async Task AddLink()
+    {
+        if (string.IsNullOrWhiteSpace(NewLink) ||
+            string.IsNullOrWhiteSpace(NewDescription))
+            return;
+
+        var record = new LinkRecord
+        {
+            Id = _nextId,
+            Link = NewLink.Trim(),
+            Description = NewDescription.Trim()
+        };
+
+        await Repository.AddAsync(record);
+
+        LinkRecords.Add(record);
+
+        NewLink = string.Empty;
+        NewDescription = string.Empty;
+
+        _nextId = LinkRecords.Count > 0
+                    ? LinkRecords.Max(x => x.Id) + 1
+                    : 0;
+    }
+
+    private async Task DeleteLink(LinkRecord record)
+    {
+        await Repository.DeleteAsync(record.Id);
+        LinkRecords.Remove(record);
+    }
+
+    private async Task CopyLink(string regex)
+    {
+        await JS.InvokeVoidAsync("navigator.clipboard.writeText", regex);
+    }
+
+    private void CloseModal()
+    {
+        ShowAddModal = false;
+        NewLink = string.Empty;
+        NewDescription = string.Empty;
+    }
+}
