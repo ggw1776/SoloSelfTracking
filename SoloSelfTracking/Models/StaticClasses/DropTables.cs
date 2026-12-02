@@ -676,7 +676,6 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.AtzirisSplendour, 42f), //todo - does anyone care about the variants
             new(Uniques.TheVertex, 40f),
             new(Uniques.AtzirisAcuity, 6f),
-            new(Uniques.TriumvirateAuthority, 5f),
             new(Uniques.AtzirisReflection, 4f),
             new(Uniques.AtzirisDisfavour, 2f),
             new(Uniques.AtzirisRule, 1f),

@@ -1002,7 +1002,8 @@ hr {
     color: var(--poe-text, #d4c8b0);
 }
 
-.wiki-search {
+.wiki-
+{
 min-width:250px;
 }
 
@@ -1467,7 +1468,6 @@ min-width:250px;
 .drop-search-match {
     border-color: #b89a6a !important;
     background-color: #2b2621 !important;
-    color: #d1b574 !important;
     box-shadow: 0 0 0 1px rgba(139, 111, 192, 0.25);
 }
 
