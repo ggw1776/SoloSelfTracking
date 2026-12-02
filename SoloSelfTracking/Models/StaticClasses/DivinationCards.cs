@@ -70,7 +70,7 @@
         public static DivinationCard DeathlyDesigns = new("Deathly Designs");
         public static DivinationCard Dementophobia = new("Dementophobia");
         public static DivinationCard DemigodsWager = new("Demigod's Wager");
-        public static DivinationCard DesecratedVirtue = new("Desecrated Virtue");
+        public static DivinationCard DesecratedVirtue = new("Desecrated Virtue", "Desecrated_Virtue_card_art.png");
         public static DivinationCard DesperateCrusade = new("Desperate Crusade");
         public static DivinationCard DestinedToCrumble = new("Destined to Crumble");
         public static DivinationCard DiallasSubjugation = new("Dialla's Subjugation");
@@ -125,7 +125,7 @@
         public static DivinationCard JackInTheBox = new("Jack in the Box");
         public static DivinationCard JudgingVoices = new("Judging Voices");
         public static DivinationCard JustifiedAmbition = new("Justified Ambition");
-        public static DivinationCard KeepersCorruption = new("Keeper's Corruption");
+        public static DivinationCard KeepersCorruption = new("Keeper's Corruption", "Keeper's_Corruption_card_art.png");
         public static DivinationCard LachrymalNecrosis = new("Lachrymal Necrosis");
         public static DivinationCard LantadorsLostLove = new("Lantador's Lost Love");
         public static DivinationCard LastHope = new("Last Hope");
@@ -141,7 +141,7 @@
         public static DivinationCard LuckOfTheVaal = new("Luck of the Vaal");
         public static DivinationCard LuckyConnections = new("Lucky Connections");
         public static DivinationCard LuckyDeck = new("Lucky Deck");
-        public static DivinationCard LuminousTrove = new("Luminous Trove");
+        public static DivinationCard LuminousTrove = new("Luminous Trove", "Luminous_Trove_card_art.png");
         public static DivinationCard LysahsRespite = new("Lysah's Respite");
         public static DivinationCard MagnumOpus = new("Magnum Opus");
         public static DivinationCard ManWithBear = new("Man With Bear");
@@ -149,12 +149,12 @@
         public static DivinationCard MawrBlaidd = new("Mawr Blaidd");
         public static DivinationCard MercilessArmament = new("Merciless Armament");
         public static DivinationCard MightIsRight = new("Might is Right");
-        public static DivinationCard MiseryInDarkness = new("Misery in Darkness");
+        public static DivinationCard MiseryInDarkness = new("Misery in Darkness", "Misery_in_Darkness_card_art.png");
         public static DivinationCard Mitts = new("Mitts");
         public static DivinationCard Monochrome = new("Monochrome", "Monochrome_card_art.png");
         public static DivinationCard MoreIsNeverEnough = new("More is Never Enough");
         public static DivinationCard NoTraces = new("No Traces");
-        public static DivinationCard NooksCrown = new("Nook's Crown");
+        public static DivinationCard NooksCrown = new("Nook's Crown", "Nook's_Crown_card_art.png");
         public static DivinationCard OneLastScore = new("One Last Score");
         public static DivinationCard Outfoxed = new("Outfoxed");
         public static DivinationCard ParasiticPassengers = new("Parasitic Passengers");
@@ -197,7 +197,7 @@
         public static DivinationCard TheArenaChampion = new("The Arena Champion");
         public static DivinationCard TheArmyOfBlood = new("The Army of Blood");
         public static DivinationCard TheArtist = new("The Artist");
-        public static DivinationCard TheAspirant = new("The Aspirant");
+        public static DivinationCard TheAspirant = new("The Aspirant", "The_Aspirant_card_art.png");
         public static DivinationCard TheAstromancer = new("The Astromancer");
         public static DivinationCard TheAvenger = new("The Avenger");
         public static DivinationCard TheAwakened = new("The Awakened");

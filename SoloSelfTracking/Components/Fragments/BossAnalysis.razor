@@ -262,7 +262,14 @@ else
                                     Observed rate
                                 </button>
                             </th>
-                            <th class="text-end">Reported Rate</th>
+                            @if (UserSettings.ShowReportedRate)
+                            {
+                                <th class="text-end">Reported Rate</th>
+                            }
+                            @if (UserSettings.ShowExpectedDrops)
+                            {
+                                <th class="text-end">Expected Count</th>
+                            }
                         </tr>
                     </thead>
                     <tbody>
@@ -301,13 +308,20 @@ else
                                 </td>
                                 <td class="text-end">@row.DropCount</td>
                                 <td class="text-end">@row.Rate.ToString("P2")</td>
-                                @if(row.ReportedRate == 0)
+                                @if (UserSettings.ShowReportedRate)
                                 {
-                                    <td class="text-end">Unknown</td>
+                                    @if (row.ReportedRate == 0)
+                                    {
+                                        <td class="text-end">Unknown</td>
+                                    }
+                                    else
+                                    {
+                                        <td class="text-end">@row.ReportedRate%</td>
+                                    }
                                 }
-                                else
+                                @if (UserSettings.ShowExpectedDrops)
                                 {
-                                    <td class="text-end">@row.ReportedRate%</td>
+                                    <td class="text-end">@row.ExpectedDrops</td>
                                 }
                             </tr>
                         }
@@ -467,18 +481,21 @@ else
                                 StringComparison.OrdinalIgnoreCase))
                             .Sum(d => Math.Max(1, d.Count)));
 
-                    rows.Add(new DropRateRow
-                    {
-                        Boss = group.Key,
-                        Item = item,
-                        BossKills = bossKills.Count,
-                        DropCount = dropCount,
-                        KillsWithDrop = matchingKills,
-                        Rate = bossKills.Count > 0
-                            ? (float)matchingKills / bossKills.Count
-                            : 0,
-                        ReportedRate = DropRateLookup.Find(group.Key, item)
-                    });
+                    var row = new DropRateRow
+                        {
+                            Boss = group.Key,
+                            Item = item,
+                            BossKills = bossKills.Count,
+                            DropCount = dropCount,
+                            KillsWithDrop = matchingKills,
+                            Rate = bossKills.Count > 0
+                                ? (float)matchingKills / bossKills.Count
+                                : 0,
+                            ReportedRate = DropRateLookup.Find(group.Key, item)
+                        };
+                    if (row.ReportedRate != null)
+                        row.ExpectedDrops = (int)Math.Round((decimal)(row.ReportedRate/100f * bossKills.Count));
+                    rows.Add(row);
                 }
             }
 
@@ -674,6 +691,7 @@ else
         public int KillsWithDrop { get; set; }
         public float Rate { get; set; }
         public float? ReportedRate { get; set; }
+        public int ExpectedDrops { get; set; }
     }
 
     private sealed class BossStat

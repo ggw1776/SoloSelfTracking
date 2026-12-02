@@ -19,6 +19,8 @@
         public bool EnableSmartDisplay{ get; set; } = false;
         public bool EnableTimerSounds { get; set; } = false;
         public bool ShowZeroDrops { get; set; } = false;
+        public bool ShowReportedRate { get; set; } = true;
+        public bool ShowExpectedDrops { get; set; } = true;
 
         //pages
 
