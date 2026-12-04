@@ -102,7 +102,7 @@ namespace SoloSelfTracking.Models
 
 
                         if (!string.IsNullOrWhiteSpace(value))
-                        ownership.Add(value);
+                            ownership.Add(value);
 
                     return;
                 }

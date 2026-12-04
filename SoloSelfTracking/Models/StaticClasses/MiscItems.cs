@@ -59,5 +59,8 @@
 
         public static readonly MiscItem RoyalVisage = new("Royal Visage", "78px-Mortal_Set_inventory_icon.png");
         public static readonly MiscItem VaultOpened = new("Vault Opened", "magic-portal.svg");
+
+        public static readonly MiscItem BlightedMap = new("Blighted Map", "blighted.png");
+        public static readonly MiscItem BlightRavagedMap = new("Blight-ravaged Map", "blight-ravaged.png");
     }
 }
