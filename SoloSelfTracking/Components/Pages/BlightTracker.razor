@@ -10,13 +10,14 @@
              AnalysisHref="blight-analysis"
              Maps="true" 
              Verb="Map"
-             VerbPlural="Maps"/>
+             VerbPlural="Maps"
+             HasStrategy="true"/>
 
 @code {
     private readonly string[] bosses =
     {
         "Blight",
-        "Blight Ravaged"
+        "Blight-ravaged"
     };
 
     private List<DropTableEntry> GetBossDrops(string boss)
@@ -24,7 +25,7 @@
         return boss switch
         {
             "Blight" => DropTables.Blight,
-            "Blight Ravaged" => DropTables.BlightRavaged,
+            "Blight-ravaged" => DropTables.BlightRavaged,
             _ => new List<DropTableEntry>()
         };
     }

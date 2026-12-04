@@ -172,10 +172,14 @@ else if (ShowSoloTitle)
                                HoverValue="Ultimatum Threads"
                                Size="90" />
             </div>
+        }
+
+        @if (HasStrategy)
+        {
             <div class="drop-search">
                 <input data-allow-native-paste type="text"
                        class="drop-search-input"
-                       placeholder="Search URL to strategy/atlas..."
+                       placeholder="Enter map strategy..."
                        @bind="_strategy" />
 
                 @if (!string.IsNullOrWhiteSpace(_strategy))
@@ -362,6 +366,9 @@ else
                     @if (HasThreads)
                     {
                         <th>Threads</th>
+                    }
+                    @if (HasStrategy)
+                    {
                         <th>Strat</th>
                     }
                     <th>Drops</th>
@@ -410,9 +417,16 @@ else
                         @if (HasThreads)
                         {
                             <td>@GetThreadsInfo(kill)</td>
-                            @if (!string.IsNullOrEmpty(@kill.StrategyUri))
+                        }
+                        @if(HasStrategy)
+                        {
+                            @if (!string.IsNullOrEmpty(@kill.StrategyUri) && Uri.IsWellFormedUriString(kill.StrategyUri, UriKind.Absolute))
                             {
                                 <td><a href="@kill.StrategyUri">Link</a></td>
+                            }
+                            else if (!string.IsNullOrEmpty(@kill.StrategyUri))
+                            {
+                                <td>@kill.StrategyUri</td>   
                             }
                             else
                             {
@@ -532,6 +546,8 @@ else
 
     [Parameter]
     public bool HasThreads { get; set; } = false;
+    [Parameter]
+    public bool HasStrategy { get; set; } = false;
 
     [Parameter]
     public bool ForceSmartDisplay { get; set; } = false;
@@ -570,6 +586,7 @@ else
     private int _legionThreads = 0;
     private int _blightThreads = 0;
     private int _ultimatumThreads = 0;
+    private string _extraData = "";
     private string _strategy = string.Empty;
 
     private Settings UserSettings;
@@ -610,6 +627,8 @@ else
         _navigateService.OnTriggerDeathAsync = HandleDeathTrigger;
 
         IsSmartDisplay = UserSettings.EnableSmartDisplay || ForceSmartDisplay;
+
+        HasStrategy = HasStrategy || HasThreads;
 
         if (UserSettings.EnableLadder)
         {
@@ -842,6 +861,8 @@ else
             int currentLineIndex = 5;
             string currentLine = "";
             ResetMapStats();
+            var isBlighted = lines[2].Contains("Blight") || lines[3].Contains("Blight");
+
             while (!string.Equals(currentLine, "--------"))
             {
                 currentLine = lines[currentLineIndex];
@@ -864,6 +885,34 @@ else
                 if (_wings == 0)
                     _wings = ParseWingsData(currentLine);
                 currentLineIndex++;
+            }
+
+            if (isBlighted)
+            {
+                if (lines[2].Contains("ravaged") || lines[3].Contains("ravaged"))
+                    SelectBoss("Blight-ravaged");
+                else
+                    SelectBoss("Blight");
+
+                while (!lines[currentLineIndex].Contains("Monster Level"))
+                {
+                    currentLineIndex++;
+                }
+                currentLineIndex += 2;
+
+                List<string> enchants = new();
+                if (!lines[currentLineIndex].Contains("Implicit"))
+                {
+                    currentLine = lines[currentLineIndex];
+                    while (!string.Equals(currentLine, "--------"))
+                    {
+                        enchants.Add(currentLine.Replace(" (enchant)", ""));
+                        currentLineIndex++;
+                        currentLine = lines[currentLineIndex];
+                    }
+                }
+                if (enchants.Count > 0)
+                    _strategy = string.Join(',', enchants);
             }
 
             StateHasChanged();
