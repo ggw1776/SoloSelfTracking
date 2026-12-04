@@ -90,5 +90,7 @@
         public static readonly CurrencyItem FoulbornAugment = new("Foulborn Orb of Augmentation", "Augments a magic item with a new random modifier with\r\nhigher level modifiers being more likely", "78px-Foulborn_Orb_of_Augmentation_inventory_icon.png");
         public static readonly CurrencyItem FoulbornExalt = new("Foulborn Exalted Orb", "Augments a rare item with a new random modifier with\r\nhigher level modifiers being more likely", "78px-Foulborn_Exalted_Orb_inventory_icon.png");
         public static readonly CurrencyItem FoulbornRegal = new("Foulborn Regal Orb", "Upgrades a magic item to a rare item with higher level\r\nmodifiers being more likely", "78px-Foulborn_Regal_Orb_inventory_icon.png");
+
+        public static readonly CurrencyItem OrbOfUnravelling = new("Orb of Unravelling", "", "78px-Orb_of_Unravelling_inventory_icon.png");
     }
 }
