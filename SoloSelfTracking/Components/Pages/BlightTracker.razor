@@ -15,11 +15,17 @@
 @code {
     private readonly string[] bosses =
     {
-        "Blight"
+        "Blight",
+        "Blight Ravaged"
     };
 
     private List<DropTableEntry> GetBossDrops(string boss)
     {
-        return DropTables.Blight;
+        return boss switch
+        {
+            "Blight" => DropTables.Blight,
+            "Blight Ravaged" => DropTables.BlightRavaged,
+            _ => new List<DropTableEntry>()
+        };
     }
 }
