@@ -274,29 +274,26 @@
 
     private async Task HandleRecordKill(KillRecord killRecord)
     {
-        if (OpenRooms.Any() || ObstructedRooms.Any())
+        var record = new IncursionRecord()
         {
-            var record = new IncursionRecord()
-            {
-                OpenRooms = OpenRooms,
-                ObstructedRooms = ObstructedRooms,
-                AreaLevel = int.Parse(AreaLevel),
-                Id = _nextKillId++
-            };
-            KillRecordUtilities<IncursionRecord>.ApplyKillRecord(record, killRecord);
+            OpenRooms = OpenRooms,
+            ObstructedRooms = ObstructedRooms,
+            AreaLevel = int.Parse(AreaLevel),
+            Id = _nextKillId++
+        };
+        KillRecordUtilities<IncursionRecord>.ApplyKillRecord(record, killRecord);
 
-            await Repository.AddAsync(record);
+        await Repository.AddAsync(record);
 
-            TempleKillRecords = await Repository.GetAllAsync();
-            _nextKillId = TempleKillRecords.Count > 0
-                ? TempleKillRecords.Max(x => x.Id) + 1
-                : 0;
-            OpenRooms.Clear();
-            ObstructedRooms.Clear();
-            AreaLevel = "";
-            _bossTracker.ResetTracker();
-            StateHasChanged();
-        }
+        TempleKillRecords = await Repository.GetAllAsync();
+        _nextKillId = TempleKillRecords.Count > 0
+            ? TempleKillRecords.Max(x => x.Id) + 1
+            : 0;
+        OpenRooms.Clear();
+        ObstructedRooms.Clear();
+        AreaLevel = "";
+        _bossTracker.ResetTracker();
+        StateHasChanged();
     }
 
     private async Task DeleteKill(int id)

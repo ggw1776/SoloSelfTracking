@@ -166,7 +166,7 @@
         public static readonly CurrencyItem TasalioBladedancer = new("Tasalio Bladedancer", "", "78px-Tattoo_strength_1_inventory_icon.png");
         public static readonly CurrencyItem TasalioScout = new("Tasalio Scout", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
         public static readonly CurrencyItem TasalioTideshifter = new("Tasalio Tideshifter", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
-        public static readonly CurrencyItem TasalioWarrior = new("Tasalio Warrior", "", "78px-Tattoo_dexterity_1_inventory_icon.pngodo");
+        public static readonly CurrencyItem TasalioWarrior = new("Tasalio Warrior", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
         public static readonly CurrencyItem TasalioShaman = new("Tasalio Shaman", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
 
         public static readonly CurrencyItem TawhoaHerbalist = new("Tawhoa Herbalist", "", "78px-Tattoo_dexterity_1_inventory_icon.png");

@@ -15,7 +15,10 @@
 
 @if(Bosses.Count() > 1)
 {
-    <h1>@Title</h1>
+    @if (!IsSubPage)
+    {
+        <h1>@Title</h1>
+    }
 
     <div class="mb-4">
         <ul class="nav nav-tabs flex-wrap">
@@ -327,7 +330,7 @@ else if (ShowSoloTitle)
 
 
 
-@if (IsSubPage.HasValue && IsSubPage == true)
+@if (IsSubPage)
 {
     
 }
@@ -540,7 +543,7 @@ else
     public bool? NightmareMods { get; set; }
 
     [Parameter]
-    public bool? IsSubPage { get; set; }
+    public bool IsSubPage { get; set; } = false;
 
     [Parameter]
     public EventCallback<KillRecord> OnRecordKill { get; set; }
@@ -771,7 +774,7 @@ else
             record.StrategyUri = _strategy;
         }
 
-        if (IsSubPage.HasValue && IsSubPage == true)
+        if (IsSubPage)
         {
             await OnRecordKill.InvokeAsync(record);
             return;
@@ -1178,7 +1181,7 @@ else
     {
         _editingRecordId = null;
         ResetTracker();
-        if (IsSubPage.HasValue && IsSubPage == true)
+        if (IsSubPage)
         {
             await OnCancelEdit.InvokeAsync();
         }

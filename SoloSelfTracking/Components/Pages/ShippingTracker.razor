@@ -1,12 +1,11 @@
 ﻿@page "/shipping"
 @using SoloSelfTracking.Components.Fragments
-@using SoloSelfTracking.Interfaces
 @using SoloSelfTracking.Models
 @using SoloSelfTracking.Models.StaticClasses
 @using SoloSelfTracking.Repositories
 @using SoloSelfTracking.Utilities
 @rendermode InteractiveServer
-
+@inject SettingsRepository SettingsRepository
 @inject ShippingRecordRepository Repository
 
 <PageTitle>Shipping Tracker</PageTitle>
@@ -17,22 +16,19 @@
     </div>
 
     <div class="shipping-section">
-        <h4>RESOURCES SHIPPED</h4>
-
         <div class="shipping-resource-grid">
+            @if (UserSettings.ShowOreInShipping)
+            {
+                <div class="shipping-resource-group">
+                    @ResourceInput("Crimson Ore", CrimsonOre, value => CrimsonOre = value)
+                    @ResourceInput("Orichalcum Ore", OrichalcumOre, value => OrichalcumOre = value)
+                    @ResourceInput("Amber Ore", AmberOre, value => AmberOre = value)
+                    @ResourceInput("Bismuth Ore", BismuthOre, value => BismuthOre = value)
+                    @ResourceInput("Verisium Ore", VerisiumOre, value => VerisiumOre = value)
+                </div>
+            }
+
             <div class="shipping-resource-group">
-                <h5>ORE</h5>
-
-                @ResourceInput("Crimson Ore", CrimsonOre, value => CrimsonOre = value)
-                @ResourceInput("Orichalcum Ore", OrichalcumOre, value => OrichalcumOre = value)
-                @ResourceInput("Amber Ore", AmberOre, value => AmberOre = value)
-                @ResourceInput("Bismuth Ore", BismuthOre, value => BismuthOre = value)
-                @ResourceInput("Verisium Ore", VerisiumOre, value => VerisiumOre = value)
-            </div>
-
-            <div class="shipping-resource-group">
-                <h5>BARS</h5>
-
                 @ResourceInput("Crimson Bar", CrimsonBar, value => CrimsonBar = value)
                 @ResourceInput("Orichalcum Bar", OrichalcumBar, value => OrichalcumBar = value)
                 @ResourceInput("Amber Bar", AmberBar, value => AmberBar = value)
@@ -41,8 +37,6 @@
             </div>
 
             <div class="shipping-resource-group">
-                <h5>CROPS & OTHER</h5>
-
                 @ResourceInput("Wheat", Wheat, value => Wheat = value)
                 @ResourceInput("Corn", Corn, value => Corn = value)
                 @ResourceInput("Pumpkin", Pumpkin, value => Pumpkin = value)
@@ -51,10 +45,6 @@
                 @ResourceInput("Dust", Dust, value => Dust = value)
             </div>
         </div>
-    </div>
-
-    <div class="shipping-section">
-        <h4>SHIPMENT DETAILS</h4>
 
         <div class="shipping-details">
             <div class="shipping-quotas">
@@ -108,7 +98,10 @@
                     <th>Date</th>
                     <th>Destination</th>
                     <th>Drops</th>
-                    <th>Ore</th>
+                    @if (UserSettings.ShowOreInShipping)
+                    {
+                        <th>Ore</th>
+                    }
                     <th>Bars</th>
                     <th>Crops</th>
                     <th>Dust</th>
@@ -147,14 +140,17 @@
                             }
                         </td>
 
-                        <td>
-                            @ResourceSummary(
-                                ("Crimson", record.CrimsonOre),
-                                ("Orichalcum", record.OrichalcumOre),
-                                ("Amber", record.AmberOre),
-                                ("Bismuth", record.BismuthOre),
-                                ("Verisium", record.VerisiumOre))
-                        </td>
+                        @if (UserSettings.ShowOreInShipping)
+                        {
+                            <td>
+                                @ResourceSummary(
+                                    ("Crimson", record.CrimsonOre),
+                                    ("Orichalcum", record.OrichalcumOre),
+                                    ("Amber", record.AmberOre),
+                                    ("Bismuth", record.BismuthOre),
+                                    ("Verisium", record.VerisiumOre))
+                            </td>
+                        }
 
                         <td>
                             @ResourceSummary(
@@ -254,16 +250,18 @@
     private int Zanthimum { get; set; }
     private int Dust { get; set; }
 
-    
+
     [Parameter]
     public int? EditingRecordId { get; set; } = null;
     public bool IsEditing => EditingRecordId.HasValue;
     private List<ShippingTracker> _unmatchedEditDrops = new();
 
+    private Settings UserSettings = new();
+
     protected override async Task OnInitializedAsync()
     {
         ShippingRecords = await Repository.GetAllAsync();
-
+        UserSettings = await SettingsRepository.GetAsync();
         _nextRecordId = ShippingRecords.Count > 0
             ? ShippingRecords.Max(x => x.Id) + 1
             : 0;

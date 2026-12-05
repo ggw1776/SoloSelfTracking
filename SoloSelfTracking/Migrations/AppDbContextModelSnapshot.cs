@@ -331,6 +331,9 @@ namespace SoloSelfTracking.Migrations
                     b.Property<bool>("ShowExpectedDrops")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("ShowOreInShipping")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("ShowReportedRate")
                         .HasColumnType("INTEGER");
 
