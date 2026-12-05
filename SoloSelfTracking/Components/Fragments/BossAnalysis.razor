@@ -493,8 +493,10 @@ else
                                 : 0,
                             ReportedRate = DropRateLookup.Find(group.Key, item)
                         };
-                    if (row.ReportedRate != null)
-                        row.ExpectedDrops = (int)Math.Round((decimal)(row.ReportedRate/100f * bossKills.Count));
+                    if (row.ReportedRate != null && row.ReportedRate != float.NegativeInfinity && row.ReportedRate != float.PositiveInfinity && row.ReportedRate != 0)
+                        row.ExpectedDrops = Math.Round((decimal)(row.ReportedRate / 100f * bossKills.Count)).ToString();
+                    else
+                        row.ExpectedDrops = "N/A";
                     rows.Add(row);
                 }
             }
@@ -691,7 +693,7 @@ else
         public int KillsWithDrop { get; set; }
         public float Rate { get; set; }
         public float? ReportedRate { get; set; }
-        public int ExpectedDrops { get; set; }
+        public string ExpectedDrops { get; set; }
     }
 
     private sealed class BossStat

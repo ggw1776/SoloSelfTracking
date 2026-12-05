@@ -13,7 +13,7 @@
         public static readonly GemItem GreaterKineticInstabilitySupport = new("Greater Kinetic Instability Support", "Greater_Kinetic_Instability_Support_inventory_icon.png");
         public static readonly GemItem OverheatSupport = new("Overheat Support", "Overheat_Support_inventory_icon.png");
         public static readonly GemItem GluttonySupport = new("Gluttony Support", "Gluttony_Support_inventory_icon.png");
-        public static readonly GemItem VaalSacrificeSupport = new("Vaal Sacrifice Support");
+        public static readonly GemItem VaalSacrificeSupport = new("Vaal Sacrifice Support", "Vaal_Sacrifice_Support_inventory_icon.png");
         public static readonly GemItem GreaterDevourSupport = new("Greater Devour Support", "Greater_Devour_Support_inventory_icon.png");
         public static readonly GemItem FrostmageSupport = new("Frostmage Support", "Frostmage_Support_inventory_icon.png");
         public static readonly GemItem CongregationSupport = new("Congregation Support", "Congregation_Support_inventory_icon.png");

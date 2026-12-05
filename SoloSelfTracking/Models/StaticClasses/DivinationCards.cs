@@ -54,7 +54,7 @@
         public static DivinationCard CameriasCut = new("Cameria's Cut");
         public static DivinationCard CartographersDelight = new("Cartographer's Delight");
         public static DivinationCard ChaoticDisposition = new("Chaotic Disposition");
-        public static DivinationCard ChasingRisk = new("Chasing Risk");
+        public static DivinationCard ChasingRisk = new("Chasing Risk", "Chasing_Risk_card_art.png");
         public static DivinationCard Checkmate = new("Checkmate");
         public static DivinationCard ChokingGuilt = new("Choking Guilt", "Choking_Guilt_card_art.png");
         public static DivinationCard CostlyCurio = new("Costly Curio");
@@ -351,7 +351,7 @@
         public static DivinationCard ThePoet = new("The Poet");
         public static DivinationCard ThePolymath = new("The Polymath");
         public static DivinationCard ThePorcupine = new("The Porcupine");
-        public static DivinationCard ThePriceOfDevotion = new("The Price of Devotion");
+        public static DivinationCard ThePriceOfDevotion = new("The Price of Devotion", "The_Price_of_Devotion_card_art.png");
         public static DivinationCard ThePriceOfLoyalty = new("The Price of Loyalty");
         public static DivinationCard ThePriceOfPrescience = new("The Price of Prescience");
         public static DivinationCard ThePriceOfProtection = new("The Price of Protection");
@@ -447,7 +447,7 @@
         public static DivinationCard Tranquillity = new("Tranquillity");
         public static DivinationCard TreasureHunter = new("Treasure Hunter");
         public static DivinationCard TreasuresOfTheVaal = new("Treasures of the Vaal");
-        public static DivinationCard Triskaidekaphobia = new("Triskaidekaphobia");
+        public static DivinationCard Triskaidekaphobia = new("Triskaidekaphobia", "Triskaidekaphobia_card_art.png");
         public static DivinationCard TurnTheOtherCheek = new("Turn the Other Cheek");
         public static DivinationCard Unchained = new("Unchained");
         public static DivinationCard UndergroundForest = new("Underground Forest");

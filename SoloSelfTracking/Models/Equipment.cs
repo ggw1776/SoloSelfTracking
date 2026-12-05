@@ -101,6 +101,9 @@ namespace SoloSelfTracking.Models
                 case EItemType.AnarchicSpiritblade:
                     IconUrl = "Anarchic_Spiritblade_inventory_icon.png";
                     break;
+                case EItemType.SacrificialGarb:
+                    IconUrl = "Sacrificial_Garb_inventory_icon.png";
+                    break;
                 default:
                     IconUrl = string.Empty;
                     break;

@@ -14,7 +14,7 @@
         public static readonly MiscItem ForgottenReliquaryKey = new("Forgotten Reliquary Key", "78px-Forgotten_Reliquary_Key_inventory_icon.png");
         public static readonly MiscItem ArchiveReliquaryKey = new("Archive Reliquary Key", "78px-Archive_Reliquary_Key_inventory_icon.png");
         public static readonly MiscItem CurioOfConsumption = new("Curio Of Consumption", "78px-Primordial_Fragment_(2_of_4)_inventory_icon.png");
-        public static readonly MiscItem Beauty = new("Beauty");
+        public static readonly MiscItem Beauty = new("Beauty", "78px-Vaal_Aspect_(1_of_4)_inventory_icon.png");
         public static readonly MiscItem TraumaticReliquaryKey = new("Traumatic Reliquary Key", "78px-Traumatic_Reliquary_Key_inventory_icon.png");
         public static readonly MiscItem LonleyReliquaryKey = new("Lonley Reliquary Key", "78px-Lonely_Reliquary_Key_inventory_icon.png");
         public static readonly MiscItem ReverentReliquaryKey = new("Reverent Reliquary Key", "78px-Reverent_Reliquary_Key_inventory_icon.png");
