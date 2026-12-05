@@ -429,6 +429,21 @@ hr {
         letter-spacing: 1px;
     }
 
+    .item-header.normal {
+        background: linear-gradient( 180deg, #171b1e 0%, #29343a 50%, #171b1e 100% );
+        border-top: 1px solid #8299a5;
+        border-bottom: 1px solid #8299a5;
+        box-shadow: inset 0 1px 3px rgba(180, 210, 225, 0.15), 0 2px 5px rgba(0, 0, 0, 0.8);
+    }
+
+        .item-header.normal strong:first-child,
+        .item-header.normal strong:last-child {
+            color: #c8d5dc;
+            font-size: 23px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
 /* Level requirement */
 .item-level-req {
     color: #aaa7a2;

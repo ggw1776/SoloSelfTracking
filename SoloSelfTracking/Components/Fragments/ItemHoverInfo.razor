@@ -15,9 +15,13 @@
     {
         <div class="item-hover-tooltip"
              style="@($"left: {_tooltipX}px; top: {_tooltipY}px;")">
-             <div class="item-header">
+            <div class="item-header @(IsTypeUnique() ? "" : "normal")">
                 <strong class="item-name">@Item.Name</strong>
-                <strong class="item-base-type">@GetTypeString(Item.BaseType)</strong>
+
+                @if (Item.Name.Replace("-", "") != GetTypeString(Item.BaseType))
+                {
+                    <strong class="item-base-type">@GetTypeString(Item.BaseType)</strong>
+                }
             </div>
 
             @if (Item.LevelRequirement > 0)
@@ -117,6 +121,11 @@
 
 
         return Regex.Replace(type.ToString(), "(\\B[A-Z])", " $1"); //magic string from stack overflow fuck regex
+    }
+
+    private bool IsTypeUnique()
+    {
+        return typeof(Unique) == Item.GetType();
     }
 
     private sealed class TooltipPosition

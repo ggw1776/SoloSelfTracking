@@ -1325,7 +1325,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(new EquipmentItem( "Anarchic Spiritblade", Enumerations.EItemType.AnarchicSpiritblade), 0f, true),
             new(new EquipmentItem( "Banishing Blade", Enumerations.EItemType.BanishingBlade), 0f, true),
             new(new EquipmentItem( "Accumulator Wand", Enumerations.EItemType.AccumulatorWand), 0f, true),
-            new(new EquipmentItem( "Heat-attuned Tower Shielde", Enumerations.EItemType.HeatattunedTowerShield), 0f, true),
+            new(new EquipmentItem( "Heat-attuned Tower Shield", Enumerations.EItemType.HeatattunedTowerShield), 0f, true),
             new(new EquipmentItem( "Cold-attuned Buckler", Enumerations.EItemType.ColdattunedBuckler), 0f, true),
             new(new EquipmentItem( "Transfer-attuned Spirit Shield", Enumerations.EItemType.TransferattunedSpiritShield), 0f, true),
             new(new EquipmentItem( "Mechanical Belt", Enumerations.EItemType.MechanicalBelt), 0f, true),
