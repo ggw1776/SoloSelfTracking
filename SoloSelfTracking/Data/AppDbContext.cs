@@ -20,6 +20,7 @@ namespace SoloSelfTracking.Data
         public DbSet<RegexRecord> RegexRecords => Set<RegexRecord>();
         public DbSet<LadderRecord> LadderRecords => Set<LadderRecord>();
         public DbSet<LinkRecord> LinkRecords => Set<LinkRecord>();
+        public DbSet<ShippingRecord> ShippingRecords => Set<ShippingRecord>();
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -121,6 +122,21 @@ namespace SoloSelfTracking.Data
 
             modelBuilder.Entity<LinkRecord>()
                 .HasKey(x => x.Id);
+
+
+
+            modelBuilder.Entity<ShippingRecord>(entity =>
+            {
+                entity.Property(x => x.Date)
+                    .IsRequired();
+
+                entity.Property(x => x.Boss)
+                    .IsRequired();
+
+                entity.Property(x => x.Drops)
+                    .HasConversion(dropsConverter)
+                    .IsRequired();
+            });
         }
     }
 }
