@@ -190,5 +190,8 @@
         public static readonly CurrencyItem JourneyTattooOfTheBody = new("Journey Tattoo of the Body", "", "78px-Journey_Tattoo_(resource)_inventory_icon.png");
         public static readonly CurrencyItem JourneyTattooOfTheMind = new("Journey Tattoo of the Mind", "", "78px-Journey_Tattoo_(resource)_inventory_icon.png");
         public static readonly CurrencyItem JourneyTattooOfTheSoul = new("Journey Tattoo of the Soul", "", "78px-Journey_Tattoo_(resource)_inventory_icon.png");
+
+        public static readonly CurrencyItem OriginatorsExaltedOrb = new("Originator's Exalted Orb", "", "78px-Originator's_Exalted_Orb_inventory_icon.png");
+        public static readonly CurrencyItem PrimordialExaltedOrb = new ("Primordial Exalted Orb", "", "78px-Primordial_Exalted_Orb_inventory_icon.png");
     }
 }
