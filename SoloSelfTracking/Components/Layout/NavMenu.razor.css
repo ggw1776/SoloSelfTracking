@@ -108,6 +108,9 @@
 .bi-links-fill-nav-menu {
     background-image: url('../../img/crossed-chains.svg');
 }
+.bi-shipping-fill-nav-menu {
+    background-image: url('../../img/sailboat.svg');
+}
 
 .nav-item {
     font-size: 0.9rem;

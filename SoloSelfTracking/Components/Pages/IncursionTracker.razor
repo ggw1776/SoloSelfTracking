@@ -274,29 +274,26 @@
 
     private async Task HandleRecordKill(KillRecord killRecord)
     {
-        if (OpenRooms.Any() || ObstructedRooms.Any())
+        var record = new IncursionRecord()
         {
-            var record = new IncursionRecord()
-            {
-                OpenRooms = OpenRooms,
-                ObstructedRooms = ObstructedRooms,
-                AreaLevel = int.Parse(AreaLevel),
-                Id = _nextKillId++
-            };
-            KillRecordUtilities<IncursionRecord>.ApplyKillRecord(record, killRecord);
+            OpenRooms = OpenRooms,
+            ObstructedRooms = ObstructedRooms,
+            AreaLevel = int.Parse(AreaLevel),
+            Id = _nextKillId++
+        };
+        KillRecordUtilities<IncursionRecord>.ApplyKillRecord(record, killRecord);
 
-            await Repository.AddAsync(record);
+        await Repository.AddAsync(record);
 
-            TempleKillRecords = await Repository.GetAllAsync();
-            _nextKillId = TempleKillRecords.Count > 0
-                ? TempleKillRecords.Max(x => x.Id) + 1
-                : 0;
-            OpenRooms.Clear();
-            ObstructedRooms.Clear();
-            AreaLevel = "";
-            _bossTracker.ResetTracker();
-            StateHasChanged();
-        }
+        TempleKillRecords = await Repository.GetAllAsync();
+        _nextKillId = TempleKillRecords.Count > 0
+            ? TempleKillRecords.Max(x => x.Id) + 1
+            : 0;
+        OpenRooms.Clear();
+        ObstructedRooms.Clear();
+        AreaLevel = "";
+        _bossTracker.ResetTracker();
+        StateHasChanged();
     }
 
     private async Task DeleteKill(int id)
@@ -479,7 +476,7 @@
 
     private bool RoomHasUnique(TempleRoom room)
     {
-        List<string> RoomsWithUnique = new List<string>() { "Toxic Grove", "Defense Research Lab", "Hybridisation Chamber", "Conduit of Lightning", "Sanctum of Immortality", "Crucible of Flame" };
+        List<string> RoomsWithUnique = new List<string>() { "Toxic Grove", "Defense Research Lab", "Hybridisation Chamber", "Conduit of Lightning", "Sanctum of Immortality", "Crucible of Flame", "Glittering Halls" };
         if (RoomsWithUnique.Where(x => string.Equals(x, room.Name, StringComparison.InvariantCultureIgnoreCase)).Any())
         {
             return true;

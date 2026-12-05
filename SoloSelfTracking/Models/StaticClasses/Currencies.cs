@@ -92,5 +92,106 @@
         public static readonly CurrencyItem FoulbornRegal = new("Foulborn Regal Orb", "Upgrades a magic item to a rare item with higher level\r\nmodifiers being more likely", "78px-Foulborn_Regal_Orb_inventory_icon.png");
 
         public static readonly CurrencyItem OrbOfUnravelling = new("Orb of Unravelling", "", "78px-Orb_of_Unravelling_inventory_icon.png");
+
+        public static readonly CurrencyItem MirrorShard = new ("Mirror Shard", "", "Mirror_Shard_inventory_icon.png");
+        public static readonly CurrencyItem StackedDeck = new("Stacked Deck", "", "Stacked_Deck_inventory_icon.png");
+
+        public static readonly CurrencyItem RunegraftOfTheSinistral = new("Runegraft of the Sinistral", "", "Bounty_Rune_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheBound = new("Runegraft of the Bound", "", "Bound_Rune_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfRefraction = new("Runegraft of Refraction", "", "Journey_Rune_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheImbued = new("Runegraft of the Imbued", "", "Runegraft_of_the_Imbued_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheAgile = new("Runegraft of the Agile", "", "Runegraft_of_the_Agile_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfSuffering = new("Runegraft of Suffering", "", "Runegraft_of_Suffering_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfQuaffing = new("Runegraft of Quaffing", "", "Runegraft_of_Quaffing_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfRotblood = new("Runegraft of Rotblood", "", "Runegraft_of_Rotblood_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfConnection = new("Runegraft of Connection", "", "Runegraft_of_Connection_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfResurgence = new("Runegraft of Resurgence", "", "Runegraft_of_Resurgence_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheSpellbound = new("Runegraft of the Spellbound", "", "Runegraft_of_the_Spellbound_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheNovamark = new("Runegraft of the Novamark", "", "Runegraft_of_the_Novamark_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheWitchmark = new("Runegraft of the Witchmark", "", "Runegraft_of_the_Witchmark_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfLoyalty = new("Runegraft of Loyalty", "", "Runegraft_of_Loyalty_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTreachery = new("Runegraft of Treachery", "", "Runegraft_of_Treachery_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTime = new("Runegraft of Time", "", "Runegraft_of_Time_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfBlasphemy = new("Runegraft of Blasphemy", "", "Runegraft_of_Blasphemy_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheWarp = new("Runegraft of the Warp", "", "Runegraft_of_the_Warp_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheRiver = new("Runegraft of the River", "", "River_Rune_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheCombatant = new("Runegraft of the Combatant", "", "War_Rune_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheSoulwick = new("Runegraft of the Soulwick", "", "Runegraft_of_the_Soulwick_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfRestitching = new("Runegraft of Restitching", "", "Runegraft_of_Restitching_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfBellows = new("Runegraft of Bellows", "", "Runegraft_of_Bellows_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheJeweller = new("Runegraft of the Jeweller", "", "Mountain_Rune_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfStability = new("Runegraft of Stability", "", "Sun_Rune_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfConsecration = new("Runegraft of Consecration", "", "Runegraft_of_Consecration_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfFury = new("Runegraft of Fury", "", "Runegraft_of_Fury_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfRallying = new("Runegraft of Rallying", "", "Runegraft_of_Rallying_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheFortress = new("Runegraft of the Fortress", "", "Life_Rune_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfGemcraft = new("Runegraft of Gemcraft", "", "Runegraft_of_Gemcraft_inventory_icon.png");
+        public static readonly CurrencyItem RunegraftOfTheAngler = new("Runegraft of the Angler", "", "Power_Rune_inventory_icon.png");
+        public static readonly CurrencyItem ArohonguiMoonwarden = new("Arohongui Moonwarden", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem ArohonguiScout = new("Arohongui Scout", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem ArohonguiWarrior = new("Arohongui Warrior", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem ArohonguiShaman = new("Arohongui Shaman", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+        public static readonly CurrencyItem ArohonguiWarmonger = new("Arohongui Warmonger", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+
+        public static readonly CurrencyItem HinekoraDeathwarden = new("Hinekora Deathwarden", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+        public static readonly CurrencyItem HinekoraShaman = new("Hinekora Shaman", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+        public static readonly CurrencyItem HinekoraStoryteller = new("Hinekora Storyteller", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+        public static readonly CurrencyItem HinekoraWarmonger = new("Hinekora Warmonger", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+        public static readonly CurrencyItem HinekoraWarrior = new("Hinekora Warrior", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+
+        public static readonly CurrencyItem KitavaBloodDrinker = new("Kitava Blood Drinker", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem KitavaRebel = new("Kitava Rebel", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem KitavaWarrior = new("Kitava Warrior", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem KitavaShaman = new("Kitava Shaman", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem KitavaHeartEater = new("Kitava Heart Eater", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+
+        public static readonly CurrencyItem NgamahuFirewalker = new("Ngamahu Firewalker", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem NgamahuShaman = new("Ngamahu Shaman", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem NgamahuWarmonger = new("Ngamahu Warmonger", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem NgamahuWarrior = new("Ngamahu Warrior", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem NgamahuWoodcarver = new("Ngamahu Woodcarver", "", "78px-Tattoo_strength_1_inventory_icon.png");
+
+        public static readonly CurrencyItem RamakoArcher = new("Ramako Archer", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem RamakoFleetfoot = new("Ramako Fleetfoot", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem RamakoScout = new("Ramako Scout", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem RamakoShaman = new("Ramako Shaman", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem RamakoSniper = new("Ramako Sniper", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+
+        public static readonly CurrencyItem RongokuraiBrute = new("Rongokurai Brute", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem RongokuraiGoliath = new("Rongokurai Goliath", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem RongokuraiGuard = new("Rongokurai Guard", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem RongokuraiWarrior = new("Rongokurai Warrior", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem RongokuraiTurtle = new("Rongokurai Turtle", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+
+        public static readonly CurrencyItem TasalioBladedancer = new("Tasalio Bladedancer", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem TasalioScout = new("Tasalio Scout", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem TasalioTideshifter = new("Tasalio Tideshifter", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem TasalioWarrior = new("Tasalio Warrior", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem TasalioShaman = new("Tasalio Shaman", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+
+        public static readonly CurrencyItem TawhoaHerbalist = new("Tawhoa Herbalist", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem TawhoaNaturalist = new("Tawhoa Naturalist", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem TawhoaScout = new("Tawhoa Scout", "", "78px-Tattoo_dexterity_1_inventory_icon.png");
+        public static readonly CurrencyItem TawhoaShaman = new("Tawhoa Shaman", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+        public static readonly CurrencyItem TawhoaWarrior = new("Tawhoa Warrior", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+
+        public static readonly CurrencyItem TukohamaShaman = new("Tukohama Shaman", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem TukohamaBrawler = new("Tukohama Brawler", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem TukohamaWarcaller = new("Tukohama Warcaller", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem TukohamaWarmonger = new("Tukohama Warmonger", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem TukohamaWarrior = new("Tukohama Warrior", "", "78px-Tattoo_strength_1_inventory_icon.png");
+
+        public static readonly CurrencyItem ValakoShieldbearer = new("Valako Shieldbearer", "", "78px-Tattoo_strength_1_inventory_icon.png");
+        public static readonly CurrencyItem ValakoScout = new("Valako Scout", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+        public static readonly CurrencyItem ValakoShaman = new("Valako Shaman", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+        public static readonly CurrencyItem ValakoStormrider = new("Valako Stormrider", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+        public static readonly CurrencyItem ValakoWarrior = new("Valako Warrior", "", "78px-Tattoo_intelligence_1_inventory_icon.png");
+
+        public static readonly CurrencyItem JourneyTattooOfTheBody = new("Journey Tattoo of the Body", "", "78px-Journey_Tattoo_(resource)_inventory_icon.png");
+        public static readonly CurrencyItem JourneyTattooOfTheMind = new("Journey Tattoo of the Mind", "", "78px-Journey_Tattoo_(resource)_inventory_icon.png");
+        public static readonly CurrencyItem JourneyTattooOfTheSoul = new("Journey Tattoo of the Soul", "", "78px-Journey_Tattoo_(resource)_inventory_icon.png");
+
+        public static readonly CurrencyItem OriginatorsExaltedOrb = new("Originator's Exalted Orb", "", "78px-Originator's_Exalted_Orb_inventory_icon.png");
+        public static readonly CurrencyItem PrimordialExaltedOrb = new ("Primordial Exalted Orb", "", "78px-Primordial_Exalted_Orb_inventory_icon.png");
     }
 }

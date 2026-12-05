@@ -1,0 +1,458 @@
+﻿@page "/shipping"
+@using SoloSelfTracking.Components.Fragments
+@using SoloSelfTracking.Models
+@using SoloSelfTracking.Models.StaticClasses
+@using SoloSelfTracking.Repositories
+@using SoloSelfTracking.Utilities
+@rendermode InteractiveServer
+@inject SettingsRepository SettingsRepository
+@inject ShippingRecordRepository Repository
+
+<PageTitle>Shipping Tracker</PageTitle>
+
+<div class="shipping-page">
+    <div class="shipping-header">
+        <h3>Shipping Tracker</h3>
+    </div>
+
+    <div class="shipping-section">
+        <div class="shipping-resource-grid">
+            @if (UserSettings.ShowOreInShipping)
+            {
+                <div class="shipping-resource-group">
+                    @ResourceInput("Crimson Ore", CrimsonOre, value => CrimsonOre = value)
+                    @ResourceInput("Orichalcum Ore", OrichalcumOre, value => OrichalcumOre = value)
+                    @ResourceInput("Amber Ore", AmberOre, value => AmberOre = value)
+                    @ResourceInput("Bismuth Ore", BismuthOre, value => BismuthOre = value)
+                    @ResourceInput("Verisium Ore", VerisiumOre, value => VerisiumOre = value)
+                </div>
+            }
+
+            <div class="shipping-resource-group">
+                @ResourceInput("Crimson Bar", CrimsonBar, value => CrimsonBar = value)
+                @ResourceInput("Orichalcum Bar", OrichalcumBar, value => OrichalcumBar = value)
+                @ResourceInput("Amber Bar", AmberBar, value => AmberBar = value)
+                @ResourceInput("Bismuth Bar", BismuthBar, value => BismuthBar = value)
+                @ResourceInput("Verisium Bar", VerisiumBar, value => VerisiumBar = value)
+            </div>
+
+            <div class="shipping-resource-group">
+                @ResourceInput("Wheat", Wheat, value => Wheat = value)
+                @ResourceInput("Corn", Corn, value => Corn = value)
+                @ResourceInput("Pumpkin", Pumpkin, value => Pumpkin = value)
+                @ResourceInput("Orgourd", Orgourd, value => Orgourd = value)
+                @ResourceInput("Zanthimum", Zanthimum, value => Zanthimum = value)
+                @ResourceInput("Dust", Dust, value => Dust = value)
+            </div>
+        </div>
+
+        <div class="shipping-details">
+            <div class="shipping-quotas">
+                <label>Completed Quotas</label>
+
+                <label class="shipping-checkbox">
+                    <input type="checkbox" @bind="QuotaOne" />
+                    Quota One
+                </label>
+
+                <label class="shipping-checkbox">
+                    <input type="checkbox" @bind="QuotaTwo" />
+                    Quota Two
+                </label>
+
+                <label class="shipping-checkbox">
+                    <input type="checkbox" @bind="QuotaThree" />
+                    Quota Three
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <BossTracker Title="Shipping Tracker"
+                 Bosses="bosses"
+                 DropProvider="GetBossDrops"
+                 AnalysisHref="shipping-analysis"
+                 IsSubPage="true"
+                 OnRecordKill="HandleRecordKill"
+                 OnCancelEdit="CancelEdit"
+                 Verb="Run"
+                 VerbPlural="Runs"
+                 OnePortal="true"
+                 Timeless="true"
+                 @ref="_bossTracker" />
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <h4>History</h4>
+
+        <div class="nav-item px-3">
+            <NavLink class="bi accordion" href="shipping-analysis">
+                Analysis
+            </NavLink>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Destination</th>
+                    <th>Drops</th>
+                    @if (UserSettings.ShowOreInShipping)
+                    {
+                        <th>Ore</th>
+                    }
+                    <th>Bars</th>
+                    <th>Crops</th>
+                    <th>Dust</th>
+                    <th>Quotas</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var record in ShippingRecords)
+                {
+                    <tr @key="record.Id">
+                        <td>@record.Date.ToString("yyyy-MM-dd HH:mm:ss")</td>
+
+                        <td>@(string.IsNullOrWhiteSpace(record.Boss) ? "Unknown" : record.Boss)</td>
+
+                        <td>
+                            @if (record.Drops.Count == 0)
+                            {
+                                <span class="text-muted">No notable drops</span>
+                            }
+                            else
+                            {
+                                @foreach (var drop in record.Drops)
+                                {
+                                    <span class="badge bg-secondary me-1 mb-1">
+                                        <ItemHoverInfo Item="ItemIndex.FindItem(drop.Drop)">
+                                            @drop.Drop
+                                            @if (drop.Count > 1)
+                                            {
+                                                <span>(@drop.Count)</span>
+                                            }
+                                        </ItemHoverInfo>
+                                    </span>
+                                }
+                            }
+                        </td>
+
+                        @if (UserSettings.ShowOreInShipping)
+                        {
+                            <td>
+                                @ResourceSummary(
+                                    ("Crimson", record.CrimsonOre),
+                                    ("Orichalcum", record.OrichalcumOre),
+                                    ("Amber", record.AmberOre),
+                                    ("Bismuth", record.BismuthOre),
+                                    ("Verisium", record.VerisiumOre))
+                            </td>
+                        }
+
+                        <td>
+                            @ResourceSummary(
+                                ("Crimson", record.CrimsonBar),
+                                ("Orichalcum", record.OrichalcumBar),
+                                ("Amber", record.AmberBar),
+                                ("Bismuth", record.BismuthBar),
+                                ("Verisium", record.VerisiumBar))
+                        </td>
+
+                        <td>
+                            @ResourceSummary(
+                                ("Wheat", record.Wheat),
+                                ("Corn", record.Corn),
+                                ("Pumpkin", record.Pumpkin),
+                                ("Orgourd", record.Orgourd),
+                                ("Zanthimum", record.Zanthimum))
+                        </td>
+
+                        <td>@record.Dust.ToString("N0")</td>
+
+                        <td>
+                            @if (record.QuotaOne)
+                            {
+                                <span class="badge bg-success">1</span>
+                            }
+                            @if (record.QuotaTwo)
+                            {
+                                <span class="badge bg-success">2</span>
+                            }
+                            @if (record.QuotaThree)
+                            {
+                                <span class="badge bg-success">3</span>
+                            }
+                            @if (!record.QuotaOne && !record.QuotaTwo && !record.QuotaThree)
+                            {
+                                <span class="text-muted">None</span>
+                            }
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-primary me-1"
+                                    @onclick="() => BeginEdit(record)">
+                                Edit
+                            </button>
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-danger"
+                                    @onclick="() => DeleteRecord(record.Id)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    private readonly string[] bosses = {
+            "Moti Aro",
+            "Te Onui",
+            "Ngakanu",
+            "Riben Fell",
+            "Pondium",
+            "Kalguur",
+    };
+
+    private BossTracker _bossTracker;
+
+    private List<ShippingRecord> ShippingRecords = new();
+
+    private int _nextRecordId;
+
+    private bool QuotaOne { get; set; }
+    private bool QuotaTwo { get; set; }
+    private bool QuotaThree { get; set; }
+
+    private int CrimsonOre { get; set; }
+    private int OrichalcumOre { get; set; }
+    private int AmberOre { get; set; }
+    private int BismuthOre { get; set; }
+    private int VerisiumOre { get; set; }
+
+    private int CrimsonBar { get; set; }
+    private int OrichalcumBar { get; set; }
+    private int AmberBar { get; set; }
+    private int BismuthBar { get; set; }
+    private int VerisiumBar { get; set; }
+
+    private int Wheat { get; set; }
+    private int Corn { get; set; }
+    private int Pumpkin { get; set; }
+    private int Orgourd { get; set; }
+    private int Zanthimum { get; set; }
+    private int Dust { get; set; }
+
+
+    [Parameter]
+    public int? EditingRecordId { get; set; } = null;
+    public bool IsEditing => EditingRecordId.HasValue;
+    private List<ShippingTracker> _unmatchedEditDrops = new();
+
+    private Settings UserSettings = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        ShippingRecords = await Repository.GetAllAsync();
+        UserSettings = await SettingsRepository.GetAsync();
+        _nextRecordId = ShippingRecords.Count > 0
+            ? ShippingRecords.Max(x => x.Id) + 1
+            : 0;
+    }
+
+    private async Task HandleRecordKill(KillRecord killRecord)
+    {
+        var existingRecord = IsEditing
+            ? ShippingRecords.FirstOrDefault(k => k.Id == EditingRecordId)
+            : null;
+
+        var record = new ShippingRecord
+        {
+            Id = existingRecord?.Id ?? _nextRecordId++,
+
+            QuotaOne = QuotaOne,
+            QuotaTwo = QuotaTwo,
+            QuotaThree = QuotaThree,
+
+            CrimsonOre = CrimsonOre,
+            OrichalcumOre = OrichalcumOre,
+            AmberOre = AmberOre,
+            BismuthOre = BismuthOre,
+            VerisiumOre = VerisiumOre,
+
+            CrimsonBar = CrimsonBar,
+            OrichalcumBar = OrichalcumBar,
+            AmberBar = AmberBar,
+            BismuthBar = BismuthBar,
+            VerisiumBar = VerisiumBar,
+
+            Wheat = Wheat,
+            Corn = Corn,
+            Pumpkin = Pumpkin,
+            Orgourd = Orgourd,
+            Zanthimum = Zanthimum,
+            Dust = Dust
+        };
+
+        KillRecordUtilities<ShippingRecord>.ApplyKillRecord(record, killRecord);
+
+        if (existingRecord != null)
+        {
+            await Repository.UpdateAsync(record);
+        }
+        else
+        {
+            await Repository.AddAsync(record);
+        }
+
+        ShippingRecords = await Repository.GetAllAsync();
+
+        ResetShippingDetails();
+        _bossTracker.ResetTracker();
+
+        EditingRecordId = null;
+        StateHasChanged();
+    }
+
+    private async Task DeleteRecord(int id)
+    {
+        await Repository.DeleteAsync(id);
+        ShippingRecords.RemoveAll(x => x.Id == id);
+    }
+
+    private void ResetShippingDetails()
+    {
+        QuotaOne = false;
+        QuotaTwo = false;
+        QuotaThree = false;
+
+        CrimsonOre = 0;
+        OrichalcumOre = 0;
+        AmberOre = 0;
+        BismuthOre = 0;
+        VerisiumOre = 0;
+
+        CrimsonBar = 0;
+        OrichalcumBar = 0;
+        AmberBar = 0;
+        BismuthBar = 0;
+        VerisiumBar = 0;
+
+        Wheat = 0;
+        Corn = 0;
+        Pumpkin = 0;
+        Orgourd = 0;
+        Zanthimum = 0;
+        Dust = 0;
+        EditingRecordId = null;
+    }
+
+    private List<DropTableEntry> GetBossDrops(string boss)
+    {
+        return boss switch
+        {
+            "Moti Aro" => DropTables.MotiAro,
+            "Te Onui" => DropTables.TeOnui,
+            "Ngakanu" => DropTables.Ngakanu,
+            "Riben Fell" => DropTables.RibenFell,
+            "Pondium" => DropTables.Pondium,
+            "Kalguur" => DropTables.Kalguur,
+            _ => new List<DropTableEntry>()
+        };
+    }
+
+    private static string FormatDuration(TimeSpan duration)
+    {
+        return $"{(int)duration.TotalHours:D2}:{duration.Minutes:D2}:{duration.Seconds:D2}";
+    }
+
+    private static RenderFragment ResourceInput(string label,
+        int value,
+        Action<int> onChange) => builder =>
+    {
+        var sequence = 0;
+
+        builder.OpenElement(sequence++, "div");
+        builder.AddAttribute(sequence++, "class", "shipping-resource-input");
+
+        builder.OpenElement(sequence++, "label");
+        builder.AddContent(sequence++, label);
+        builder.CloseElement();
+
+        builder.OpenElement(sequence++, "input");
+        builder.AddAttribute(sequence++, "type", "number");
+        builder.AddAttribute(sequence++, "min", "0");
+        builder.AddAttribute(sequence++, "value", value);
+        builder.AddAttribute(sequence++, "onchange",
+            EventCallback.Factory.Create<ChangeEventArgs>(
+                builder,
+                args =>
+                {
+                    if (int.TryParse(args.Value?.ToString(), out var parsed))
+                        onChange(Math.Max(0, parsed));
+                }));
+        builder.CloseElement();
+        builder.CloseElement();
+    };
+
+    private static RenderFragment ResourceSummary(
+        params (string Name, int Value)[] resources) => builder =>
+    {
+        var sequence = 0;
+
+        foreach (var resource in resources.Where(x => x.Value > 0))
+        {
+            builder.OpenElement(sequence++, "span");
+            builder.AddAttribute(sequence++, "class", "badge bg-secondary me-1 mb-1");
+            builder.AddContent(sequence++, $"{resource.Name}: {resource.Value:N0}");
+            builder.CloseElement();
+        }
+
+        if (resources.All(x => x.Value == 0))
+            builder.AddContent(sequence++, "—");
+    };
+
+    private void CancelEdit()
+    {
+        EditingRecordId = null;
+        ResetShippingDetails();
+    }
+
+    private void BeginEdit(ShippingRecord record)
+    {
+        EditingRecordId = record.Id;
+        _bossTracker?.BeginEdit(record);
+
+        CrimsonOre = record.CrimsonOre;
+        OrichalcumOre = record.OrichalcumOre;
+        AmberOre = record.AmberOre;
+        BismuthOre = record.BismuthOre;
+        VerisiumOre = record.VerisiumOre;
+
+        CrimsonBar = record.CrimsonBar;
+        OrichalcumBar = record.OrichalcumBar;
+        AmberBar = record.AmberBar;
+        BismuthBar = record.BismuthBar;
+        VerisiumBar = record.VerisiumBar;
+
+        Wheat = record.Wheat;
+        Corn = record.Corn;
+        Pumpkin = record.Pumpkin;
+        Orgourd = record.Orgourd;
+        Zanthimum = record.Zanthimum;
+        Dust = record.Dust;
+
+        QuotaOne = record.QuotaOne;
+        QuotaTwo = record.QuotaTwo;
+        QuotaThree = record.QuotaThree;
+
+        StateHasChanged();
+    }
+}

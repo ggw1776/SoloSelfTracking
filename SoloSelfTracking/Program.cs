@@ -32,6 +32,7 @@ builder.Services.AddScoped<FateRecordRepository>();
 builder.Services.AddScoped<RegexRecordRepository>();
 builder.Services.AddScoped<LadderRepository>();
 builder.Services.AddScoped<LinkRecordRepository>();
+builder.Services.AddScoped<ShippingRecordRepository>();
 
 builder.Services.AddScoped<TriggerService>();
 

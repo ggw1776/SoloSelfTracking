@@ -15,7 +15,10 @@
 
 @if(Bosses.Count() > 1)
 {
-    <h1>@Title</h1>
+    @if (!IsSubPage)
+    {
+        <h1>@Title</h1>
+    }
 
     <div class="mb-4">
         <ul class="nav nav-tabs flex-wrap">
@@ -299,10 +302,13 @@ else if (ShowSoloTitle)
         </div>
         
         <div class="d-flex flex-wrap gap-2">
-            <PerformanceTracker @ref="_performanceTracker"
-                                @bind-ElapsedTime="_elapsedTime"
-                                @bind-Deaths="_deaths"
-                                OnePortal="OnePortal"/>
+            @if(!Timeless)
+            {
+                <PerformanceTracker @ref="_performanceTracker"
+                                    @bind-ElapsedTime="_elapsedTime"
+                                    @bind-Deaths="_deaths"
+                                    OnePortal="OnePortal" />
+            }
 
             <button type="button"
                     class="btn btn-primary"
@@ -324,7 +330,7 @@ else if (ShowSoloTitle)
 
 
 
-@if (IsSubPage.HasValue && IsSubPage == true)
+@if (IsSubPage)
 {
     
 }
@@ -537,10 +543,12 @@ else
     public bool? NightmareMods { get; set; }
 
     [Parameter]
-    public bool? IsSubPage { get; set; }
+    public bool IsSubPage { get; set; } = false;
 
     [Parameter]
     public EventCallback<KillRecord> OnRecordKill { get; set; }
+    [Parameter]
+    public EventCallback OnCancelEdit { get; set; }
 
     [Parameter]
     public string Verb { get; set; } = "Kill";
@@ -563,9 +571,11 @@ else
     public bool HasThreads { get; set; } = false;
     [Parameter]
     public bool HasStrategy { get; set; } = false;
-
+    
     [Parameter]
     public bool ForceSmartDisplay { get; set; } = false;
+    [Parameter]
+    public bool Timeless { get; set; } = false;
 
     private bool IsSmartDisplay;
 
@@ -764,7 +774,7 @@ else
             record.StrategyUri = _strategy;
         }
 
-        if (IsSubPage.HasValue && IsSubPage == true)
+        if (IsSubPage)
         {
             await OnRecordKill.InvokeAsync(record);
             return;
@@ -1097,7 +1107,7 @@ else
         return LadderRecords?.OwnedUniques?.Contains(itemName, StringComparer.OrdinalIgnoreCase) == true ? string.Empty : "unowned";
     }
 
-    private void BeginEdit(KillRecord record)
+    public void BeginEdit(KillRecord record)
     {
         _unmatchedEditDrops.Clear();
         _editingRecordId = record.Id;
@@ -1167,10 +1177,14 @@ else
         StateHasChanged();
     }
 
-    private void CancelEdit()
+    private async Task CancelEdit()
     {
         _editingRecordId = null;
         ResetTracker();
+        if (IsSubPage)
+        {
+            await OnCancelEdit.InvokeAsync();
+        }
     }
 
     private static void CopyRecordValues(KillRecord source, KillRecord target)

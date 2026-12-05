@@ -2392,3 +2392,107 @@ min-width:250px;
     color: var(--poe-text-muted);
     padding: 12px;
 }
+
+
+.shipping-page {
+    color: var(--poe-text);
+}
+
+.shipping-header {
+    margin-bottom: 1.25rem;
+}
+
+    .shipping-header h3 {
+        color: var(--poe-gold);
+    }
+
+.shipping-section {
+    background: var(--poe-panel);
+    border: 1px solid var(--poe-border);
+    border-radius: var(--poe-radius);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+    .shipping-section h4 {
+        color: var(--poe-gold);
+        font-size: 1rem;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+    }
+
+.shipping-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.shipping-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 220px;
+}
+
+    .shipping-field input,
+    .shipping-resource-input input {
+        background: var(--poe-bg-secondary);
+        color: var(--poe-text);
+        border: 1px solid var(--poe-border);
+        border-radius: var(--poe-radius);
+        padding: 0.4rem 0.6rem;
+    }
+
+    .shipping-field label,
+    .shipping-resource-input label,
+    .shipping-quotas > label:first-child {
+        color: var(--poe-gold);
+    }
+
+.shipping-quotas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+    .shipping-quotas > label:first-child {
+        width: 100%;
+    }
+
+.shipping-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.shipping-resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.5rem;
+}
+
+.shipping-resource-group h5 {
+    color: var(--poe-gold);
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--poe-border);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.shipping-resource-input {
+    display: grid;
+    grid-template-columns: 1fr 90px;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+    .shipping-resource-input input {
+        width: 100%;
+    }
+
+.shipping-page .table {
+    color: var(--poe-text);
+}

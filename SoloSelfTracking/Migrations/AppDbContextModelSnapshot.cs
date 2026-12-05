@@ -331,6 +331,9 @@ namespace SoloSelfTracking.Migrations
                     b.Property<bool>("ShowExpectedDrops")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("ShowOreInShipping")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("ShowReportedRate")
                         .HasColumnType("INTEGER");
 
@@ -393,6 +396,70 @@ namespace SoloSelfTracking.Migrations
                         .HasColumnType("INTEGER");
 
                     b.HasDiscriminator().HasValue("IncursionRecord");
+                });
+
+            modelBuilder.Entity("SoloSelfTracking.Models.ShippingRecord", b =>
+                {
+                    b.HasBaseType("SoloSelfTracking.Models.KillRecord");
+
+                    b.Property<int>("AmberBar")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AmberOre")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BismuthBar")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BismuthOre")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Corn")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CrimsonBar")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CrimsonOre")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Dust")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Orgourd")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("OrichalcumBar")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("OrichalcumOre")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Pumpkin")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("QuotaOne")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("QuotaThree")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("QuotaTwo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("VerisiumBar")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("VerisiumOre")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Wheat")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Zanthimum")
+                        .HasColumnType("INTEGER");
+
+                    b.HasDiscriminator().HasValue("ShippingRecord");
                 });
 
             modelBuilder.Entity("SoloSelfTracking.Models.IncursionRecord+TempleRoom", b =>

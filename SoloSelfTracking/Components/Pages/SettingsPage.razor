@@ -120,6 +120,26 @@
                            <span class="setting-slider"></span>
                        </label>
             </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="ShowOreInShipping">
+                        Show Ore In Shipping
+                    </label>
+                    <p>
+                        Shows ore on the Shipping page. Shipping ore is never recommended.
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="ShowOreInShipping"
+                           type="checkbox"
+                           checked="@StoredSettings.ShowOreInShipping"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.ShowOreInShipping), e)" />
+<span class="setting-slider"></span>
+</label>
+            </div>
         </div>
 
         <div class="settings-section">
@@ -533,7 +553,7 @@
             <div class="setting-row">
                 <div class="setting-info">
                     <label for="EnableKingsmarchShipping">Kingsmarch Shipping</label>
-                    <p>Show or hide the Kingsmarch Shipping page.(future release).</p>
+                    <p>Show or hide the Kingsmarch Shipping page.</p>
                 </div>
                 <label class="setting-switch">
                     <input id="EnableKingsmarchShipping" type="checkbox"
@@ -817,6 +837,9 @@
                 break;
             case nameof(StoredSettings.ShowExpectedDrops):
                 StoredSettings.ShowExpectedDrops = value;
+                break;
+            case nameof(StoredSettings.ShowOreInShipping):
+                StoredSettings.ShowOreInShipping = value;
                 break;
             default:
                 return;

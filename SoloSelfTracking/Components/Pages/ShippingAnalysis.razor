@@ -1,0 +1,241 @@
+﻿@page "/shipping-analysis"
+@rendermode InteractiveServer
+
+@using SoloSelfTracking.Components.Fragments
+@using SoloSelfTracking.Models
+@using SoloSelfTracking.Repositories
+@inject SettingsRepository SettingsRepository
+@inject ShippingRecordRepository Repository
+
+<PageTitle>Shipping Analysis</PageTitle>
+
+@if (isLoading)
+{
+    <p>Loading shipping analysis...</p>
+}
+else if (History.Count == 0)
+{
+    <p>No shipping records found.</p>
+}
+else
+{
+    <section class="mb-5">
+        <h4>Shipping overview</h4>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Total Shipments</div>
+                        <h3>@History.Count.ToString("N0")</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Total Drops</div>
+                        <h3>@TotalDrops.ToString("N0")</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Statistic</th>
+                        <th class="text-end">Total</th>
+                        <th class="text-end">Average per Shipment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (UserSettings.ShowOreInShipping)
+                    {
+                        <tr>
+                            <td>Total Ore</td>
+                            <td class="text-end">@TotalOre.ToString("N0")</td>
+                            <td class="text-end">@Average(TotalOre).ToString("F1")</td>
+                        </tr>
+                    }
+                    <tr>
+                        <td>Total Bars</td>
+                        <td class="text-end">@TotalBars.ToString("N0")</td>
+                        <td class="text-end">@Average(TotalBars).ToString("F1")</td>
+                    </tr>
+                    <tr>
+                        <td>Total Crops</td>
+                        <td class="text-end">@TotalCrops.ToString("N0")</td>
+                        <td class="text-end">@Average(TotalCrops).ToString("F1")</td>
+                    </tr>
+                    <tr>
+                        <td>Dust</td>
+                        <td class="text-end">@TotalDust.ToString("N0")</td>
+                        <td class="text-end">@Average(TotalDust).ToString("F1")</td>
+                    </tr>
+                    <tr>
+                        <td>Drops</td>
+                        <td class="text-end">@TotalDrops.ToString("N0")</td>
+                        <td class="text-end">@Average(TotalDrops).ToString("F2")</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <h4>Currency drop statistics</h4>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Currency</th>
+                        <th class="text-end">Total Dropped</th>
+                        <th class="text-end">Average Value Per Drop</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var currency in CurrencyDropStatistics)
+                    {
+                        <tr>
+                            <td>@currency.Name</td>
+                            <td class="text-end">@currency.Count.ToString("N0")</td>
+                            <td class="text-end">
+                                @if (currency.Count > 0)
+                                {
+                                    @((TotalShipmentValue / currency.Count).ToString("N0"))
+                                }
+                                else
+                                {
+                                    <span class="text-muted">N/A</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+
+@code {
+    private List<ShippingRecord> History = new();
+    private Settings UserSettings = new();
+    private bool isLoading = true;
+
+    private int TotalBars => History.Sum(GetBarCount);
+    private int TotalOre => History.Sum(GetOreCount);
+    private int TotalCrops => History.Sum(GetCropCount);
+    private int TotalDust => History.Sum(x => x.Dust);
+
+    private int TotalDrops => History.Sum(x =>
+        x.Drops?.Sum(d => d.Count) ?? 0);
+
+    private double DropsPerBar => Ratio(TotalDrops, TotalBars);
+
+    private List<MaterialStatistic> BarStatistics => new()
+    {
+        new("Crimson", History.Sum(x => x.CrimsonBar)),
+        new("Orichalcum", History.Sum(x => x.OrichalcumBar)),
+        new("Amber", History.Sum(x => x.AmberBar)),
+        new("Bismuth", History.Sum(x => x.BismuthBar)),
+        new("Verisium", History.Sum(x => x.VerisiumBar))
+    };
+
+    private List<MaterialStatistic> OreStatistics => new()
+    {
+        new("Crimson", History.Sum(x => x.CrimsonOre)),
+        new("Orichalcum", History.Sum(x => x.OrichalcumOre)),
+        new("Amber", History.Sum(x => x.AmberOre)),
+        new("Bismuth", History.Sum(x => x.BismuthOre)),
+        new("Verisium", History.Sum(x => x.VerisiumOre))
+    };
+
+    private List<MaterialStatistic> CropStatistics => new()
+    {
+        new("Wheat", History.Sum(x => x.Wheat)),
+        new("Corn", History.Sum(x => x.Corn)),
+        new("Pumpkin", History.Sum(x => x.Pumpkin)),
+        new("Orgourd", History.Sum(x => x.Orgourd)),
+        new("Zanthimum", History.Sum(x => x.Zanthimum))
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            History = (await Repository.GetAllAsync()).ToList();
+            UserSettings = await SettingsRepository.GetAsync();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private static int GetBarCount(ShippingRecord record) =>
+        record.CrimsonBar +
+        record.OrichalcumBar +
+        record.AmberBar +
+        record.BismuthBar +
+        record.VerisiumBar;
+
+    private static int GetOreCount(ShippingRecord record) =>
+        record.CrimsonOre +
+        record.OrichalcumOre +
+        record.AmberOre +
+        record.BismuthOre +
+        record.VerisiumOre;
+
+    private static int GetCropCount(ShippingRecord record) =>
+        record.Wheat +
+        record.Corn +
+        record.Pumpkin +
+        record.Orgourd +
+        record.Zanthimum;
+
+    private double Average(int total) =>
+        History.Count == 0 ? 0 : (double)total / History.Count;
+
+    private static double Percentage(int value, int total) =>
+        total == 0 ? 0 : (double)value / total * 100;
+
+    private static double Ratio(int numerator, int denominator) =>
+        denominator == 0 ? 0 : (double)numerator / denominator;
+
+    public class MaterialStatistic
+    {
+        public string Name { get; set; }
+        public int Total { get; set; }
+
+        public MaterialStatistic(string name, int total)
+        {
+            Name = name;
+            Total = total;
+        }
+    }
+
+    private int TotalShipmentValue =>
+    TotalOre + TotalBars + TotalDust;
+
+    private List<CurrencyDropStatistic> CurrencyDropStatistics =>
+        History
+            .SelectMany(x => x.Drops ?? new())
+            .GroupBy(x => x.Drop, StringComparer.OrdinalIgnoreCase)
+            .Select(group => new CurrencyDropStatistic
+            {
+                Name = group.Key,
+                Count = group.Sum(x => x.Count)
+            })
+            .OrderByDescending(x => x.Count)
+            .ToList();
+
+    public class CurrencyDropStatistic
+    {
+        public string Name { get; set; } = string.Empty;
+        public int Count { get; set; }
+    }
+}
