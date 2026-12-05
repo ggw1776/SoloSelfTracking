@@ -476,7 +476,7 @@
 
     private bool RoomHasUnique(TempleRoom room)
     {
-        List<string> RoomsWithUnique = new List<string>() { "Toxic Grove", "Defense Research Lab", "Hybridisation Chamber", "Conduit of Lightning", "Sanctum of Immortality", "Crucible of Flame", "Glittering Halls" };
+        List<string> RoomsWithUnique = new List<string>() { "Toxic Grove", "Defense Research Lab", "Hybridisation Chamber", "Conduit of Lightning", "Sanctum of Immortality", "Crucible of Flame", "Glittering Halls", "Museum of Artefacts" };
         if (RoomsWithUnique.Where(x => string.Equals(x, room.Name, StringComparison.InvariantCultureIgnoreCase)).Any())
         {
             return true;
