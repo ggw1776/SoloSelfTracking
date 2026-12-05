@@ -180,7 +180,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.MantleOfDreams, 0f),
             new(Gems.GreaterDevourSupport, 5f),
             new(MiscItems.TraumaticReliquaryKey, 1f),
-            new(Currencies.OrbOfIntention, 50f),
+            new(Currencies.OrbOfIntention, 50f, true),
             new(DivinationCards.Monochrome, 3f),
             new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfFearsHead, 0f),
@@ -194,7 +194,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(MiscItems.LonleyReliquaryKey,1f),
             new(Uniques.BoundByDestiny, 10f),
             new(Gems.FrostmageSupport, 5f),
-            new(Currencies.OrbOfRememberance, 33f),
+            new(Currencies.OrbOfRememberance, 33f, true),
             new(DivinationCards.Monochrome, 3f),
             new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfNeglectsCube, 0f),
@@ -208,7 +208,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(MiscItems.ReverentReliquaryKey,1f),
             new(Uniques.BoundByDestiny, 10f),
             new(Gems.CongregationSupport, 5f),
-            new(Currencies.OrbOfUnravelling, 33f),
+            new(Currencies.OrbOfUnravelling, 33f, true),
             new(DivinationCards.Monochrome, 3f),
             new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfDreadsHead, 0f),
@@ -416,7 +416,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.Starcaller, 2f),
             new(Uniques.BoundByDestiny, 10f),  //todo bbd handling
             new(Gems.GreaterDevourSupport, 5f),
-            new(Currencies.OrbOfIntention, 33f),
+            new(Currencies.OrbOfIntention, 33f, true),
             new(DivinationCards.Monochrome, 3f),
             new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfFearsHead, 0f)
@@ -428,7 +428,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.LegacyoftheRose, 2f),
             new(Uniques.BoundByDestiny, 10f),
             new(Gems.FrostmageSupport, 5f),
-            new(Currencies.OrbOfRememberance, 33f),
+            new(Currencies.OrbOfRememberance, 33f, true),
             new(DivinationCards.Monochrome, 3f),
             new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfNeglectsCube, 0f)
@@ -440,7 +440,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.WineoftheProphet, 2f),
             new(Uniques.BoundByDestiny, 10f),
             new(Gems.CongregationSupport, 5f),
-            new(Currencies.OrbOfUnravelling, 33f),
+            new(Currencies.OrbOfUnravelling, 33f, true),
             new(DivinationCards.Monochrome, 3f),
             new(MiscItems.VaultOpened, 0f),
             new(Visceras.IncarnationOfDreadsHead, 0f)

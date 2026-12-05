@@ -41,7 +41,7 @@ else if (ShowSoloTitle)
 @if (!string.IsNullOrEmpty(SelectedBoss))
 {
     <div class="card mb-4 p-3">
-        <h4>Record @SelectedBoss @Verb</h4>
+        <h4>@(IsEditing ? $"Edit {Verb}" : $"Record {SelectedBoss} {Verb}")</h4>
 
         @if (Maps.HasValue && Maps.Value == true)
         {
@@ -307,8 +307,17 @@ else if (ShowSoloTitle)
             <button type="button"
                     class="btn btn-primary"
                     @onclick="RecordKill">
-                Record @Verb
+                @(IsEditing ? "Save Changes" : $"Record {Verb}")
             </button>
+
+            @if (IsEditing)
+            {
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        @onclick="CancelEdit">
+                    Cancel
+                </button>
+            }
         </div>
     </div>
 }
@@ -490,6 +499,12 @@ else
                         }
                         <td>
                             <button type="button"
+                                    class="btn btn-sm btn-outline-primary me-1"
+                                    @onclick="() => BeginEdit(kill)">
+                                Edit
+                            </button>
+
+                            <button type="button"
                                     class="btn btn-sm btn-outline-danger"
                                     @onclick="() => DeleteKill(kill.Id)">
                                 Delete
@@ -588,6 +603,10 @@ else
     private int _ultimatumThreads = 0;
     private string _extraData = "";
     private string _strategy = string.Empty;
+
+    private int? _editingRecordId;
+    private bool IsEditing => _editingRecordId.HasValue;
+    private List<KillRecordDrop> _unmatchedEditDrops = new();
 
     private Settings UserSettings;
     private TriggerService _navigateService;
@@ -696,6 +715,7 @@ else
             .ToList();
 
         var dropRecord = new List<KillRecordDrop>();
+        dropRecord.AddRange(_unmatchedEditDrops);
         foreach(var drop in drops)
         {
             dropRecord.Add(new KillRecordDrop()
@@ -705,15 +725,20 @@ else
             });
         }
 
+        var existingRecord = IsEditing
+            ? KillHistory.FirstOrDefault(k => k.Id == _editingRecordId)
+            : null;
+
         var record = new KillRecord
         {
-            Id = _nextKillId++,
-            Date = DateTime.Now,
+            Id = existingRecord?.Id ?? _nextKillId++,
+            Date = existingRecord?.Date ?? DateTime.Now,
             Boss = SelectedBoss,
             Drops = dropRecord,
             Deaths = _deaths,
             ElapsedTime = _elapsedTime
         };
+
         if (Maps.HasValue && Maps.Value == true)
         {
             record.MapQuantity = _mapQuantity;
@@ -744,12 +769,21 @@ else
             await OnRecordKill.InvokeAsync(record);
             return;
         }
+
+        if (existingRecord != null)
+        {
+            CopyRecordValues(record, existingRecord);
+
+            await Repository.UpdateAsync(existingRecord);
+        }
         else
         {
             KillHistory.Add(record);
             await Repository.AddAsync(record);
-            ResetTracker();
         }
+
+        _editingRecordId = null;
+        ResetTracker();
     }
 
     private string GetThreadsInfo(KillRecord record)
@@ -794,6 +828,8 @@ else
         CurrentMultidropRecords.Clear();
         _elapsedTime = TimeSpan.Zero;
         _deaths = 0;
+        _unmatchedEditDrops.Clear();
+        _editingRecordId = null;
         StateHasChanged();
     }
 
@@ -1059,5 +1095,112 @@ else
             return string.Empty;
 
         return LadderRecords?.OwnedUniques?.Contains(itemName, StringComparer.OrdinalIgnoreCase) == true ? string.Empty : "unowned";
+    }
+
+    private void BeginEdit(KillRecord record)
+    {
+        _unmatchedEditDrops.Clear();
+        _editingRecordId = record.Id;
+
+        SelectedBoss = record.Boss;
+        SelectedDrops.Clear();
+        CurrentMultidropRecords.Clear();
+
+        foreach (var savedDrop in record.Drops)
+        {
+            var option = CurrentDrops.FirstOrDefault(d =>
+                string.Equals(
+                    d.Item.Name,
+                    savedDrop.Drop,
+                    StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(
+                    d.Item.DisplayName,
+                    savedDrop.Drop,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (option == null)
+            {
+                _unmatchedEditDrops.Add(new KillRecordDrop
+                {
+                    Drop = savedDrop.Drop,
+                    Count = savedDrop.Count
+                });
+
+                continue;
+            }
+
+            SelectedDrops.Add(option.Key);
+
+            if (option.IsMultiple)
+            {
+                for (int i = 0; i < Math.Max(1, savedDrop.Count); i++)
+                    CurrentMultidropRecords.Add(option.Key);
+            }
+        }
+
+        _elapsedTime = record.ElapsedTime;
+        _deaths = record.Deaths;
+
+        _mapQuantity = record.MapQuantity;
+        _mapRarity = record.MapRarity;
+        _mapPackSize = record.MapMonsterPackSize;
+        _mapScarabs = record.MapScarabs;
+        _mapCurrency = record.MapCurrency;
+        _mapDivCards = record.MapDivCards;
+        _mapMaps = record.MapMaps;
+        _mapAtlasDrops = record.MapAtlasDrops;
+        _wings = record.Wings;
+
+        _abyssThreads = record.AbyssThreads;
+        _betrayalThreads = record.BetrayalThreads;
+        _breachThreads = record.BreachThreads;
+        _expeditionThreads = record.ExpeditionThreads;
+        _bestiaryThreads = record.BestiaryThreads;
+        _incursionThreads = record.IncursionThreads;
+        _ritualThreads = record.RitualThreads;
+        _legionThreads = record.LegionThreads;
+        _blightThreads = record.BlightThreads;
+        _ultimatumThreads = record.UltimatumThreads;
+
+        _strategy = record.StrategyUri ?? string.Empty;
+
+        StateHasChanged();
+    }
+
+    private void CancelEdit()
+    {
+        _editingRecordId = null;
+        ResetTracker();
+    }
+
+    private static void CopyRecordValues(KillRecord source, KillRecord target)
+    {
+        target.Boss = source.Boss;
+        target.Drops = source.Drops;
+        target.Deaths = source.Deaths;
+        target.ElapsedTime = source.ElapsedTime;
+
+        target.MapQuantity = source.MapQuantity;
+        target.MapRarity = source.MapRarity;
+        target.MapMonsterPackSize = source.MapMonsterPackSize;
+        target.MapScarabs = source.MapScarabs;
+        target.MapCurrency = source.MapCurrency;
+        target.MapDivCards = source.MapDivCards;
+        target.MapMaps = source.MapMaps;
+        target.MapAtlasDrops = source.MapAtlasDrops;
+        target.Wings = source.Wings;
+
+        target.AbyssThreads = source.AbyssThreads;
+        target.BetrayalThreads = source.BetrayalThreads;
+        target.BreachThreads = source.BreachThreads;
+        target.ExpeditionThreads = source.ExpeditionThreads;
+        target.BestiaryThreads = source.BestiaryThreads;
+        target.IncursionThreads = source.IncursionThreads;
+        target.RitualThreads = source.RitualThreads;
+        target.LegionThreads = source.LegionThreads;
+        target.BlightThreads = source.BlightThreads;
+        target.UltimatumThreads = source.UltimatumThreads;
+
+        target.StrategyUri = source.StrategyUri;
     }
 }

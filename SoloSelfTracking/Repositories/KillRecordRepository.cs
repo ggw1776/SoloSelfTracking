@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Internal;
 using SoloSelfTracking.Data;
 using SoloSelfTracking.Models;
 
@@ -69,6 +70,15 @@ namespace SoloSelfTracking.Repositories
                 return;
 
             db.KillRecords.Remove(record);
+            await db.SaveChangesAsync();
+        }
+
+        public async Task UpdateAsync(KillRecord record)
+        {
+            await using var db = await _dbFactory.CreateDbContextAsync();
+
+            db.KillRecords.Update(record);
+
             await db.SaveChangesAsync();
         }
     }
