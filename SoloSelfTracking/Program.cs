@@ -35,13 +35,22 @@ builder.Services.AddScoped<LinkRecordRepository>();
 
 builder.Services.AddScoped<TriggerService>();
 
+var UserAgent = "SoloSelfTracking/alpha-0.23.0";
+
 builder.Services.AddHttpClient<PoELadderApiAdapter>(client =>
 {
     client.BaseAddress = new Uri("https://poeladder.com/");
 
     client.Timeout = TimeSpan.FromSeconds(30);
 
-    client.DefaultRequestHeaders.UserAgent.ParseAdd("SoloSelfTracking/alpha-0.22.1");
+    client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
+});
+
+builder.Services.AddHttpClient<OpenGraphPreviewService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(15);
+
+    client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
 });
 
 

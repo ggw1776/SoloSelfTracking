@@ -1,0 +1,62 @@
+﻿@using SoloSelfTracking.Services
+@inject OpenGraphPreviewService PreviewService
+
+@if (Preview != null)
+{
+    <a class="link-preview"
+       href="@Preview.Url"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <div class="link-preview-content">
+            <div class="link-preview-title">
+                @Preview.Title
+            </div>
+
+            <div class="link-preview-description">
+                @Preview.Description
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Preview.Image))
+            {
+                <img src="@Preview.Image"
+                     class="link-preview-image"
+                     alt="@Preview.Title"
+                     loading="lazy" />
+            }
+        </div>
+    </a>
+}
+else if (IsLoading)
+{
+    <div class="link-preview-loading">
+        Loading link preview...
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Url { get; set; } = string.Empty;
+
+    private OpenGraphPreview? Preview;
+    private bool IsLoading;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        IsLoading = true;
+        Preview = null;
+
+        try
+        {
+            Preview = await PreviewService.GetPreviewAsync(Url);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Failed to load link preview: {ex.Message}");
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+}

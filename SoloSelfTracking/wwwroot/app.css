@@ -2330,3 +2330,50 @@ min-width:250px;
         filter: grayscale(0%);
         opacity: 1;
     }
+
+
+.link-preview {
+    display: block;
+    max-width: 550px;
+    text-decoration: none;
+    color: var(--poe-text);
+    background: var(--poe-panel);
+    border: 1px solid var(--poe-border);
+    border-left: 4px solid var(--poe-gold);
+    border-radius: var(--poe-radius);
+    overflow: hidden;
+    transition: background 0.15s ease;
+}
+
+    .link-preview:hover {
+        background: var(--poe-panel-hover);
+        color: var(--poe-text-bright);
+    }
+
+.link-preview-content {
+    padding: 12px;
+}
+
+.link-preview-title {
+    color: var(--poe-gold);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.link-preview-description {
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.link-preview-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: var(--poe-radius);
+}
+
+.link-preview-loading {
+    color: var(--poe-text-muted);
+    padding: 12px;
+}

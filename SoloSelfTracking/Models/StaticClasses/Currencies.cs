@@ -13,7 +13,7 @@
         public static readonly CurrencyItem EldrichOrbOfAnnulment = new("Eldritch Orb Of Annulment", "If The Searing Exarch is dominant, remove a prefix modifier\r\nIf The Eater of Worlds is dominant, remove a suffix modifier", "78px-Eldritch_Orb_of_Annulment_inventory_icon.png");
         public static readonly CurrencyItem EldrichChaosOrb = new("Eldritch Chaos Orb", "If The Searing Exarch is dominant, reroll prefix modifiers\r\nIf The Eater of Worlds is dominant, reroll suffix modifiers", "78px-Eldritch_Chaos_Orb_inventory_icon.png");
         public static readonly CurrencyItem EldrichExaltedOrb = new("Eldritch Exalted Orb", "If The Searing Exarch is dominant, add a prefix modifier\r\nIf The Eater of Worlds is dominant, add a suffix modifier", "78px-Eldritch_Exalted_Orb_inventory_icon.png");
-        public static readonly CurrencyItem OrbOfRememberance = new("Orb Of Rememberance", "Randomises the number of Memory Strands on a normal equipment item");
+        public static readonly CurrencyItem OrbOfRememberance = new("Orb Of Remembrance", "Randomises the number of Memory Strands on a normal equipment item", "78px-Orb_of_Remembrance_inventory_icon.png");
         public static readonly CurrencyItem OrbOfIntention = new("Orb Of Intention", "Modifies a Memory Influenced Map, causing items found to\r\nhave more Memory Strands, but fewer items drop", "78px-Orb_of_Intention_inventory_icon.png");
         public static readonly CurrencyItem TemplarAstrolabe = new("Templar Astrolabe", "Adds a Shaped Region to a quadrant of the Atlas");
         public static readonly CurrencyItem ChaoticAstrolabe = new("Chaotic Astrolabe", "Adds a Shaped Region containing Ultimatum encounters to a quadrant of the Atlas");

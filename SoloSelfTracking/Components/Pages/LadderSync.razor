@@ -1,4 +1,5 @@
 ﻿@page "/ladder"
+@using SoloSelfTracking.Components.Fragments
 @using SoloSelfTracking.Interfaces
 @using SoloSelfTracking.Models
 @using SoloSelfTracking.Repositories
@@ -70,6 +71,7 @@
             <p>Last Updated: @LastUpdated.ToLocalTime()</p>
             <p>Paste an item on this page to check if it has been collected.</p>
         </div>
+        <LinkPreview Url="@LadderProfileUrl" />
     }
 </div>
 
@@ -88,6 +90,8 @@
     private IJSObjectReference? _pasteModule;
     private DotNetObjectReference<LadderSync>? _dotNetReference;
 
+    private string LadderProfileUrl { get; set; } = string.Empty;
+
 
     protected override async Task OnInitializedAsync()
     {
@@ -97,6 +101,8 @@
         SelectedLeague = LadderData.League;
         OwnershipData = LadderData.OwnedUniques;
         LastUpdated = LadderData.LastUpdate;
+        if (OwnershipData.Count > 0)
+            SetLadderProfileUrl();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -176,6 +182,7 @@
                 OwnedUniques = OwnershipData
             };
             await LadderRepository.SaveAsync(LadderData);
+            SetLadderProfileUrl();
         }
         catch (Exception ex)
         {
@@ -185,6 +192,11 @@
         {
             IsLoading = false;
         }
+    }
+
+    private void SetLadderProfileUrl()
+    {
+        LadderProfileUrl = string.Format("https://poeladder.com/profile?user={0}&ladderIdentifier={1}&isPoe2=false", UserId, SelectedLeague);
     }
 
     [JSInvokable]
