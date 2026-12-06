@@ -646,7 +646,6 @@ namespace SoloSelfTracking.Models.StaticClasses
 
         public readonly static List<DropTableEntry> Incursion =
         [
-            new(Uniques.StringofServitude, 46f),
             new(Uniques.TemperedFlesh, 7f),
             new(Uniques.TranscendentFlesh, 7f),
             new(Uniques.TemperedMind, 7f),
@@ -1470,6 +1469,8 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.EmperorsWit, 0f, true),
             new(Uniques.EmperorsMight, 0f, true),
             new(Uniques.EmperorsMastery, 0f, true),
+            new(MiscItems.TransTransform, 6f, true),
+            new(MiscItems.ExceptionalGem, 2.5f, true),
         ];
 
         public readonly static List<DropTableEntry> MercilessLab = Lab;
