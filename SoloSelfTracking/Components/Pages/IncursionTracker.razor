@@ -274,11 +274,14 @@
 
     private async Task HandleRecordKill(KillRecord killRecord)
     {
+        if (!int.TryParse(AreaLevel, out int areaLevel))
+            areaLevel = 0;
+
         var record = new IncursionRecord()
         {
             OpenRooms = OpenRooms,
             ObstructedRooms = ObstructedRooms,
-            AreaLevel = int.Parse(AreaLevel),
+            AreaLevel = areaLevel,
             Id = _nextKillId++
         };
         KillRecordUtilities<IncursionRecord>.ApplyKillRecord(record, killRecord);
