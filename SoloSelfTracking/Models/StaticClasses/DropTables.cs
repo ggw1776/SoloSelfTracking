@@ -158,6 +158,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.Voidfletcher, 20f),
             new(Uniques.Indigon, 8f),
             new(Uniques.Disintegrator, 2f),
+            new(Uniques.WatchersEye, 35f),
             new(Gems.VoidShockwaveSupport, 10f),
             new(Currencies.ShapersExaltedOrb, 13f),
             new(Currencies.EldersExaltedOrb, 13f),
