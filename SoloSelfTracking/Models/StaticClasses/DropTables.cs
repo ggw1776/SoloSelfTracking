@@ -158,6 +158,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.Voidfletcher, 20f),
             new(Uniques.Indigon, 8f),
             new(Uniques.Disintegrator, 2f),
+            new(Uniques.WatchersEye, 35f),
             new(Gems.VoidShockwaveSupport, 10f),
             new(Currencies.ShapersExaltedOrb, 13f),
             new(Currencies.EldersExaltedOrb, 13f),
@@ -1876,6 +1877,30 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Currencies.RunegraftOfTheAngler, 0f, true),
             new(Uniques.CadigansAuthority, 5f),
             new(Uniques.YndasStand, 6.6f),
+        ];
+
+        public readonly static List<DropTableEntry> TransportHideout = [
+            new(Currencies.VeiledChaosOrb, 50f),
+            new(Uniques.Hyperboreus, 5f),
+            new(MiscItems.SyndicateMedallion, 12.5f)
+        ];
+
+        public readonly static List<DropTableEntry> FortificationHideout = [
+            new(Currencies.VeiledChaosOrb, 50f),
+            new(Uniques.TheCrimsonStorm, 5f),
+            new(MiscItems.SyndicateMedallion, 12.5f)
+        ];
+
+        public readonly static List<DropTableEntry> ResearchHideout = [
+            new(Currencies.VeiledChaosOrb, 50f),
+            new(Uniques.Vivinsect, 5f),
+            new(MiscItems.SyndicateMedallion, 12.5f)
+        ];
+
+        public readonly static List<DropTableEntry> InterventionHideout = [
+            new(Currencies.VeiledChaosOrb, 50f),
+            new(Uniques.Paradoxica, 5f),
+            new(MiscItems.SyndicateMedallion, 12.5f)
         ];
     }
 }

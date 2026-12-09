@@ -380,6 +380,7 @@
         var sequence = 0;
 
         builder.OpenElement(sequence++, "div");
+        builder.AddAttribute(sequence++, "data-allow-native-paste");
         builder.AddAttribute(sequence++, "class", "shipping-resource-input");
 
         builder.OpenElement(sequence++, "label");
