@@ -112,6 +112,10 @@
     background-image: url('../../img/sailboat.svg');
 }
 
+.bi-syndicate-fill-nav-menu {
+    background-image: url('../../img/robber-hand.svg');
+}
+
 .nav-item {
     font-size: 0.9rem;
 }

@@ -47,5 +47,6 @@
         public bool EnableBlight { get; set; } = true;
         public bool EnableLadder { get; set; } = true;
         public bool EnableLinkDirectory { get; set; } = true;
+        public bool EnableSyndicate { get; set; } = true;
     }
 }

@@ -575,6 +575,20 @@
                     <span class="setting-slider"></span>
                 </label>
             </div>
+
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableSyndicate">Syndicate Hideout Tracking</label>
+                    <p>Show or hide the Syndicate Hideout Tracking page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableSyndicate" type="checkbox"
+                           checked="@StoredSettings.EnableSyndicate"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableSyndicate), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
         </div>
 
         <div class="settings-section">
@@ -840,6 +854,9 @@
                 break;
             case nameof(StoredSettings.ShowOreInShipping):
                 StoredSettings.ShowOreInShipping = value;
+                break;
+            case nameof(StoredSettings.EnableSyndicate):
+                StoredSettings.EnableSyndicate = value;
                 break;
             default:
                 return;

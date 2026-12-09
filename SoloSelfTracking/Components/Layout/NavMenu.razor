@@ -107,6 +107,16 @@
             </div>
         }
 
+        
+        @if (StoredSettings != null && StoredSettings.EnableSyndicate)
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="syndicate">
+                    <span class="bi bi-syndicate-fill-nav-menu" aria-hidden="true"></span> Syndicate
+                </NavLink>
+            </div>
+        }
+
         @if (StoredSettings != null && StoredSettings.EnableLab)
         {
             <div class="nav-item px-3">
