@@ -65,5 +65,7 @@
 
         public static readonly MiscItem TransTransform = new("Transform to a Transfigured version", "Void_Sphere_of_Rending_inventory_icon.png");
         public static readonly MiscItem ExceptionalGem = new("Exchange for Exceptional", "Enlighten_Support_inventory_icon.png");
+
+        public static Item SyndicateMedallion { get; internal set; }
     }
 }

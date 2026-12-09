@@ -193,5 +193,7 @@
 
         public static readonly CurrencyItem OriginatorsExaltedOrb = new("Originator's Exalted Orb", "", "78px-Originator's_Exalted_Orb_inventory_icon.png");
         public static readonly CurrencyItem PrimordialExaltedOrb = new ("Primordial Exalted Orb", "", "78px-Primordial_Exalted_Orb_inventory_icon.png");
+
+        public static Item VeiledChaosOrb { get; internal set; }
     }
 }
