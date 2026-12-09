@@ -965,8 +965,15 @@ else
         }
         else if (string.Equals(itemType, "Item Class: Stackable Currency"))
         {
+            // tattoo fix
+            var fixedNames = new List<string>();
+            foreach (var pn in possibleNames)
+            {
+                fixedNames.Add(pn.Replace("Tattoo of the ", ""));
+            }
+
             var matchingDrop = CurrentDrops.FirstOrDefault(drop =>
-            possibleNames.Any(name =>
+            fixedNames.Any(name =>
                 string.Equals(drop.Item.Name, name,
             StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(drop.Item.DisplayName, name,
