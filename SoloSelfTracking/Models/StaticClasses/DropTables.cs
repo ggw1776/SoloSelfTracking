@@ -1878,5 +1878,29 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.CadigansAuthority, 5f),
             new(Uniques.YndasStand, 6.6f),
         ];
+
+        public readonly static List<DropTableEntry> TransportHideout = [
+            new(Currencies.VeiledChaosOrb, 50f),
+            new(Uniques.Hyperboreus, 5f),
+            new(MiscItems.SyndicateMedallion, 12.5f)
+        ];
+
+        public readonly static List<DropTableEntry> FortificationHideout = [
+            new(Currencies.VeiledChaosOrb, 50f),
+            new(Uniques.TheCrimsonStorm, 5f),
+            new(MiscItems.SyndicateMedallion, 12.5f)
+        ];
+
+        public readonly static List<DropTableEntry> ResearchHideout = [
+            new(Currencies.VeiledChaosOrb, 50f),
+            new(Uniques.Vivinsect, 5f),
+            new(MiscItems.SyndicateMedallion, 12.5f)
+        ];
+
+        public readonly static List<DropTableEntry> InterventionHideout = [
+            new(Currencies.VeiledChaosOrb, 50f),
+            new(Uniques.Paradoxica, 5f),
+            new(MiscItems.SyndicateMedallion, 12.5f)
+        ];
     }
 }

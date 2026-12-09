@@ -1,0 +1,32 @@
+﻿@page "/syndicate"
+@rendermode InteractiveServer
+@using SoloSelfTracking.Components.Fragments
+@using SoloSelfTracking.Models
+@using SoloSelfTracking.Models.StaticClasses
+
+<BossTracker Title="Syndicate Hideout Tracker"
+             Bosses="bosses"
+             DropProvider="GetBossDrops"
+             AnalysisHref="syndicate-analysis" />
+
+@code {
+    private readonly string[] bosses =
+    {
+        "Transport Hideout",
+        "Fortification Hideout",
+        "Research Hideout",
+        "Intervention Hideout"
+    };
+
+    private List<DropTableEntry> GetBossDrops(string boss)
+    {
+        return boss switch
+        {
+            "Transport Hideout" => DropTables.TransportHideout,
+            "Fortification Hideout" => DropTables.FortificationHideout,
+            "Research Hideout" => DropTables.ResearchHideout,
+            "Intervention Hideout" => DropTables.InterventionHideout,
+            _ => new List<DropTableEntry>()
+        };
+    }
+}

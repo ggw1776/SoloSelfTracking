@@ -307,6 +307,9 @@ namespace SoloSelfTracking.Migrations
                     b.Property<bool>("EnableStash")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("EnableSyndicate")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("EnableT0s")
                         .HasColumnType("INTEGER");
 

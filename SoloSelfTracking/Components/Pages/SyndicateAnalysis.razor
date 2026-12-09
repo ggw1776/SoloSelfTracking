@@ -1,0 +1,15 @@
+﻿@page "/syndicate-analysis"
+@rendermode InteractiveServer
+@using SoloSelfTracking.Components.Fragments
+
+<BossAnalysis Title="Syndicate Analysis" Bosses="Bosses" />
+
+@code {
+    private static readonly List<string> Bosses = new()
+    {
+        "Transport Hideout",
+        "Fortification Hideout",
+        "Research Hideout",
+        "Intervention Hideout"
+    };
+}
