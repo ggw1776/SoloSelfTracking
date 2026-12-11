@@ -238,6 +238,9 @@ namespace SoloSelfTracking.Migrations
                     b.Property<bool>("EnableBosses")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("EnableConfetti")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("EnableExpedition")
                         .HasColumnType("INTEGER");
 

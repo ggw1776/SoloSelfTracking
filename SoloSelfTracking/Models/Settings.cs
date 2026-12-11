@@ -22,6 +22,7 @@
         public bool ShowReportedRate { get; set; } = true;
         public bool ShowExpectedDrops { get; set; } = true;
         public bool ShowOreInShipping { get; set; } = true;
+        public bool EnableConfetti { get; set; } = true;
         //pages
 
         public bool EnableFates { get; set; } = true;

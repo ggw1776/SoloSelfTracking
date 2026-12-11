@@ -101,3 +101,9 @@ Relaxing Short Music by TheoJT -- https://freesound.org/s/511437/ -- License: At
 Sound effects made with Strudel: https://codeberg.org/uzu/strudel
 
 Images access: poewiki.net and https://github.com/pobredux/poe-art
+
+Balloon Pop / Christmas cracker / Confetti Cannon by Breviceps -- https://freesound.org/s/458398/ -- License: Creative Commons 0
+
+cheer 01.wav by tim.kahn -- https://freesound.org/s/337000/ -- License: Attribution 4.0
+
+intro brass 01.wav by klankbeeld -- https://freesound.org/s/254644/ -- License: Attribution 4.0
