@@ -125,6 +125,8 @@
 
     private bool IsTypeUnique()
     {
+        if (Item == null)
+            return false;
         return typeof(Unique) == Item.GetType();
     }
 

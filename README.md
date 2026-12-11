@@ -101,3 +101,5 @@ Fonts: https://www.exljbris.com/fontin.html
 Relaxing Short Music by TheoJT -- https://freesound.org/s/511437/ -- License: Attribution 4.0
 
 Sound effects made with Strudel: https://codeberg.org/uzu/strudel
+
+Images access: poewiki.net and https://github.com/pobredux/poe-art
