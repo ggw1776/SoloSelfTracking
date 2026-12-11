@@ -440,10 +440,10 @@ else
 
     private List<KillRecord> FilteredKills =>
         selectedBoss == "All bosses"
-            ? History
+            ? History.Where(k => k.Date >= timelineStartDate && k.Date <= timelineEndDate).ToList()
             : History.Where(k =>
                 string.Equals(k.Boss, selectedBoss,
-                    StringComparison.OrdinalIgnoreCase)).ToList();
+                    StringComparison.OrdinalIgnoreCase)).Where(k => k.Date >= timelineStartDate && k.Date <= timelineEndDate).ToList();
 
     private List<DropRateRow> DropRateRows
     {
