@@ -2496,3 +2496,42 @@ min-width:250px;
 .shipping-page .table {
     color: var(--poe-text);
 }
+.ladder-info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    background: #191715;
+    border: 1px solid;
+    border-left: 4px solid;
+    border-radius: 3px;
+    color: #d4c8b0;
+}
+
+    .ladder-info-box.owned {
+        border-color: #66805a;
+    }
+
+    .ladder-info-box.not-owned {
+        border-color: #8f302b;
+    }
+
+    .ladder-info-box.owned .ladder-info-icon {
+        color: #66805a;
+    }
+
+    .ladder-info-box.not-owned .ladder-info-icon {
+        color: #b54138;
+    }
+
+    .ladder-info-box strong {
+        display: block;
+        color: #eee1c5;
+        margin-bottom: 4px;
+    }
+
+    .ladder-info-box p {
+        margin: 0;
+        color: #d4c8b0;
+    }}

@@ -50,7 +50,7 @@
     <button class="btn btn-primary"
             @onclick="DownloadOwnershipAsync"
             disabled="@(IsLoading || string.IsNullOrWhiteSpace(SelectedLeague))">
-        Download Ownership Data
+        Download PoE Ladder Data
     </button>
 
     @if (IsLoading)
@@ -66,12 +66,25 @@
     @if (OwnershipData.Count > 0)
     {
         <div class="ownership-summary">
-            <h4>Ownership Data</h4>
+            <LinkPreview Url="@LadderProfileUrl" />
+            <br />
             <p>@OwnershipData.Count entries downloaded.</p>
             <p>Last Updated: @LastUpdated.ToLocalTime()</p>
             <p>Paste an item on this page to check if it has been collected.</p>
+
+            @if (!string.IsNullOrWhiteSpace(MatchedItemMessage))
+            {
+                <div class="ladder-info-box @(IsMatchedItemOwned ? "owned" : "not-owned")">
+                    <div class="ladder-info-icon">
+                        <i class="bi @(IsMatchedItemOwned ? "bi-check-circle-fill" : "bi-x-circle-fill")"></i>
+                    </div>
+                    <div>
+                        <strong>@(IsMatchedItemOwned ? "Already Collected" : "Not Yet Collected")</strong>
+                        <p>@MatchedItemMessage</p>
+                    </div>
+                </div>
+            }
         </div>
-        <LinkPreview Url="@LadderProfileUrl" />
     }
 </div>
 
@@ -85,6 +98,8 @@
 
     private bool IsLoading { get; set; }
     private string ErrorMessage { get; set; } = string.Empty;
+    private string? MatchedItemMessage { get; set; }
+    private bool IsMatchedItemOwned { get; set; }
 
     private LadderRecord LadderData;
     private IJSObjectReference? _pasteModule;
@@ -222,14 +237,22 @@
         var result = false;
         if (item is not null)
         {
+            string message = "";
             if (OwnershipData.Contains(item.DisplayName))
             {
-                await JS.InvokeAsync<string?>("notificationUtilities.success", string.Format("You've collected {0} in {1}.", item.DisplayName, SelectedLeague));
+                IsMatchedItemOwned = true;
+                message = string.Format("You've collected {0} in {1}.", item.DisplayName, SelectedLeague);
+                //await JS.InvokeAsync<string?>("notificationUtilities.success", message);
             }
             else
             {
-                await JS.InvokeAsync<string?>("notificationUtilities.error", string.Format("You've haven't collected {0} in {1}.", item.DisplayName, SelectedLeague));
+                IsMatchedItemOwned = false;
+                message = string.Format("You've haven't collected {0} in {1}.", item.DisplayName, SelectedLeague);
+                //await JS.InvokeAsync<string?>("notificationUtilities.error", string.Format("You've haven't collected {0} in {1}.", item.DisplayName, SelectedLeague));
             }
+
+            MatchedItemMessage = message;
+            StateHasChanged();
             result = true;
         }
         return result;
