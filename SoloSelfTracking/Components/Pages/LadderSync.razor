@@ -228,8 +228,7 @@
         Item? item = null;
         foreach (var name in possibleNames)
         {
-            var adjustedName = name.Replace("Foulborn ", "");
-            item = ItemIndex.FindItem(adjustedName);
+            item = ItemIndex.FindItem(name);
             if (item != null && item.GetType() == typeof(Unique))
                 break;                
         }
