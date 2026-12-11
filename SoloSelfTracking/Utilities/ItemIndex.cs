@@ -13,6 +13,7 @@ namespace SoloSelfTracking.Utilities
         public static Item? FindItem(string name)
         {
             Item result = null;
+            name = name.Replace("Foulborn ", "");
 
             result = ItemLookup<Unique>.Find(name, typeof(Uniques));
             if (result != null) return result;

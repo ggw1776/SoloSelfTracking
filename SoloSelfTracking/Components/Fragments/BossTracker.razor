@@ -225,7 +225,7 @@ else if (ShowSoloTitle)
         }
 
         <div class="d-flex flex-wrap gap-2 mb-3">
-            @foreach (var drop in CurrentDrops)
+            @foreach (var drop in CurrentDrops.Concat(BonusDrops))
             {
                 var isSelected = SelectedDrops.Contains(drop.Key);
                 var isMatch = !string.IsNullOrWhiteSpace(DropSearch) &&
@@ -571,7 +571,7 @@ else
     public bool HasThreads { get; set; } = false;
     [Parameter]
     public bool HasStrategy { get; set; } = false;
-    
+
     [Parameter]
     public bool ForceSmartDisplay { get; set; } = false;
     [Parameter]
@@ -631,6 +631,7 @@ else
                     drop.Drop,
                     drop.IsMultiDrop))
                 .ToList();
+    private List<DropOption> BonusDrops = new();
 
     private IEnumerable<KillRecord> FilteredHistory =>
         KillHistory
@@ -719,7 +720,7 @@ else
         if (_performanceTracker is not null)
             await _performanceTracker.StopTimer();
 
-        var drops = CurrentDrops
+        var drops = CurrentDrops.Concat(BonusDrops)
             .Where(d => SelectedDrops.Contains(d.Key))
             .Select(d => d.Item)
             .ToList();
@@ -835,6 +836,7 @@ else
     {
         ResetMapStats();
         SelectedDrops.Clear();
+        BonusDrops.Clear();
         CurrentMultidropRecords.Clear();
         _elapsedTime = TimeSpan.Zero;
         _deaths = 0;
@@ -898,7 +900,7 @@ else
 
         var possibleNames = lines
             .Take(3)
-            .Select(x => x.Trim());
+            .Select(x => x.Trim().Replace("Foulborn ", ""));
 
         var itemType = lines[0].Trim();
 
@@ -972,7 +974,7 @@ else
                 fixedNames.Add(pn.Replace("Tattoo of the ", ""));
             }
 
-            var matchingDrop = CurrentDrops.FirstOrDefault(drop =>
+            var matchingDrop = CurrentDrops.Concat(BonusDrops).FirstOrDefault(drop =>
             fixedNames.Any(name =>
                 string.Equals(drop.Item.Name, name,
             StringComparison.OrdinalIgnoreCase) ||
@@ -980,7 +982,28 @@ else
             StringComparison.OrdinalIgnoreCase)));
 
             if (matchingDrop is null)
-                return false;
+            {
+                Item wildcard = null;
+
+                foreach (var n in possibleNames)
+                {
+                    wildcard = ItemIndex.FindItem(n);
+                    if (wildcard != null)
+                        break;
+                }
+
+                if (wildcard != null)
+                {
+                    var newDrop = new DropOption(wildcard.GetItemKey(), wildcard, true);
+                    BonusDrops.Add(newDrop);
+                    matchingDrop = newDrop;
+                    StateHasChanged();
+                }
+                else
+                {
+                    return false;
+                }
+            }
 
             int count = int.Parse(lines[4].Split("Stack Size: ")[1].Split("/")[0]);
             for (int x = 0; x < count; x++)
@@ -992,7 +1015,7 @@ else
         }
         else
         {
-            var matchingDrop = CurrentDrops.FirstOrDefault(drop =>
+            var matchingDrop = CurrentDrops.Concat(BonusDrops).FirstOrDefault(drop =>
             possibleNames.Any(name =>
                 string.Equals(drop.Item.Name, name,
             StringComparison.OrdinalIgnoreCase) ||
@@ -1000,7 +1023,29 @@ else
             StringComparison.OrdinalIgnoreCase)));
 
             if (matchingDrop is null)
-                return false;
+            {
+                Item wildcard = null;
+
+                foreach (var n in possibleNames)
+                {
+                    wildcard = ItemIndex.FindItem(n);
+                    if (wildcard != null)
+                        break;
+                }
+
+                if (wildcard != null)
+                {
+                    var newDrop = new DropOption(wildcard.GetItemKey(), wildcard, true);
+                    CurrentMultidropRecords.Add(newDrop.Key);
+                    BonusDrops.Add(newDrop);
+                    matchingDrop = newDrop;
+                    StateHasChanged();
+                }
+                else
+                {
+                    return false;
+                }
+            }
 
             if (SelectedDrops.Add(matchingDrop.Key))
                 StateHasChanged();
@@ -1137,13 +1182,25 @@ else
 
             if (option == null)
             {
-                _unmatchedEditDrops.Add(new KillRecordDrop
+                var wildcard = ItemIndex.FindItem(savedDrop.Drop);
+                if (wildcard != null)
                 {
-                    Drop = savedDrop.Drop,
-                    Count = savedDrop.Count
-                });
+                    var newDrop = new DropOption(wildcard.GetItemKey(), wildcard, true);
+                    newDrop.DropCount = 1;
+                    BonusDrops.Add(newDrop);
+                    option = newDrop;
+                    StateHasChanged();
+                }
+                else
+                {
+                    _unmatchedEditDrops.Add(new KillRecordDrop
+                    {
+                        Drop = savedDrop.Drop,
+                        Count = savedDrop.Count
+                    });
 
-                continue;
+                    continue;
+                }
             }
 
             SelectedDrops.Add(option.Key);
