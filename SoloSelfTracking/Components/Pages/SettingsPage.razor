@@ -679,6 +679,26 @@
                            <span class="setting-slider"></span>
                        </label>
             </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableConfetti">
+                        Enable Confetti
+                    </label>
+                    <p>
+                        Enables confetti explosions on the T0 tracking page.
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="EnableConfetti"
+                           type="checkbox"
+                           checked="@StoredSettings.EnableConfetti"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.EnableConfetti), e)" />
+<span class="setting-slider"></span>
+</label>
+            </div>
         </div>
 
         <div class="settings-save-status">
@@ -857,6 +877,9 @@
                 break;
             case nameof(StoredSettings.EnableSyndicate):
                 StoredSettings.EnableSyndicate = value;
+                break;
+            case nameof(StoredSettings.EnableConfetti):
+                StoredSettings.EnableConfetti = value;
                 break;
             default:
                 return;

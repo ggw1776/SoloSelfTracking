@@ -12,7 +12,7 @@
 
 <div class="card mb-4 p-3">
     <h3>T0 Uniques</h3>
-
+    <ConfettiEffect @ref="Confetti" />
     <div class="d-flex flex-wrap gap-2 mb-3">
         @foreach (var row in DropTables.t0)
         {
@@ -137,7 +137,8 @@
     private Settings UserSettings;
     private LadderRecord LadderRecords;
     private List<KillRecord> T0DropHistory;
-    private int _nextKillId = 1;
+    private int _nextKillId = 1; 
+    private ConfettiEffect? Confetti;
 
     protected override async Task OnInitializedAsync()
     {
@@ -198,6 +199,8 @@
             ? fullHistory.Max(x => x.Id) + 1
             : 0;
 
+        if (UserSettings.EnableConfetti)
+            await Confetti!.Burst();
         CancelRecord();
     }
 

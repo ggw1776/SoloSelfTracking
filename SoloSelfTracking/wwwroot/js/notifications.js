@@ -1,4 +1,7 @@
 ﻿var calmingnotification = new Audio('../audio/511437__theojt__relaxing-short-music.mp3')
+var confettiBurst = new Audio('../audio/458398__breviceps__balloon-pop-christmas-cracker-confetti-cannon.wav')
+var cheering = new Audio('../audio/337000__timkahn__cheer-01.wav')
+var music = new Audio('../audio/254644__klankbeeld__intro-brass-01.wav')
 
 let strudelInitialization = null;
 
@@ -117,5 +120,11 @@ window.notificationUtilities = {
               .release(0.5)
               .gain(0.3)
         `);
+    },
+    confetti: async function () {
+
+        confettiBurst.play();
+        cheering.play();
+        music.play();
     }
 };

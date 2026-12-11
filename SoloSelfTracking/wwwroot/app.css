@@ -2534,4 +2534,44 @@ min-width:250px;
     .ladder-info-box p {
         margin: 0;
         color: #d4c8b0;
-    }}
+    }
+
+
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10001;
+}
+
+.confetti-particle {
+    position: absolute;
+    top: 0;
+    left: calc(var(--side) * 100%);
+    width: var(--size);
+    height: calc(var(--size) * 1.6);
+    background: var(--particle-color);
+    opacity: 0;
+    border-radius: 1px;
+    animation: confetti-burst var(--duration) ease-out var(--delay) forwards;
+}
+
+@keyframes confetti-burst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translate( calc(var(--direction) * var(--x) * 0.5), calc(var(--y) * 0.5) ) rotate(calc(var(--rotation) * 0.5));
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate( calc(var(--direction) * var(--x)), calc(100vh + var(--y)) ) rotate(var(--rotation));
+    }
+}
