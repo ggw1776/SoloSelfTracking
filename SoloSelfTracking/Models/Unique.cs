@@ -17,17 +17,14 @@ namespace SoloSelfTracking.Models
             BaseType = baseType;
             Rarity = EItemRarity.Unique;
 
-            if (iconUrl != string.Empty)
-            {
-                IconUrl = IconLocation + iconUrl;
-            }
-            else
-            {
-                var icon = ArtLocator.GetUniqueImage(name);
-                if (icon != null)
-                    IconUrl = IconLocation + icon;
-            }
+            var icon = ArtLocator.GetUniqueImage(name);
+            if (icon != null)
+                IconUrl = IconLocation + icon;
 
+            if (string.IsNullOrEmpty(IconUrl))
+            {
+                IconUrl = IconLocation + "Other/" + iconUrl;
+            }
         }
     }
 }

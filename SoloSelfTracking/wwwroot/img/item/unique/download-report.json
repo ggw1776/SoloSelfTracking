@@ -1,0 +1,136 @@
+{
+  "version": "3.30.0.6",
+  "totalUniqueImages": 2452,
+  "downloaded": 2436,
+  "skipped": 0,
+  "failed": [
+    {
+      "name": "Aul's Uprising",
+      "category": "uniques",
+      "source": "Art/2DItems/Amulets/Ahn Artifact.webp",
+      "file": "Art/2DItems/Amulets/Ahn Artifact.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DItems/Amulets/Ahn Artifact.webp?v=6ae4058b' (found at least ' ')"
+    },
+    {
+      "name": "Cerberus Limb",
+      "category": "uniques",
+      "source": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Cerebus Limb.webp",
+      "file": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Cerebus Limb.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DItems/Weapons/OneHandWeapons/Scepters/Cerebus Limb.webp?v=587e0913' (found at least ' ')"
+    },
+    {
+      "name": "Coward's Chains",
+      "category": "uniques",
+      "source": "Art/2DItems/Belts/Coward's Chains.webp",
+      "file": "Art/2DItems/Belts/Coward's Chains.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. \"/poe1/Art/2DItems/Belts/Coward's Chains.webp?v=555c0222\" (found at least ' ')"
+    },
+    {
+      "name": "Coward's Legacy",
+      "category": "uniques",
+      "source": "Art/2DItems/Belts/Coward's Legacy.webp",
+      "file": "Art/2DItems/Belts/Coward's Legacy.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. \"/poe1/Art/2DItems/Belts/Coward's Legacy.webp?v=efa58a62\" (found at least ' ')"
+    },
+    {
+      "name": "Crown of the Tyrant",
+      "category": "uniques",
+      "source": "Art/2DItems/Armours/Helmets/TheImposing Crown.webp",
+      "file": "Art/2DItems/Armours/Helmets/TheImposing Crown.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DItems/Armours/Helmets/TheImposing Crown.webp?v=20a8d175' (found at least ' ')"
+    },
+    {
+      "name": "Fenumus' Weave",
+      "category": "uniques",
+      "source": "Art/2DItems/Armours/Gloves/SpiderArmour Gloves.webp",
+      "file": "Art/2DItems/Armours/Gloves/SpiderArmour Gloves.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DItems/Armours/Gloves/SpiderArmour Gloves.webp?v=73aaffcd' (found at least ' ')"
+    },
+    {
+      "name": "Iron Heart",
+      "category": "uniques",
+      "source": "Art/2DItems/Armours/BodyArmours/IronHeart Final.webp",
+      "file": "Art/2DItems/Armours/BodyArmours/IronHeart Final.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DItems/Armours/BodyArmours/IronHeart Final.webp?v=aa5d4e57' (found at least ' ')"
+    },
+    {
+      "name": "Replica Dragonfang's Flight",
+      "category": "uniques",
+      "source": "Art/2DItems/Amulets/Malachai's BrillianceAmulet.webp",
+      "file": "Art/2DItems/Amulets/Malachai's BrillianceAmulet.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. \"/poe1/Art/2DItems/Amulets/Malachai's BrillianceAmulet.webp?v=231fb082\" (found at least ' ')"
+    },
+    {
+      "name": "The Enmity Divine",
+      "category": "uniques",
+      "source": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Rage Staff.webp",
+      "file": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Rage Staff.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DItems/Weapons/TwoHandWeapons/Staves/Rage Staff.webp?v=d54047af' (found at least ' ')"
+    },
+    {
+      "name": "The Ephemeral Bond",
+      "category": "uniques",
+      "source": "Art/2DItems/Amulets/Charge Amplifier.webp",
+      "file": "Art/2DItems/Amulets/Charge Amplifier.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DItems/Amulets/Charge Amplifier.webp?v=d8e30956' (found at least ' ')"
+    },
+    {
+      "name": "The Unshattered Will",
+      "category": "uniques",
+      "source": "Art/2DItems/Armours/Shields/Channeling Shield.webp",
+      "file": "Art/2DItems/Armours/Shields/Channeling Shield.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DItems/Armours/Shields/Channeling Shield.webp?v=533e5980' (found at least ' ')"
+    },
+    {
+      "name": "Vaal Impurity of Fire",
+      "category": "skills",
+      "source": "Art/2DArt/SkillIcons/Vaal Skill Icons/Vaalaurafireresist.webp",
+      "file": "Art/2DArt/SkillIcons/Vaal Skill Icons/Vaalaurafireresist.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DArt/SkillIcons/Vaal Skill Icons/Vaalaurafireresist.webp?v=9d13634f' (found at least ' ')"
+    },
+    {
+      "name": "Vaal Impurity of Lightning",
+      "category": "skills",
+      "source": "Art/2DArt/SkillIcons/Vaal Skill Icons/Vaalauralightningresist.webp",
+      "file": "Art/2DArt/SkillIcons/Vaal Skill Icons/Vaalauralightningresist.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DArt/SkillIcons/Vaal Skill Icons/Vaalauralightningresist.webp?v=ad935aa0' (found at least ' ')"
+    },
+    {
+      "name": "Vaal Impurity of Ice",
+      "category": "skills",
+      "source": "Art/2DArt/SkillIcons/Vaal Skill Icons/Vaalauracoldresist.webp",
+      "file": "Art/2DArt/SkillIcons/Vaal Skill Icons/Vaalauracoldresist.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DArt/SkillIcons/Vaal Skill Icons/Vaalauracoldresist.webp?v=d2661696' (found at least ' ')"
+    },
+    {
+      "name": "guardian_damage_final",
+      "category": "buffs",
+      "source": "Art/2DArt/SkillIcons/passives/Guardian/Radient Crusade.webp",
+      "file": "Art/2DArt/SkillIcons/passives/Guardian/Radient Crusade.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DArt/SkillIcons/passives/Guardian/Radient Crusade.webp?v=4f1856ee' (found at least ' ')"
+    },
+    {
+      "name": "guardian_damage_speed_area_intimidate",
+      "category": "buffs",
+      "source": "Art/2DArt/SkillIcons/passives/Guardian/Unwavering Crusade.webp",
+      "file": "Art/2DArt/SkillIcons/passives/Guardian/Unwavering Crusade.webp",
+      "status": "failed",
+      "error": "URL can't contain control characters. '/poe1/Art/2DArt/SkillIcons/passives/Guardian/Unwavering Crusade.webp?v=43e7f615' (found at least ' ')"
+    }
+  ]
+}
