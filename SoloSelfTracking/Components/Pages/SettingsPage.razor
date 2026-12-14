@@ -658,6 +658,30 @@
         </div>
 
         <div class="settings-section">
+            <h5>Advanced</h5>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="TrackUncollectedItems">
+                        Enable Tracking Uncollected Items
+                    </label>
+                    <p>
+                        Allows you to track uncollected items with alt -> click on buttons. Useful for tracking things like Heist and Vaults where you can typically only collect one item but want the data for other items. Currently only compatible with Heist and Vaults. Future: Wombgifts.
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="TrackUncollectedItems"
+                           type="checkbox"
+                           checked="@StoredSettings.TrackUncollectedItems"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.TrackUncollectedItems), e)" />
+                           <span class="setting-slider"></span>
+                       </label>
+            </div>
+        </div>
+
+        <div class="settings-section">
             <h5>Fun Settings</h5>
 
             <div class="setting-row">
@@ -880,6 +904,9 @@
                 break;
             case nameof(StoredSettings.EnableConfetti):
                 StoredSettings.EnableConfetti = value;
+                break;
+            case nameof(StoredSettings.TrackUncollectedItems):
+                StoredSettings.TrackUncollectedItems = value;
                 break;
             default:
                 return;

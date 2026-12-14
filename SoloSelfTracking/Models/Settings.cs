@@ -49,5 +49,8 @@
         public bool EnableLadder { get; set; } = true;
         public bool EnableLinkDirectory { get; set; } = true;
         public bool EnableSyndicate { get; set; } = true;
+
+        //Advanced
+        public bool TrackUncollectedItems { get; set; } = true;
     }
 }

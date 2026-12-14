@@ -32,11 +32,12 @@ namespace SoloSelfTracking.Data
                 json => JsonSerializer.Deserialize<List<string>>(
                     json, (JsonSerializerOptions?)null) ?? new List<string>());*/
             var dropsConverter = new ValueConverter<List<KillRecordDrop>, string>(
-                waves => JsonSerializer.Serialize(waves, (JsonSerializerOptions?)null),
-                json => JsonSerializer.Deserialize<List<KillRecordDrop>>(
-                    json,
-                    (JsonSerializerOptions?)null
-                ) ?? new List<KillRecordDrop>()
+                drops => JsonSerializer.Serialize(drops ?? new List<KillRecordDrop>()),
+
+                json => string.IsNullOrWhiteSpace(json)
+                    ? new List<KillRecordDrop>()
+                    : JsonSerializer.Deserialize<List<KillRecordDrop>>(json)
+                        ?? new List<KillRecordDrop>()
             );
 
             modelBuilder.Entity<KillRecord>(entity =>
@@ -52,6 +53,10 @@ namespace SoloSelfTracking.Data
                     .IsRequired();
 
                 entity.Property(x => x.Drops)
+                    .HasConversion(dropsConverter)
+                    .IsRequired();
+
+                entity.Property(x => x.UncollectedDrops)
                     .HasConversion(dropsConverter)
                     .IsRequired();
             });

@@ -6,6 +6,7 @@
         public DateTime Date { get; set; }
         public string Boss { get; set; } = string.Empty;
         public List<KillRecordDrop> Drops { get; set; } = new();
+        public List<KillRecordDrop> UncollectedDrops { get; set; } = new();
         public int Deaths { get; set; } = 0;
         public TimeSpan ElapsedTime { get; set; }
         public int MapQuantity { get; set; }
