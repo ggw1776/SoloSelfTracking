@@ -31,6 +31,7 @@ Existing tools are focused on trade and track things like div/hour. This tool wi
 - Tracking for boss kills, kill time, and drops
 - Copy/paste handling to import drops from PoE into the tracker
 - Control + Click on items to navigate to its PoE Wiki page
+- Alt + Click on items to mark them as appearing but unselected (e.g. Heist curios uncollected)
 - Configurable settings to hide or show trackers that you're interested in
 - Client.txt monitor that reminds you to restock teleport scrolls, automatically starts timers for (most) boss areas, and automatically stops timers when you die/return to your hideout.
 - Viscera/Fate Rush tracking (WIP)
