@@ -135,6 +135,10 @@ namespace SoloSelfTracking.Migrations
                     b.Property<int>("UltimatumThreads")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("UncollectedDrops")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("Wings")
                         .HasColumnType("INTEGER");
 
@@ -344,6 +348,9 @@ namespace SoloSelfTracking.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("ShowZeroDrops")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("TrackUncollectedItems")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");

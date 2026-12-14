@@ -228,6 +228,7 @@ else if (ShowSoloTitle)
             @foreach (var drop in CurrentDrops.Concat(BonusDrops))
             {
                 var isSelected = SelectedDrops.Contains(drop.Key);
+                var isNonDrop = NotCollectedSelectedDrops.Contains(drop.Key);
                 var isMatch = !string.IsNullOrWhiteSpace(DropSearch) &&
                     (drop.Item.DisplayName.Contains(
                         DropSearch,
@@ -243,13 +244,15 @@ else if (ShowSoloTitle)
                                 class="btn @(isSelected
                                     ? "btn-success"
                                     : "btn-outline-secondary")
-                            @(isMatch ? "drop-search-match" : "")
-                            @(!string.IsNullOrWhiteSpace(DropSearch) && !isMatch ? "drop-search-dimmed" : "")
-                            @GetOwned(drop.Item.DisplayName)"
+                            @(isMatch ? "drop-search-match" : "") 
+                            @(isNonDrop ? "btn-outline-warning" : GetOwned(drop.Item.DisplayName))
+                            @(!string.IsNullOrWhiteSpace(DropSearch) && !isMatch ? "drop-search-dimmed" : "")"
                                 @onclick="(args) =>
                                 {
                                     if (args.CtrlKey)
                                         HandleCtrlClick(drop.Item.DisplayName);
+                                    else if (args.AltKey)
+                                        ToggleNonDrop(drop);
                                     else
                                         ToggleDrop(drop);
                                 }"
@@ -387,6 +390,10 @@ else
                         <th>Strat</th>
                     }
                     <th>Drops</th>
+                    @if (TrackUncollectedItems)
+                    {
+                        <th>Uncollected</th>
+                    }
                     <th>Time</th>
                     @if (!OnePortal)
                     {
@@ -490,6 +497,51 @@ else
                                 }
                             }
                         </td>
+                        @if (TrackUncollectedItems)
+                        {
+                            <td>
+                                @if (kill.UncollectedDrops.Count == 0)
+                                {
+                                    <span class="text-muted">
+                                        No uncollected drops recorded.
+                                    </span>
+                                }
+                                else
+                                {
+                                    @foreach (var drop in kill.UncollectedDrops)
+                                    {
+                                        var it = ItemIndex.FindItem(drop.Drop);
+                                        @if (it != null)
+                                        {
+                                            <span class="badge bg-secondary me-1 mb-1"
+                                                  @onclick="(args) =>
+                                                  {
+                                                      if (args.CtrlKey)
+                                                        HandleCtrlClick(it.DisplayName);
+                                                  }">
+                                                <ItemHoverInfo Item="it">
+                                                    @drop.Drop
+                                                    @if (drop.Count > 1)
+                                                    {
+                                                        <span>(@drop.Count)</span>
+                                                    }
+                                                </ItemHoverInfo>
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary me-1 mb-1">
+                                                @drop.Drop
+                                                @if (drop.Count > 1)
+                                                {
+                                                    <span>(@drop.Count)</span>
+                                                }
+                                            </span>
+                                        }
+                                    }
+                                }
+                            </td>
+                        }
                         <td>
                             <span class="badge bg-secondary me-1 mb-1">
                                 @FormatDuration(kill.ElapsedTime)
@@ -577,6 +629,9 @@ else
     [Parameter]
     public bool Timeless { get; set; } = false;
 
+    [Parameter]
+    public bool CanTrackUncollectedItems { get; set; } = false;
+
     private bool IsSmartDisplay;
 
     private string SelectedBoss = string.Empty;
@@ -587,6 +642,7 @@ else
     private HashSet<string> SelectedDrops = new();
     private List<KillRecord> KillHistory = new();
     private List<string> CurrentMultidropRecords = new();
+    private HashSet<string> NotCollectedSelectedDrops = new();
 
     private TimeSpan _elapsedTime = TimeSpan.Zero;
     private int _deaths;
@@ -621,6 +677,8 @@ else
     private Settings UserSettings;
     private TriggerService _navigateService;
     private LadderRecord LadderRecords;
+
+    private bool TrackUncollectedItems = false;
 
     private List<DropOption> CurrentDrops =>
         string.IsNullOrEmpty(SelectedBoss)
@@ -660,6 +718,8 @@ else
 
         HasStrategy = HasStrategy || HasThreads;
 
+        TrackUncollectedItems = UserSettings.TrackUncollectedItems && CanTrackUncollectedItems;
+
         if (UserSettings.EnableLadder)
         {
             LadderRecords = await LadderRepository.GetAsync();
@@ -672,6 +732,7 @@ else
         {
             SelectedBoss = boss;
             SelectedDrops.Clear();
+            NotCollectedSelectedDrops.Clear();
             StateHasChanged();
         }
     }
@@ -685,6 +746,7 @@ else
 
     private void ToggleDrop(DropOption drop)
     {
+        NotCollectedSelectedDrops.Remove(drop.Key);
         if (drop.IsMultiple)
         {
             CurrentMultidropRecords.Add(drop.Key);
@@ -694,6 +756,23 @@ else
 
         if (!SelectedDrops.Add(drop.Key))
             SelectedDrops.Remove(drop.Key);
+    }
+
+    private void ToggleNonDrop( DropOption drop)
+    {
+        if (!TrackUncollectedItems)
+            return;
+
+        SelectedDrops.Remove(drop.Key);
+        if (drop.IsMultiple)
+        {
+            CurrentMultidropRecords.Add(drop.Key);
+            NotCollectedSelectedDrops.Add(drop.Key);
+            return;
+        }
+
+        if (!NotCollectedSelectedDrops.Add(drop.Key))
+            NotCollectedSelectedDrops.Remove(drop.Key);
     }
 
     private void DecrementDrop(DropOption drop)
@@ -708,6 +787,7 @@ else
         if (!CurrentMultidropRecords.Contains(drop.Key))
         {
             SelectedDrops.Remove(drop.Key);
+            NotCollectedSelectedDrops.Remove(drop.Key);
         }
     }
 
@@ -725,11 +805,26 @@ else
             .Select(d => d.Item)
             .ToList();
 
+        var uncollectedDrops = CurrentDrops
+            .Where(d => NotCollectedSelectedDrops.Contains(d.Key))
+            .Select(d => d.Item)
+            .ToList();
+
         var dropRecord = new List<KillRecordDrop>();
         dropRecord.AddRange(_unmatchedEditDrops);
         foreach(var drop in drops)
         {
             dropRecord.Add(new KillRecordDrop()
+            {
+                Drop = drop.Name,
+                Count = CurrentMultidropRecords.Where(x => string.Equals(x, drop.GetItemKey())).Count()
+            });
+        }
+
+        var nonDropRecord = new List<KillRecordDrop>();
+        foreach (var drop in uncollectedDrops)
+        {
+            nonDropRecord.Add(new KillRecordDrop()
             {
                 Drop = drop.Name,
                 Count = CurrentMultidropRecords.Where(x => string.Equals(x, drop.GetItemKey())).Count()
@@ -746,6 +841,7 @@ else
             Date = existingRecord?.Date ?? DateTime.Now,
             Boss = SelectedBoss,
             Drops = dropRecord,
+            UncollectedDrops = nonDropRecord,
             Deaths = _deaths,
             ElapsedTime = _elapsedTime
         };
@@ -836,6 +932,7 @@ else
     {
         ResetMapStats();
         SelectedDrops.Clear();
+        NotCollectedSelectedDrops.Clear();
         BonusDrops.Clear();
         CurrentMultidropRecords.Clear();
         _elapsedTime = TimeSpan.Zero;
@@ -1166,6 +1263,7 @@ else
 
         SelectedBoss = record.Boss;
         SelectedDrops.Clear();
+        NotCollectedSelectedDrops.Clear();
         CurrentMultidropRecords.Clear();
 
         foreach (var savedDrop in record.Drops)
@@ -1204,6 +1302,28 @@ else
             }
 
             SelectedDrops.Add(option.Key);
+
+            if (option.IsMultiple)
+            {
+                for (int i = 0; i < Math.Max(1, savedDrop.Count); i++)
+                    CurrentMultidropRecords.Add(option.Key);
+            }
+        }
+
+        foreach (var savedDrop in record.UncollectedDrops)
+        {
+            var option = CurrentDrops.FirstOrDefault(d =>
+                string.Equals(
+                    d.Item.Name,
+                    savedDrop.Drop,
+                    StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(
+                    d.Item.DisplayName,
+                    savedDrop.Drop,
+                    StringComparison.OrdinalIgnoreCase));
+
+
+            NotCollectedSelectedDrops.Add(option.Key);
 
             if (option.IsMultiple)
             {
@@ -1255,6 +1375,7 @@ else
     {
         target.Boss = source.Boss;
         target.Drops = source.Drops;
+        target.UncollectedDrops = source.UncollectedDrops;
         target.Deaths = source.Deaths;
         target.ElapsedTime = source.ElapsedTime;
 

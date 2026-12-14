@@ -256,6 +256,10 @@ else
                                 </button>
                             </th>
                             <th class="text-end">Drop count</th>
+                            @if (TrackUncollectedItems)
+                            {
+                                <th class="text-end">Uncollected Count</th>
+                            }
                             <th class="text-end">
                                 <button class="btn btn-link p-0 text-reset"
                                         @onclick="() => SortDropRates(nameof(DropRateRow.Rate))">
@@ -307,6 +311,10 @@ else
                                     }
                                 </td>
                                 <td class="text-end">@row.DropCount</td>
+                                @if (TrackUncollectedItems)
+                                {
+                                    <th class="text-end">@row.UncollectedCount</th>
+                                }
                                 <td class="text-end">@row.Rate.ToString("P2")</td>
                                 @if (UserSettings.ShowReportedRate)
                                 {
@@ -361,6 +369,9 @@ else
     [Parameter]
     public bool OnePortal { get; set; } = false;
 
+    [Parameter]
+    public bool CanTrackUncollectedItems { get; set; } = false;
+
     private Settings UserSettings; 
 
     private List<KillRecord> History = new();
@@ -373,6 +384,7 @@ else
 
     private string bossSortColumn = "Boss";
     private bool bossSortDescending;
+    private bool TrackUncollectedItems = false;
 
     private ApexChart<TimelinePoint> timelineChart = default!;
 
@@ -440,10 +452,10 @@ else
 
     private List<KillRecord> FilteredKills =>
         selectedBoss == "All bosses"
-            ? History.Where(k => k.Date >= timelineStartDate && k.Date <= timelineEndDate).ToList()
+            ? History.Where(k => k.Date >= timelineStartDate && k.Date <= timelineEndDate.Value.Date.AddDays(1)).ToList()
             : History.Where(k =>
                 string.Equals(k.Boss, selectedBoss,
-                    StringComparison.OrdinalIgnoreCase)).Where(k => k.Date >= timelineStartDate && k.Date <= timelineEndDate).ToList();
+                    StringComparison.OrdinalIgnoreCase)).Where(k => k.Date >= timelineStartDate && k.Date <= timelineEndDate.Value.Date.AddDays(1)).ToList();
 
     private List<DropRateRow> DropRateRows
     {
@@ -468,7 +480,7 @@ else
                 foreach (var item in items)
                 {
                     var matchingKills = bossKills.Count(k =>
-                        k.Drops.Any(d => string.Equals(
+                        k.Drops.Concat(k.UncollectedDrops).Any(d => string.Equals(
                             d.Drop,
                             item,
                             StringComparison.OrdinalIgnoreCase)));
@@ -481,12 +493,21 @@ else
                                 StringComparison.OrdinalIgnoreCase))
                             .Sum(d => Math.Max(1, d.Count)));
 
+                    int uncollectedCount = bossKills.Sum(k =>
+                        k.UncollectedDrops
+                            .Where(d => string.Equals(
+                                d.Drop,
+                                item,
+                                StringComparison.OrdinalIgnoreCase))
+                            .Sum(d => Math.Max(1, d.Count)));
+
                     var row = new DropRateRow
                         {
                             Boss = group.Key,
                             Item = item,
                             BossKills = bossKills.Count,
                             DropCount = dropCount,
+                            UncollectedCount = uncollectedCount,
                             KillsWithDrop = matchingKills,
                             Rate = bossKills.Count > 0
                                 ? (float)matchingKills / bossKills.Count
@@ -619,10 +640,11 @@ else
                 History = await Repository.GetBossesAsync(Bosses);
             }
             UserSettings = await Settings.GetAsync();
+            TrackUncollectedItems = UserSettings.TrackUncollectedItems && CanTrackUncollectedItems;
             if (History.Count > 0)
             {
                 timelineStartDate = History.Min(k => k.Date).Date;
-                timelineEndDate = History.Max(k => k.Date).Date;
+                timelineEndDate = History.Max(k => k.Date).Date.AddDays(1);
             }
         }
         finally
@@ -672,7 +694,7 @@ else
             return;
 
         timelineStartDate = History.Min(k => k.Date).Date;
-        timelineEndDate = History.Max(k => k.Date).Date;
+        timelineEndDate = History.Max(k => k.Date).Date.AddDays(1);
 
         await UpdateTimelineAsync();
     }
@@ -690,10 +712,11 @@ else
         public string Item { get; set; } = string.Empty;
         public int BossKills { get; set; }
         public int DropCount { get; set; }
+        public int UncollectedCount { get; set; }
         public int KillsWithDrop { get; set; }
         public float Rate { get; set; }
         public float? ReportedRate { get; set; }
-        public string ExpectedDrops { get; set; }
+        public string ExpectedDrops { get; set; } = string.Empty;
     }
 
     private sealed class BossStat
