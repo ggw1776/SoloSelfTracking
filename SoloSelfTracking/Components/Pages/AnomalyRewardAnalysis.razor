@@ -1,0 +1,23 @@
+﻿@page "/anomaly-vault-analysis"
+@rendermode InteractiveServer
+@using SoloSelfTracking.Components.Fragments
+
+<BossAnalysis Title="Anomaly Reward Analysis" Bosses="Bosses" Verb="Encounter" VerbPlural="Encounters" Noun="Vault" NounPlural="Vaults" CanTrackUncollectedItems="true" />
+
+@code {
+    private static readonly List<string> Bosses = new()
+    {
+        "Machinist's Vault",
+        "Zealot's Vault",
+        "Scholar's Vault",
+        "Arkhon's Vault",
+        "Cadiro",
+        "Nameless Seer",
+        "Gambling District",
+        "Beacon of Corruption",
+        "Lake Islet",
+        "Overgrown Grove",
+        "Forgotten Shrine",
+        "Court of Chaos"
+    };
+}

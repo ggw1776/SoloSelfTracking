@@ -318,7 +318,7 @@ else
                                 <td class="text-end">@row.Rate.ToString("P2")</td>
                                 @if (UserSettings.ShowReportedRate)
                                 {
-                                    @if (row.ReportedRate == 0)
+                                    @if (row.ReportedRate == 0 || row.ReportedRate is null || float.IsNegativeInfinity(row.ReportedRate.Value))
                                     {
                                         <td class="text-end">Unknown</td>
                                     }
@@ -470,6 +470,8 @@ else
                 var recordedItems = bossKills
                     .SelectMany(k => k.Drops)
                     .Select(d => d.Drop);
+
+                recordedItems = recordedItems.Concat(bossKills.SelectMany(k => k.UncollectedDrops).Select(d => d.Drop));
 
                 var tableItems = GetDropTable(group.Key).Select(d => d.Drop.DisplayName);
 

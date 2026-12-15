@@ -1,0 +1,54 @@
+﻿@page "/anomaly-vault"
+@rendermode InteractiveServer
+@using SoloSelfTracking.Components.Fragments
+@using SoloSelfTracking.Models
+@using SoloSelfTracking.Models.StaticClasses
+
+<BossTracker Title="Anomaly Reward Tracker"
+             Bosses="bosses"
+             DropProvider="GetBossDrops"
+             AnalysisHref="anomaly-vault-analysis"
+             Verb="Vault"
+             VerbPlural="Vaults"
+             HasStrategy="true"
+             Timeless="true"
+             OnePortal="true"
+             CanTrackUncollectedItems="true" />
+
+@code {
+    private readonly string[] bosses =
+    {
+        "Machinist's Vault",
+        "Zealot's Vault",
+        "Scholar's Vault",
+        "Arkhon's Vault",
+        "Cadiro",
+        "Nameless Seer",
+        "Gambling District",
+        "Beacon of Corruption",
+        "Lake Islet",
+        "Overgrown Grove",
+        "Forgotten Shrine",
+        "Court of Chaos"
+    };
+
+    private List<DropTableEntry> GetBossDrops(string boss)
+    {
+        return boss switch
+        {
+            "Machinist's Vault" => DropTables.MachinistsVault,
+            "Zealot's Vault" => DropTables.ZealotsVault,
+            "Scholar's Vault" => DropTables.ScholarsVault,
+            "Arkhon's Vault" => DropTables.ArkhonsVault,
+            "Cadiro" => DropTables.t0,
+            "Nameless Seer" => DropTables.t0,
+            "Gambling District" => DropTables.HighValue,
+            "Beacon of Corruption" => DropTables.HighValue,
+            "Lake Islet" => DropTables.LakeIslet,
+            "Overgrown Grove" => DropTables.OvergrownGrove,
+            "Forgotten Shrine" => DropTables.t0,
+            "Court of Chaos" => DropTables.HighValue,
+            _ => new List<DropTableEntry>()
+        };
+    }
+}

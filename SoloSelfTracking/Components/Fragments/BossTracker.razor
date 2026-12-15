@@ -1,8 +1,10 @@
-﻿@using SoloSelfTracking.Interfaces
+﻿@using System.Reflection;
+@using Microsoft.JSInterop
+@using SoloSelfTracking.Interfaces
 @using SoloSelfTracking.Models
+@using SoloSelfTracking.Models.StaticClasses
 @using SoloSelfTracking.Repositories
 @using SoloSelfTracking.Utilities
-@using Microsoft.JSInterop
 @implements IPastable
 @implements IAsyncDisposable
 @inject KillRecordRepository Repository
@@ -223,7 +225,6 @@ else if (ShowSoloTitle)
         {
             <p><weak>Smart Display is enabled. Paste items into this window to begin tracking.</weak></p>
         }
-
         <div class="d-flex flex-wrap gap-2 mb-3">
             @foreach (var drop in CurrentDrops.Concat(BonusDrops))
             {
@@ -327,6 +328,12 @@ else if (ShowSoloTitle)
                     Cancel
                 </button>
             }
+
+            <button type="button"
+                    class="btn btn-outline-primary"
+                    @onclick="OpenBonusItemModal">
+                Add Extra Item
+            </button>
         </div>
     </div>
 }
@@ -575,6 +582,66 @@ else
     </div>
 }
 
+@if (ShowBonusItemModal)
+{
+    <div class="bonus-modal-backdrop" @onclick="CloseBonusItemModal">
+        <div class="bonus-modal" @onclick:stopPropagation>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4>Add Extra Item</h4>
+                <button type="button"
+                        class="btn-close"
+                        @onclick="CloseBonusItemModal">
+                </button>
+            </div>
+
+            <input type="text"
+                   class="form-control mb-3"
+                   placeholder="Search items..."
+                   @bind="BonusItemSearch"
+                   @bind:event="oninput" />
+
+            <div class="bonus-item-list">
+                @foreach (var item in FilteredBonusItems)
+                {
+                    <div class="bonus-item-entry" @key="item.Name">
+                        <div class="d-flex align-items-center gap-2">
+                            @if (!string.IsNullOrWhiteSpace(item.IconUrl))
+                            {
+                                <img src="@item.IconUrl"
+                                     alt="@item.DisplayName"
+                                     class="drop-button-icon" />
+                            }
+                            <span>@item.DisplayName</span>
+                        </div>
+
+                        <div class="d-flex gap-1">
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-success"
+                                    @onclick="() => AddBonusItem(item, true)">
+                                Collected
+                            </button>
+
+                            @if (TrackUncollectedItems)
+                            {
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-warning"
+                                        @onclick="() => AddBonusItem(item, false)">
+                                    Not Collected
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @if (!FilteredBonusItems.Any())
+                {
+                    <p class="text-muted">No matching items.</p>
+                }
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     [Parameter, EditorRequired]
     public IReadOnlyList<string> Bosses { get; set; } = Array.Empty<string>();
@@ -805,7 +872,7 @@ else
             .Select(d => d.Item)
             .ToList();
 
-        var uncollectedDrops = CurrentDrops
+        var uncollectedDrops = CurrentDrops.Concat(BonusDrops)
             .Where(d => NotCollectedSelectedDrops.Contains(d.Key))
             .Select(d => d.Item)
             .ToList();
@@ -1323,6 +1390,29 @@ else
                     StringComparison.OrdinalIgnoreCase));
 
 
+            if (option == null)
+            {
+                var wildcard = ItemIndex.FindItem(savedDrop.Drop);
+                if (wildcard != null)
+                {
+                    var newDrop = new DropOption(wildcard.GetItemKey(), wildcard, true);
+                    newDrop.DropCount = 1;
+                    BonusDrops.Add(newDrop);
+                    option = newDrop;
+                    StateHasChanged();
+                }
+                else
+                {
+                    _unmatchedEditDrops.Add(new KillRecordDrop
+                    {
+                        Drop = savedDrop.Drop,
+                        Count = savedDrop.Count
+                    });
+
+                    continue;
+                }
+            }
+
             NotCollectedSelectedDrops.Add(option.Key);
 
             if (option.IsMultiple)
@@ -1401,5 +1491,100 @@ else
         target.UltimatumThreads = source.UltimatumThreads;
 
         target.StrategyUri = source.StrategyUri;
+    }
+
+
+    // Modal
+    private bool ShowBonusItemModal;
+    private string BonusItemSearch = string.Empty;
+
+    private List<Item> BonusItemOptions = new();
+
+    private IEnumerable<Item> FilteredBonusItems =>
+        BonusItemOptions
+            .Where(item =>
+                string.IsNullOrWhiteSpace(BonusItemSearch) ||
+                item.DisplayName.Contains(
+                    BonusItemSearch,
+                    StringComparison.OrdinalIgnoreCase) ||
+                item.Name.Contains(
+                    BonusItemSearch,
+                    StringComparison.OrdinalIgnoreCase) ||
+                item.BaseType.ToString().Contains(
+                    BonusItemSearch.Replace(" ", ""),
+                    StringComparison.OrdinalIgnoreCase))
+            .OrderBy(item => item.DisplayName);
+
+    private static List<Item> GetStaticItems(Type staticClass)
+    {
+        const BindingFlags flags =
+            BindingFlags.Public | BindingFlags.Static;
+
+        var items = new List<Item>();
+
+        foreach (var field in staticClass.GetFields(flags))
+        {
+            if (field.GetValue(null) is Item item)
+                items.Add(item);
+        }
+
+        foreach (var property in staticClass.GetProperties(flags))
+        {
+            if (property.GetIndexParameters().Length == 0 &&
+                property.GetValue(null) is Item item)
+            {
+                items.Add(item);
+            }
+        }
+
+        return items;
+    }
+
+    private void OpenBonusItemModal()
+    {
+        BonusItemOptions = new[]
+        {
+            typeof(Uniques),
+            typeof(Currencies),
+            typeof(Gems),
+            typeof(DivinationCards)
+        }
+        .SelectMany(GetStaticItems)
+        .DistinctBy(item => item.GetItemKey())
+        .ToList();
+
+        BonusItemSearch = string.Empty;
+        ShowBonusItemModal = true;
+    }
+
+    private void CloseBonusItemModal()
+    {
+        ShowBonusItemModal = false;
+    }
+
+    private void AddBonusItem(Item item, bool collected)
+    {
+        var key = item.GetItemKey();
+
+        var existing = CurrentDrops
+            .Concat(BonusDrops)
+            .FirstOrDefault(drop => drop.Key == key);
+
+        if (existing == null)
+        {
+            existing = new DropOption(key, item, true);
+            BonusDrops.Add(existing);
+        }
+
+        SelectedDrops.Remove(key);
+        NotCollectedSelectedDrops.Remove(key);
+
+        if (collected)
+            SelectedDrops.Add(key);
+        else
+            NotCollectedSelectedDrops.Add(key);
+
+        CurrentMultidropRecords.Add(key);
+        ShowBonusItemModal = false;
     }
 }

@@ -195,5 +195,14 @@
         public static readonly CurrencyItem PrimordialExaltedOrb = new ("Primordial Exalted Orb", "", "78px-Primordial_Exalted_Orb_inventory_icon.png");
 
         public static readonly CurrencyItem VeiledChaosOrb = new("Veiled Chaos Orb", "", "Veiled_Chaos_Orb_inventory_icon.png");
+
+        public static readonly CurrencyItem ReflectingMist  = new ("Reflecting Mist", "Unpredictably reflects a rare amulet or ring, breaking it\r\ninto two mirrored halves with reflected modifiers", "78px-Reflecting_Mist_inventory_icon.png");
+        public static readonly CurrencyItem ValdosPuzzleBox = new ("Valdo's Puzzle Box", "Contains a Mysterious Map with a Foil Unique Reward\r\n", "78px-Valdo's_Puzzle_Box_inventory_icon.png");
+
+        public static readonly CurrencyItem VividCrystallisedLifeforce = new("Vivid Crystallised Lifeforce", "", "78px-Vivid_Crystallised_Lifeforce_inventory_icon.png");
+        public static readonly CurrencyItem WildCrystallisedLifeforce = new("Wild Crystallised Lifeforce", "", "78px-Wild_Crystallised_Lifeforce_inventory_icon.png");
+        public static readonly CurrencyItem PrimalCrystallisedLifeforce = new("Primal Crystallised Lifeforce", "", "78px-Primal_Crystallised_Lifeforce_inventory_icon.png");
+        public static readonly CurrencyItem SacredCrystallisedLifeforce = new("Sacred Crystallised Lifeforce", "", "78px-Sacred_Crystallised_Lifeforce_inventory_icon.png");
+        public static readonly CurrencyItem CrystallisedRancour = new("Crystallised Rancour", "", "78px-Crystallised_Rancour_inventory_icon.png");
     }
 }
