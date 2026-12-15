@@ -1371,5 +1371,11 @@ namespace SoloSelfTracking.Models.StaticClasses
         public readonly static Unique MantleOfDreams = new("Mantle of Dreams", EItemType.TwilightRegalia, "155px-Mantle_of_Dreams_inventory_icon.png");
 
         public static readonly Unique DoryanisMachinarium = new("Doryani's Machinarium", EItemType.Map, "Doryani's_Machinarium_inventory_icon.png");
+
+        public static readonly Unique AlteredDistantMemory = new("Altered Distant Memory", EItemType.Map);
+        public static readonly Unique AugmentedDistantMemory = new("Augmented Distant Memory", EItemType.Map);
+        public static readonly Unique RewrittenDistantMemory = new("Rewritten Distant Memory", EItemType.Map);
+        public static readonly Unique TwistedDistantMemory = new("Twisted Distant Memory", EItemType.Map);
+        public static readonly Unique Cortex = new("Cortex", EItemType.Map);
     }
 }

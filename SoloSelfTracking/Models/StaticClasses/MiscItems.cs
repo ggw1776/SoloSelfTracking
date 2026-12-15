@@ -67,5 +67,24 @@
         public static readonly MiscItem ExceptionalGem = new("Exchange for Exceptional", "Enlighten_Support_inventory_icon.png");
 
         public static readonly MiscItem SyndicateMedallion = new("Syndicate Medallion", "78px-Syndicate_Medallion_inventory_icon.png");
+
+        public static readonly MiscItem FacetorsLens350 = new("Facetor's Lens (350m)", "Facetor's_Lens_inventory_icon.png");
+        public static readonly MiscItem FacetorsLens500 = new("Facetor's Lens (500m)", "Facetor's_Lens_inventory_icon.png");
+        public static readonly MiscItem FacetorsLens750 = new("Facetor's Lens (750m)", "Facetor's_Lens_inventory_icon.png");
+        public static readonly MiscItem ShaperMap = new("Shaper Guardian Map", "Shaper_Guardian_Map_(Covens_of_Umbra)_inventory_icon.png");
+        public static readonly MiscItem ElderMap = new("Elder Guardian Map", "The_Eradicator_inventory_icon.png");
+        public static readonly MiscItem ConquerorMap = new("Conqueror Map", "Drox_influenced_map.png");
+        public static readonly MiscItem NightmareMap = new("Nightmare Map", "Nightmare_Map_(Covens_of_Umbra)_inventory_icon.png");
+        public static readonly MiscItem AbyssThread = new("Abyss Thread", "78px-Abyss_Thread_inventory_icon.png");
+        public static readonly MiscItem BetrayalThread = new("Betrayal Thread", "78px-Betrayal_Thread_inventory_icon.png");
+        public static readonly MiscItem BreachThread = new("Breach Thread", "78px-Breach_Thread_inventory_icon.png");
+        public static readonly MiscItem ExpeditionThread = new("Expedition Thread", "78px-Expedition_Thread_inventory_icon.png");
+        public static readonly MiscItem BestiaryThread = new("Bestiary Thread", "78px-Bestiary_Thread_inventory_icon.png");
+        public static readonly MiscItem IncursionThread = new("Incursion Thread", "78px-Incursion_Thread_inventory_icon.png");
+        public static readonly MiscItem RitualThread = new("Ritual Thread", "78px-Ritual_Thread_inventory_icon.png");
+        public static readonly MiscItem LegionThread = new("Legion Thread", "78px-Legion_Thread_inventory_icon.png");
+        public static readonly MiscItem BlightThread = new("Blight Thread", "78px-Blight_Thread_inventory_icon.png");
+        public static readonly MiscItem UltimatumThread = new("Ultimatum Thread", "78px-Ultimatum_Thread_inventory_icon.png");
+        public static readonly MiscItem SacredBlossom = new ("Sacred Blossom", "Sacred_Blossom_inventory_icon.png");
     }
 }

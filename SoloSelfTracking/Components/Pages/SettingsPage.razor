@@ -589,6 +589,20 @@
                     <span class="setting-slider"></span>
                 </label>
             </div>
+
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableVaults">Enable Anomaly Rewards Tracking</label>
+                    <p>Show or hide the Anomaly Rewards Tracking page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableVaults" type="checkbox"
+                           checked="@StoredSettings.EnableVaults"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableVaults), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
         </div>
 
         <div class="settings-section">
@@ -907,6 +921,9 @@
                 break;
             case nameof(StoredSettings.TrackUncollectedItems):
                 StoredSettings.TrackUncollectedItems = value;
+                break;
+            case nameof(StoredSettings.EnableVaults):
+                StoredSettings.EnableVaults = value;
                 break;
             default:
                 return;

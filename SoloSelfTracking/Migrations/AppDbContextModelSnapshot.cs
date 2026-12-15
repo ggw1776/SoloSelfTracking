@@ -332,6 +332,9 @@ namespace SoloSelfTracking.Migrations
                     b.Property<bool>("EnableUbers")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("EnableVaults")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("EnableWikiSearch")
                         .HasColumnType("INTEGER");
 

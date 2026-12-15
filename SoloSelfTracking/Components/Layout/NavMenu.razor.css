@@ -115,6 +115,9 @@
 .bi-syndicate-fill-nav-menu {
     background-image: url('../../img/robber-hand.svg');
 }
+.bi-anomaly-reward-fill-nav-menu {
+    background-image: url('../../img/strongbox.svg');
+}
 
 .nav-item {
     font-size: 0.9rem;

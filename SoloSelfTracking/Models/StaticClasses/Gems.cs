@@ -38,5 +38,13 @@
         public static readonly GemItem TransfusionSupport = new("Transfusion Support", "Transfusion_Support_inventory_icon.png");
 
         public static readonly GemItem GreaterSpellEchoSupport = new("Greater Spell Echo Support", "Greater_Spell_Echo_Support_inventory_icon.png");
+
+        public static readonly GemItem GreaterMultistrikeSupport = new("Greater Multistrike Support", "Greater_Multistrike_Support_inventory_icon.png");
+        public static readonly GemItem InventionSupport = new("Invention Support", "Invention_Support_inventory_icon.png");
+        public static readonly GemItem EnhanceSupport = new("Enhance Support", "Enhance_Support_inventory_icon.png");
+        public static readonly GemItem EmpowerSupport = new("Empower Support", "Empower_Support_inventory_icon.png");
+        public static readonly GemItem EnlightenSupport = new("Enlighten Support", "Enlighten_Support_inventory_icon.png");
+        public static readonly GemItem GreaterSpellCascadeSupport = new("Greater Spell Cascade Support", "Greater_Spell_Cascade_Support_inventory_icon.png");
+        public static readonly GemItem CooldownRecoverySupport = new("Cooldown Recovery Support", "Cooldown_Recovery_Support_inventory_icon.png");
     }
 }

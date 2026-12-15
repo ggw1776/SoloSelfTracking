@@ -612,7 +612,7 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Currencies.CorruptedCatalyst, 100f, true),
         ];
 
-        public readonly static List<DropTableEntry> KingInTheMists =
+        public readonly static List<DropTableEntry> KingintheMists =
         [
             new(Uniques.TheUntouchedSoul, 40f),
             new(Uniques.Pragmatism, 35f),
@@ -1902,5 +1902,131 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.Paradoxica, 5f),
             new(MiscItems.SyndicateMedallion, 12.5f)
         ];
+
+        public readonly static List<DropTableEntry> MachinistsVault = [
+            new(Currencies.StackedDeck, 0f, true),
+         ];
+
+        public readonly static List<DropTableEntry> ZealotsVault = [
+            new(Currencies.StackedDeck, 0f, true),
+            new(Gems.GreaterMultistrikeSupport, 0f),
+            new(Gems.InventionSupport, 0f),
+            new(Gems.EnhanceSupport, 0f),
+            new(Gems.EmpowerSupport, 0f),
+            new(Gems.EnlightenSupport, 0f),
+            new(MiscItems.FacetorsLens350, 0f),
+            new(MiscItems.FacetorsLens500, 0f),
+            new(MiscItems.FacetorsLens750, 0f),
+         ];
+
+        public readonly static List<DropTableEntry> ScholarsVault = [
+            new(Currencies.StackedDeck, 0f, true),
+            new(Currencies.ChaosOrb, 0f, true),
+            new(Currencies.OrbOfAlchemy, 0f, true),
+            new(Currencies.OrbOfChance, 0f, true),
+            new(Currencies.OrbOfRegret, 0f, true),
+            new(Currencies.OrbOfUnmaking, 0f, true),
+            new(Currencies.OrbOfScouring, 0f, true),
+            new(Currencies.ExaltedOrb, 0f, true),
+            new(Currencies.RegalOrb, 0f, true),
+            new(Currencies.ChromaticOrb, 0f, true),
+            new(Currencies.DivineOrb, 0f, true),
+            new(Currencies.BlessedOrb, 0f, true),
+            new(Currencies.SacredOrb, 0f, true),
+            new(Currencies.VaalOrb, 0f, true),
+            new(Currencies.OriginatorsExaltedOrb, 0f, true),
+            new(Currencies.FoulbornRegal, 0f, true),
+            new(Currencies.FoulbornExalt, 0f, true),
+            new(Currencies.PrimordialExaltedOrb, 0f, true),
+            new(Currencies.OrbOfAnnulment, 0f, true),
+            new(Currencies.AncientOrb, 0f, true),
+            new(Currencies.OrbOfIntention, 0f, true),
+            new(Currencies.OrbOfRememberance, 0f, true),
+            new(Currencies.OrbOfUnravelling, 0f, true),
+            new(Currencies.ReflectingMist, 0f, true),
+            new(Currencies.FracturingOrb, 0f, true),
+            new(Currencies.ValdosPuzzleBox, 0f, true),
+            new(Currencies.MirrorShard, 0f, true),
+            new(Currencies.MirrorOfKalandra, 0f, true),
+         ];
+
+
+        public readonly static List<DropTableEntry> ArkhonsVault = [
+            new(Gems.GreaterSpellCascadeSupport, 0f),
+            new(Gems.CooldownRecoverySupport, 0f),
+            new(MiscItems.ShaperMap, 0f),
+            new(MiscItems.ElderMap, 0f),
+            new(MiscItems.ConquerorMap, 0f),
+            new(Uniques.AlteredDistantMemory, 0f),
+            new(Uniques.AugmentedDistantMemory, 0f),
+            new(Uniques.RewrittenDistantMemory, 0f),
+            new(Uniques.TwistedDistantMemory, 0f),
+            new(Uniques.Cortex, 0f),
+            new(MiscItems.NightmareMap, 0f),
+            new(Currencies.ValdosPuzzleBox, 0f, true),
+            new(MiscItems.AbyssThread, 0f, true),
+            new(MiscItems.BetrayalThread, 0f, true),
+            new(MiscItems.BreachThread, 0f, true),
+            new(MiscItems.ExpeditionThread, 0f, true),
+            new(MiscItems.BestiaryThread, 0f, true),
+            new(MiscItems.IncursionThread, 0f, true),
+            new(MiscItems.RitualThread, 0f, true),
+            new(MiscItems.LegionThread, 0f, true),
+            new(MiscItems.BlightThread, 0f, true),
+            new(MiscItems.UltimatumThread, 0f, true),
+            new(MiscItems.FragmentofKnowledge, 0f),
+            new(MiscItems.FragmentofShape, 0f),
+            new(MiscItems.FragmentofTerror, 0f),
+            new(MiscItems.FragmentofEmptiness, 0f),
+         ];
+
+        public readonly static List<DropTableEntry> HighValueCurrency = [
+            new(Currencies.ChaosOrb, 0f, true),
+            new(Currencies.OrbOfAlchemy, 0f, true),
+            new(Currencies.OrbOfChance, 0f, true),
+            new(Currencies.OrbOfRegret, 0f, true),
+            new(Currencies.OrbOfUnmaking, 0f, true),
+            new(Currencies.OrbOfScouring, 0f, true),
+            new(Currencies.ExaltedOrb, 0f, true),
+            new(Currencies.RegalOrb, 0f, true),
+            new(Currencies.ChromaticOrb, 0f, true),
+            new(Currencies.DivineOrb, 0f, true),
+            new(Currencies.BlessedOrb, 0f, true),
+            new(Currencies.SacredOrb, 0f, true),
+            new(Currencies.VaalOrb, 0f, true),
+            new(Currencies.OriginatorsExaltedOrb, 0f, true),
+            new(Currencies.FoulbornRegal, 0f, true),
+            new(Currencies.FoulbornExalt, 0f, true),
+            new(Currencies.PrimordialExaltedOrb, 0f, true),
+            new(Currencies.OrbOfAnnulment, 0f, true),
+            new(Currencies.AncientOrb, 0f, true),
+            new(Currencies.MirrorShard, 0f, true),
+            new(Currencies.MirrorOfKalandra, 0f, true),
+            new(Currencies.EnkindlingOrb, 0f, true),
+            new(Currencies.StackedDeck, 0f, true),
+            new(Currencies.InstillingOrb, 0f, true),
+            new(Currencies.FracturingOrb, 0f, true),
+        ];
+
+        public readonly static List<DropTableEntry> HighValueGems = [
+            new(Gems.EnhanceSupport, 0f, true),
+            new(Gems.EnlightenSupport, 0f, true),
+            new(Gems.EmpowerSupport, 0f, true),
+        ];
+
+        public readonly static List<DropTableEntry> LakeIslet = [
+            new(Currencies.ReflectingMist, 0f)
+        ];
+
+        public readonly static List<DropTableEntry> OvergrownGrove = [
+            new(Currencies.VividCrystallisedLifeforce, 0f, true),
+            new(Currencies.PrimalCrystallisedLifeforce, 0f, true),
+            new(Currencies.WildCrystallisedLifeforce, 0f, true),
+            new(Currencies.SacredCrystallisedLifeforce, 0f, true),
+            new(Currencies.CrystallisedRancour, 0f, true),
+            new(MiscItems.SacredBlossom, 0f, true),
+        ];
+
+        public readonly static List<DropTableEntry> HighValue = t0.Concat(HighValueCurrency).Concat(HighValueGems).ToList();
     }
 }
