@@ -621,11 +621,14 @@ else
                                 Collected
                             </button>
 
-                            <button type="button"
-                                    class="btn btn-sm btn-outline-warning"
-                                    @onclick="() => AddBonusItem(item, false)">
-                                Not Collected
-                            </button>
+                            @if (TrackUncollectedItems)
+                            {
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-warning"
+                                        @onclick="() => AddBonusItem(item, false)">
+                                    Not Collected
+                                </button>
+                            }
                         </div>
                     </div>
                 }
