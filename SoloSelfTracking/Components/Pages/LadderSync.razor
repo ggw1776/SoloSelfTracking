@@ -81,6 +81,18 @@
                     <div>
                         <strong>@(IsMatchedItemOwned ? "Already Collected" : "Not Yet Collected")</strong>
                         <p>@MatchedItemMessage</p>
+                        @if (MatchedItem != null)
+                        {
+                            <br />
+                            <span class="badge bg-secondary me-1 mb-1" 
+                            @onclick="(args) => 
+                            {
+                                if (args.CtrlKey)
+                                    HandleCtrlClick(MatchedItem.Name);
+                            }">
+                                <ItemHoverInfo Item="MatchedItem"><span>@MatchedItem.Name</span></ItemHoverInfo>
+                            </span>
+                        }
                     </div>
                 </div>
             }
@@ -104,6 +116,8 @@
     private LadderRecord LadderData;
     private IJSObjectReference? _pasteModule;
     private DotNetObjectReference<LadderSync>? _dotNetReference;
+
+    private Item MatchedItem = null;
 
     private string LadderProfileUrl { get; set; } = string.Empty;
 
@@ -251,6 +265,7 @@
             }
 
             MatchedItemMessage = message;
+            MatchedItem = item;
             StateHasChanged();
             result = true;
         }
@@ -270,5 +285,12 @@
         }
 
         _dotNetReference?.Dispose();
+    }
+
+    private async Task HandleCtrlClick(string dropName)
+    {
+        var path = string.Format("https://www.poewiki.net/index.php?search={0}", dropName);
+        await JS.InvokeVoidAsync("open", path, "_blank");
+        return;
     }
 }
