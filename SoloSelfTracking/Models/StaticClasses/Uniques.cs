@@ -1377,5 +1377,7 @@ namespace SoloSelfTracking.Models.StaticClasses
         public static readonly Unique RewrittenDistantMemory = new("Rewritten Distant Memory", EItemType.Map);
         public static readonly Unique TwistedDistantMemory = new("Twisted Distant Memory", EItemType.Map);
         public static readonly Unique Cortex = new("Cortex", EItemType.Map);
+
+        public static readonly Unique ThePlaceholder = new("The Placeholder", EItemType.HeavyBelt, "spell-book.svg");
     }
 }

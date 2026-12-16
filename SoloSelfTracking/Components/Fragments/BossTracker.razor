@@ -68,12 +68,15 @@ else if (ShowSoloTitle)
                                @bind="_mapAtlasDrops" />
                     </div>
 
-                    <div class="map-stat">
-                        <label for="mapPackSize">Monster Pack Size</label>
-                        <input id="mapPackSize"
-                               type="number"
-                               @bind="_mapPackSize" />
-                    </div>
+                    @if(!NoPackSize)
+                    {
+                        <div class="map-stat">
+                            <label for="mapPackSize">Monster Pack Size</label>
+                            <input id="mapPackSize"
+                                   type="number"
+                                   @bind="_mapPackSize" />
+                        </div>
+                    }
                 }
 
 
@@ -309,6 +312,27 @@ else if (ShowSoloTitle)
                     </ItemHoverInfo>
                 </div>
             }
+        @{
+                var it = ItemIndex.FindItem("The Placeholder");
+                <ItemHoverInfo Item="it">
+                    <button type="button"
+                            class="btn btn-outline-primary"
+                            @onclick="OpenBonusItemModal">
+
+                        <div class="drop-button-icon-layout">
+
+                        
+                            <span class="drop-button-name">
+                                + Add Extra Item
+                            </span>
+
+                            <img src="@it.IconUrl"
+                                 class="drop-button-icon"
+                                 alt="@it.DisplayName" />
+                        </div>
+                    </button>
+                </ItemHoverInfo>
+        }
         </div>
         
         <div class="d-flex flex-wrap gap-2">
@@ -334,12 +358,6 @@ else if (ShowSoloTitle)
                     Cancel
                 </button>
             }
-
-            <button type="button"
-                    class="btn btn-outline-primary"
-                    @onclick="OpenBonusItemModal">
-                Add Extra Item
-            </button>
         </div>
     </div>
 }
@@ -439,9 +457,13 @@ else
                             {
                                 <td title="IIR">@string.Format("{0}%/{1} Wings", kill.MapRarity, kill.Wings)</td>
                             }
-                            else
+                            else if (!NoPackSize)
                             {
                                 <td title="IIQ/IIR">@string.Format("{0}%/{1}%/{2}%", kill.MapRarity, kill.MapAtlasDrops, kill.MapMonsterPackSize)</td>
+                            }
+                            else
+                            {
+                                <td title="IIQ/IIR">@string.Format("{0}%/{1}%", kill.MapRarity, kill.MapAtlasDrops)</td>
                             }
                         }
                         else if (Maps.HasValue && Maps.Value == true && !kill.IsMapStatsSet())
@@ -704,6 +726,10 @@ else
 
     [Parameter]
     public bool CanTrackUncollectedItems { get; set; } = false;
+
+    
+    [Parameter]
+    public bool NoPackSize { get; set; } = false;
 
     private bool IsSmartDisplay;
 
@@ -1568,7 +1594,7 @@ else
         ShowBonusItemModal = false;
     }
 
-    private void AddBonusItem(Item item, bool collected)
+    private async Task AddBonusItem(Item item, bool collected)
     {
         var key = item.GetItemKey();
 
@@ -1591,6 +1617,7 @@ else
             NotCollectedSelectedDrops.Add(key);
 
         CurrentMultidropRecords.Add(key);
-        ShowBonusItemModal = false;
+
+        await JS.InvokeAsync<string?>("notificationUtilities.success", string.Format("{0} added to drop table.", item.DisplayName));
     }
 }
