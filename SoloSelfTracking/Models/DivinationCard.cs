@@ -10,7 +10,13 @@ namespace SoloSelfTracking.Models
             Rarity = EItemRarity.DivinationCard;
 
             if (iconUrl != string.Empty)
+            {
                 IconUrl = "/img/item/div/" + iconUrl;
+            }
+            else
+            {
+                IconUrl = "/img/item/div/TwinProphecyKeystone_(AtlasTrees)_passive_skill_icon.png";
+            }
         }
     }
 }
