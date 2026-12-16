@@ -291,6 +291,48 @@
 
             <div class="setting-row">
                 <div class="setting-info">
+                    <label for="EnableRegexDictionary">Regex Repository</label>
+                    <p>Show or hide the Regex Repository page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableRegexDictionary" type="checkbox"
+                           checked="@StoredSettings.EnableRegexDictionary"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableRegexDictionary), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
+            
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableLinkDirectory">Link Directory</label>
+                    <p>Show or hide the Link Directory page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableLinkDirectory" type="checkbox"
+                           checked="@StoredSettings.EnableLinkDirectory"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableLinkDirectory), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableMappingStrats">Mapping</label>
+                    <p>Show or hide the Mapping page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableMappingStrats" type="checkbox"
+                           checked="@StoredSettings.EnableMappingStrats"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableMappingStrats), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
                     <label for="EnableFates">Fate Tracker</label>
                     <p>Show or hide the Fate Tracker page.</p>
                 </div>
@@ -305,7 +347,7 @@
             <div class="setting-row">
                 <div class="setting-info">
                     <label for="EnableAnomaly">Anomaly Tracker</label>
-                    <p>Show or hide the Anomaly Tracker page.</p>
+                    <p>Show or hide the Anomaly Rush Tracker page.</p>
                 </div>
                 <label class="setting-switch">
                     <input id="EnableAnomaly" type="checkbox"
@@ -367,6 +409,73 @@
                 </label>
             </div>
 
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableHeist">Heist</label>
+                    <p>Show or hide the Heist page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableHeist" type="checkbox"
+                           checked="@StoredSettings.EnableHeist"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableHeist), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableSyndicate">Syndicate Hideout Tracking</label>
+                    <p>Show or hide the Syndicate Hideout Tracking page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableSyndicate" type="checkbox"
+                           checked="@StoredSettings.EnableSyndicate"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableSyndicate), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableLab">Labyrinth</label>
+                    <p>Show or hide the Labyrinth page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableLab" type="checkbox"
+                           checked="@StoredSettings.EnableLab"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableLab), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableKingsmarchShipping">Kingsmarch Shipping</label>
+                    <p>Show or hide the Kingsmarch Shipping page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableKingsmarchShipping" type="checkbox"
+                           checked="@StoredSettings.EnableKingsmarchShipping"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableKingsmarchShipping), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableKingsmarchMapping">Kingsmarch Mapping</label>
+                    <p>Show or hide the Kingsmarch Mapping page.(future release).</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableKingsmarchMapping" type="checkbox"
+                           checked="@StoredSettings.EnableKingsmarchMapping"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableKingsmarchMapping), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
             <div class="setting-row">
                 <div class="setting-info">
                     <label for="EnableNightmares">Nightmares</label>
@@ -419,6 +528,21 @@
                 </label>
             </div>
 
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableVaults">Enable Anomaly Rewards Tracking</label>
+                    <p>Show or hide the Anomaly Rewards Tracking page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableVaults" type="checkbox"
+                           checked="@StoredSettings.EnableVaults"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableVaults), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+        </div>
+
             <div class="setting-row">
                 <div class="setting-info">
                     <label for="EnableT0s">T0 Uniques</label>
@@ -458,58 +582,8 @@
                 </label>
             </div>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <label for="EnableRegexDictionary">Regex Repository</label>
-                    <p>Show or hide the Regex Repository page.</p>
-                </div>
-                <label class="setting-switch">
-                    <input id="EnableRegexDictionary" type="checkbox"
-                           checked="@StoredSettings.EnableRegexDictionary"
-                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableRegexDictionary), e)" />
-                    <span class="setting-slider"></span>
-                </label>
-            </div>
 
-            
-            <div class="setting-row">
-                <div class="setting-info">
-                    <label for="EnableLinkDirectory">Link Directory</label>
-                    <p>Show or hide the Link Directory page.</p>
-                </div>
-                <label class="setting-switch">
-                    <input id="EnableLinkDirectory" type="checkbox"
-                           checked="@StoredSettings.EnableLinkDirectory"
-                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableLinkDirectory), e)" />
-                    <span class="setting-slider"></span>
-                </label>
-            </div>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <label for="EnableHeist">Heist</label>
-                    <p>Show or hide the Heist page.</p>
-                </div>
-                <label class="setting-switch">
-                    <input id="EnableHeist" type="checkbox"
-                           checked="@StoredSettings.EnableHeist"
-                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableHeist), e)" />
-                    <span class="setting-slider"></span>
-                </label>
-            </div>
-
-            <div class="setting-row">
-                <div class="setting-info">
-                    <label for="EnableLab">Labyrinth</label>
-                    <p>Show or hide the Labyrinth page.</p>
-                </div>
-                <label class="setting-switch">
-                    <input id="EnableLab" type="checkbox"
-                           checked="@StoredSettings.EnableLab"
-                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableLab), e)" />
-                    <span class="setting-slider"></span>
-                </label>
-            </div>
 
             <div class="setting-row">
                 <div class="setting-info">
@@ -524,18 +598,6 @@
                 </label>
             </div>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <label for="EnableMappingStrats">Mapping</label>
-                    <p>Show or hide the Mapping page.</p>
-                </div>
-                <label class="setting-switch">
-                    <input id="EnableMappingStrats" type="checkbox"
-                           checked="@StoredSettings.EnableMappingStrats"
-                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableMappingStrats), e)" />
-                    <span class="setting-slider"></span>
-                </label>
-            </div>
 
             <div class="setting-row">
                 <div class="setting-info">
@@ -550,60 +612,7 @@
                 </label>
             </div>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <label for="EnableKingsmarchShipping">Kingsmarch Shipping</label>
-                    <p>Show or hide the Kingsmarch Shipping page.</p>
-                </div>
-                <label class="setting-switch">
-                    <input id="EnableKingsmarchShipping" type="checkbox"
-                           checked="@StoredSettings.EnableKingsmarchShipping"
-                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableKingsmarchShipping), e)" />
-                    <span class="setting-slider"></span>
-                </label>
-            </div>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <label for="EnableKingsmarchMapping">Kingsmarch Mapping</label>
-                    <p>Show or hide the Kingsmarch Mapping page.(future release).</p>
-                </div>
-                <label class="setting-switch">
-                    <input id="EnableKingsmarchMapping" type="checkbox"
-                           checked="@StoredSettings.EnableKingsmarchMapping"
-                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableKingsmarchMapping), e)" />
-                    <span class="setting-slider"></span>
-                </label>
-            </div>
-
-            
-            <div class="setting-row">
-                <div class="setting-info">
-                    <label for="EnableSyndicate">Syndicate Hideout Tracking</label>
-                    <p>Show or hide the Syndicate Hideout Tracking page.</p>
-                </div>
-                <label class="setting-switch">
-                    <input id="EnableSyndicate" type="checkbox"
-                           checked="@StoredSettings.EnableSyndicate"
-                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableSyndicate), e)" />
-                    <span class="setting-slider"></span>
-                </label>
-            </div>
-
-            
-            <div class="setting-row">
-                <div class="setting-info">
-                    <label for="EnableVaults">Enable Anomaly Rewards Tracking</label>
-                    <p>Show or hide the Anomaly Rewards Tracking page.</p>
-                </div>
-                <label class="setting-switch">
-                    <input id="EnableVaults" type="checkbox"
-                           checked="@StoredSettings.EnableVaults"
-                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableVaults), e)" />
-                    <span class="setting-slider"></span>
-                </label>
-            </div>
-        </div>
 
         <div class="settings-section">
             <h5>Misc Settings</h5>

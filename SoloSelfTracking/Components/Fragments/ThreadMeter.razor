@@ -6,8 +6,8 @@
      title="@HoverValue">
 
     <svg viewBox="0 0 100 100"
-         @onclick="Increment"
-         @oncontextmenu="Decrement"
+         @onclick="(args) => Increment(args)"
+         @oncontextmenu="(args) => Decrement(args)"
          @oncontextmenu:preventDefault="true">
 
         <defs>
@@ -26,7 +26,7 @@
 
         <circle cx="50" cy="50" r="46"
                 fill="none"
-                stroke="#a68b55"
+                stroke="@SegmentColor"
                 stroke-width="1.5" />
 
         <circle cx="50" cy="50" r="29"
@@ -34,6 +34,7 @@
 
         @if (!string.IsNullOrWhiteSpace(CenterImage))
         {
+            <!----
             <foreignObject x="21" y="21" width="58" height="58">
                 <div xmlns="http://www.w3.org/1999/xhtml"
                      class="gauge-center-icon"
@@ -44,6 +45,13 @@
                     ">
                 </div>
             </foreignObject>
+            --->
+            <image href="@CenterImage"
+                   x="21"
+                   y="21"
+                   width="58"
+                   height="58"
+                   preserveAspectRatio="xMidYMid meet" />
         }
     </svg>
 </div>
@@ -62,20 +70,26 @@
 
     private readonly string _clipId = $"gauge-{Guid.NewGuid():N}";
 
-    private async Task Increment()
+    private async Task Increment(MouseEventArgs args)
     {
         if (Value >= 8)
             return;
 
-        await ValueChanged.InvokeAsync(Value + 1);
+        if (args.ShiftKey)
+            await ValueChanged.InvokeAsync(8);
+        else
+            await ValueChanged.InvokeAsync(Value + 1);
     }
 
-    private async Task Decrement()
+    private async Task Decrement(MouseEventArgs args)
     {
         if (Value <= 0)
             return;
 
-        await ValueChanged.InvokeAsync(Value - 1);
+        if (args.ShiftKey)
+            await ValueChanged.InvokeAsync(0);
+        else
+            await ValueChanged.InvokeAsync(Value - 1);
     }
 
     private string GetSegmentPath(int index)
