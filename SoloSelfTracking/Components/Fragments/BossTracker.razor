@@ -102,6 +102,12 @@ else if (ShowSoloTitle)
                                type="number"
                                @bind="_mapCurrency" />
                     </div>
+                    <div class="map-stat">
+                        <label for="mapScarabs">More Threads</label>
+                        <input id="mapScarabs"
+                               type="number"
+                               @bind="_mapScarabs" />
+                    </div>
 
                     <div class="map-stat">
                         <label for="mapDivCards">More Divination Cards</label>
@@ -1085,7 +1091,7 @@ else
                 if (_mapPackSize == 0)
                     _mapPackSize = ParseMapData(currentLine, "Monster Pack Size");
                 if (_mapScarabs == 0)
-                    _mapScarabs = ParseMapData(currentLine, "More Scarabs");
+                    _mapScarabs = ParseMapData(currentLine, "More Threads"); //scarabs reworked, hijack
                 if (_mapCurrency == 0)
                     _mapCurrency = ParseMapData(currentLine, "More Currency");
                 if (_mapDivCards == 0)
