@@ -639,14 +639,27 @@ else
                                      alt="@item.DisplayName"
                                      class="drop-button-icon" />
                             }
-                            <span>@item.DisplayName</span>
+                            <span class="@(UserSettings.EnableLadder && item.GetType() == typeof(Unique)
+                                  ? GetOwned(item.Name) == string.Empty
+                                    ? "text-success"
+                                    : GetOwned(item.Name) == "false"
+                                        ? "text-danger"
+                                        : ""
+                                  : "")">@item.DisplayName</span>
                         </div>
 
                         <div class="d-flex gap-1">
                             <button type="button"
                                     class="btn btn-sm btn-outline-success"
                                     @onclick="() => AddBonusItem(item, true)">
-                                Collected
+                                @if (TrackUncollectedItems)
+                                {
+                                    <span>Collected</span>
+                                }
+                                else
+                                {
+                                    <span>Add</span>
+                                }
                             </button>
 
                             @if (TrackUncollectedItems)
