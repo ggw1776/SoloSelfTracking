@@ -1,40 +1,62 @@
 ﻿@using SoloSelfTracking.Models
 @using SoloSelfTracking.Repositories
 @inject SettingsRepository Repository
+@rendermode InteractiveServer
 
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Solo Self Tracking</a>
+<div class="top-row ps-3 navbar navbar-dark @(IsCollapsed ? "collapsed" : "")">
+    <div class="nav-header-content">
+        @if (!IsCollapsed)
+        {
+            <a class="navbar-brand" href="">Solo Self Tracking</a>
+        }
+
+        <button class="nav-collapse-button"
+                @onclick="ToggleCollapse"
+                title="@(IsCollapsed ? "Expand navigation" : "Collapse navigation")"
+                aria-label="@(IsCollapsed ? "Expand navigation" : "Collapse navigation")">
+            @(IsCollapsed ? "›" : "‹")
+        </button>
     </div>
 </div>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+<div class="nav-scrollable @(IsCollapsed ? "collapsed" : "")">
     <nav class="nav flex-column">
+
         @if (StoredSettings != null && StoredSettings.EnableRegexDictionary)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="regex">
-                    <span class="bi bi-regex-fill-nav-menu" aria-hidden="true"></span> Regex
-                </NavLink>
-            </div>
-        }
-        @if (StoredSettings != null && StoredSettings.EnableLinkDirectory)
-        {
-            <div class="nav-item px-3">
-                <NavLink class="nav-link" href="links">
-                    <span class="bi bi-links-fill-nav-menu" aria-hidden="true"></span> Links
+                <NavLink class="nav-link" href="regex" title="Regex">
+                    <span class="bi bi-regex-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Regex</span>
+                    }
                 </NavLink>
             </div>
         }
 
-        
+        @if (StoredSettings != null && StoredSettings.EnableLinkDirectory)
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="links" title="Links">
+                    <span class="bi bi-links-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Links</span>
+                    }
+                </NavLink>
+            </div>
+        }
+
         @if (StoredSettings != null && StoredSettings.EnableMappingStrats)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="mapping">
-                    <span class="bi bi-mapping-fill-nav-menu" aria-hidden="true"></span> Mapping
+                <NavLink class="nav-link" href="mapping" title="Mapping">
+                    <span class="bi bi-mapping-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Mapping</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -42,8 +64,12 @@
         @if (StoredSettings != null && StoredSettings.EnableFates)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="fates">
-                    <span class="bi bi-fates-fill-nav-menu" aria-hidden="true"></span> Fates
+                <NavLink class="nav-link" href="fates" title="Fates">
+                    <span class="bi bi-fates-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Fates</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -51,8 +77,12 @@
         @if (StoredSettings != null && StoredSettings.EnableAnomaly)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="anomaly">
-                    <span class="bi bi-anomaly-fill-nav-menu" aria-hidden="true"></span> Anomaly Rush
+                <NavLink class="nav-link" href="anomaly" title="Anomaly Rush">
+                    <span class="bi bi-anomaly-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Anomaly Rush</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -60,8 +90,12 @@
         @if (StoredSettings != null && StoredSettings.EnableSimulacrum)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="simulacrum">
-                    <span class="bi bi-simu-fill-nav-menu" aria-hidden="true"></span> Simulacrum
+                <NavLink class="nav-link" href="simulacrum" title="Simulacrum">
+                    <span class="bi bi-simu-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Simulacrum</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -69,8 +103,12 @@
         @if (StoredSettings != null && StoredSettings.EnableSanctum)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="sanctum">
-                    <span class="bi bi-sanctum-fill-nav-menu" aria-hidden="true"></span> Sanctum
+                <NavLink class="nav-link" href="sanctum" title="Sanctum">
+                    <span class="bi bi-sanctum-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Sanctum</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -78,8 +116,12 @@
         @if (StoredSettings != null && StoredSettings.EnableIncursion)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="incursion-tracking">
-                    <span class="bi bi-incursion-fill-nav-menu" aria-hidden="true"></span> Incursion
+                <NavLink class="nav-link" href="incursion-tracking" title="Incursion">
+                    <span class="bi bi-incursion-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Incursion</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -87,8 +129,12 @@
         @if (StoredSettings != null && StoredSettings.EnableBlight)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="blight">
-                    <span class="bi bi-blight-fill-nav-menu" aria-hidden="true"></span> Blight
+                <NavLink class="nav-link" href="blight" title="Blight">
+                    <span class="bi bi-blight-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Blight</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -96,18 +142,25 @@
         @if (StoredSettings != null && StoredSettings.EnableHeist)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="heist">
-                    <span class="bi bi-heist-fill-nav-menu" aria-hidden="true"></span> Heist
+                <NavLink class="nav-link" href="heist" title="Heist">
+                    <span class="bi bi-heist-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Heist</span>
+                    }
                 </NavLink>
             </div>
         }
 
-        
         @if (StoredSettings != null && StoredSettings.EnableSyndicate)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="syndicate">
-                    <span class="bi bi-syndicate-fill-nav-menu" aria-hidden="true"></span> Syndicate
+                <NavLink class="nav-link" href="syndicate" title="Syndicate">
+                    <span class="bi bi-syndicate-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Syndicate</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -115,8 +168,12 @@
         @if (StoredSettings != null && StoredSettings.EnableLab)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="lab">
-                    <span class="bi bi-lab-fill-nav-menu" aria-hidden="true"></span> Labyrinth
+                <NavLink class="nav-link" href="lab" title="Labyrinth">
+                    <span class="bi bi-lab-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Labyrinth</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -124,8 +181,12 @@
         @if (StoredSettings != null && StoredSettings.EnableKingsmarchShipping)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="shipping">
-                    <span class="bi bi-shipping-fill-nav-menu" aria-hidden="true"></span> Shipping
+                <NavLink class="nav-link" href="shipping" title="Shipping">
+                    <span class="bi bi-shipping-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Shipping</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -133,8 +194,12 @@
         @if (StoredSettings != null && StoredSettings.EnableNightmares)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="nightmares">
-                    <span class="bi bi-nightmare-fill-nav-menu" aria-hidden="true"></span> Nightmares
+                <NavLink class="nav-link" href="nightmares" title="Nightmares">
+                    <span class="bi bi-nightmare-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Nightmares</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -142,8 +207,12 @@
         @if (StoredSettings != null && StoredSettings.EnableBosses)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="bosses">
-                    <span class="bi bi-normal-boss-fill-nav-menu" aria-hidden="true"></span> Bosses
+                <NavLink class="nav-link" href="bosses" title="Bosses">
+                    <span class="bi bi-normal-boss-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Bosses</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -151,8 +220,12 @@
         @if (StoredSettings != null && StoredSettings.EnableInviteBosses)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="invitation-bosses">
-                    <span class="bi bi-invite-boss-fill-nav-menu" aria-hidden="true"></span> Invite Bosses
+                <NavLink class="nav-link" href="invitation-bosses" title="Invite Bosses">
+                    <span class="bi bi-invite-boss-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Invite Bosses</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -160,18 +233,25 @@
         @if (StoredSettings != null && StoredSettings.EnableUbers)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="ubers">
-                    <span class="bi bi-uber-boss-fill-nav-menu" aria-hidden="true"></span> Ubers
+                <NavLink class="nav-link" href="ubers" title="Ubers">
+                    <span class="bi bi-uber-boss-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Ubers</span>
+                    }
                 </NavLink>
             </div>
         }
 
-        
         @if (StoredSettings != null && StoredSettings.EnableVaults)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="anomaly-vault">
-                    <span class="bi bi-anomaly-reward-fill-nav-menu" aria-hidden="true"></span> Anomaly Rewards
+                <NavLink class="nav-link" href="anomaly-vault" title="Anomaly Rewards">
+                    <span class="bi bi-anomaly-reward-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Anomaly Rewards</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -179,8 +259,12 @@
         @if (StoredSettings != null && StoredSettings.EnableMoralSupport)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="encouragement">
-                    <span class="bi bi-encouragement-fill-nav-menu" aria-hidden="true"></span> Moral Support
+                <NavLink class="nav-link" href="encouragement" title="Moral Support">
+                    <span class="bi bi-encouragement-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Moral Support</span>
+                    }
                 </NavLink>
             </div>
         }
@@ -188,42 +272,64 @@
         @if (StoredSettings != null && StoredSettings.EnableT0s)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="t0">
-                    <span class="bi bi-t0-fill-nav-menu" aria-hidden="true"></span> T0 Uniques
+                <NavLink class="nav-link" href="t0" title="T0 Uniques">
+                    <span class="bi bi-t0-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>T0 Uniques</span>
+                    }
                 </NavLink>
             </div>
         }
 
-        
         @if (StoredSettings != null && StoredSettings.EnableTimeline)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="history">
-                    <span class="bi bi-timeline-fill-nav-menu" aria-hidden="true"></span> History
+                <NavLink class="nav-link" href="history" title="History">
+                    <span class="bi bi-timeline-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>History</span>
+                    }
                 </NavLink>
             </div>
         }
 
-        
         @if (StoredSettings != null && StoredSettings.EnableLadder)
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="ladder">
-                    <span class="bi bi-ladder-fill-nav-menu" aria-hidden="true"></span> Ladder
+                <NavLink class="nav-link" href="ladder" title="Ladder">
+                    <span class="bi bi-ladder-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Ladder</span>
+                    }
                 </NavLink>
             </div>
         }
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="settings">
-                <span class="bi bi-settings-fill-nav-menu" aria-hidden="true"></span> Settings
+            <NavLink class="nav-link" href="settings" title="Settings">
+                <span class="bi bi-settings-fill-nav-menu" aria-hidden="true"></span>
+                @if (!IsCollapsed)
+                {
+                    <span>Settings</span>
+                }
             </NavLink>
         </div>
+
     </nav>
 </div>
 
-@code{
+@code {
     private Settings? StoredSettings;
+    private bool IsCollapsed = false;
+
+    private void ToggleCollapse()
+    {
+        IsCollapsed = !IsCollapsed;
+    }
+
     protected override async Task OnInitializedAsync()
     {
         StoredSettings = await Repository.GetAsync();
