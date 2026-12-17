@@ -727,7 +727,7 @@ else
     [Parameter]
     public bool CanTrackUncollectedItems { get; set; } = false;
 
-    
+
     [Parameter]
     public bool NoPackSize { get; set; } = false;
 
@@ -1351,6 +1351,10 @@ else
         var item = ItemIndex.FindItem(itemName);
         if (!UserSettings.EnableLadder || item == null || item.GetType() != typeof(Unique) || item.BaseType.ToString().Contains("Relic"))
             return string.Empty;
+
+
+        if (itemName.Contains("Screams of the Desiccated"))
+            itemName = "Screams of the Desiccated";
 
         return LadderRecords?.OwnedUniques?.Contains(itemName, StringComparer.OrdinalIgnoreCase) == true ? string.Empty : "unowned";
     }
