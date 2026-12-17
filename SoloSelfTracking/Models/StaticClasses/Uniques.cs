@@ -1378,5 +1378,7 @@ namespace SoloSelfTracking.Models.StaticClasses
         public static readonly Unique Cortex = new("Cortex", EItemType.Map);
 
         public static readonly Unique ThePlaceholder = new("The Placeholder", EItemType.HeavyBelt, "spell-book.svg");
+
+        public static readonly Unique UnwillingEmbrace = new("Unwilling Embrace", EItemType.BoneRing);
     }
 }

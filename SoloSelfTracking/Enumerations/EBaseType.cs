@@ -478,6 +478,7 @@
         AnarchicSpiritblade,
         Map,
         MyceliumCore,
-        TwilightRegalia
+        TwilightRegalia,
+        BoneRing
     }
 }
