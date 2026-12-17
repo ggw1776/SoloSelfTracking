@@ -1621,7 +1621,8 @@ else
             NotCollectedSelectedDrops.Add(key);
 
         CurrentMultidropRecords.Add(key);
-        BonusItemSearch = string.Empty;
+        if (!BonusItemSearch.Contains("Replica", StringComparison.InvariantCultureIgnoreCase)) //forseeable annoyance
+            BonusItemSearch = string.Empty;
 
         await JS.InvokeAsync<string?>("notificationUtilities.success", string.Format("{0} added to drop table.", item.DisplayName));
     }
