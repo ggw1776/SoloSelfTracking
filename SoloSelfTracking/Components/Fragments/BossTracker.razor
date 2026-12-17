@@ -639,14 +639,27 @@ else
                                      alt="@item.DisplayName"
                                      class="drop-button-icon" />
                             }
-                            <span>@item.DisplayName</span>
+                            <span class="@(UserSettings.EnableLadder && item.GetType() == typeof(Unique)
+                                  ? GetOwned(item.Name) == string.Empty
+                                    ? "text-success"
+                                    : GetOwned(item.Name) == "false"
+                                        ? "text-danger"
+                                        : ""
+                                  : "")">@item.DisplayName</span>
                         </div>
 
                         <div class="d-flex gap-1">
                             <button type="button"
                                     class="btn btn-sm btn-outline-success"
                                     @onclick="() => AddBonusItem(item, true)">
-                                Collected
+                                @if (TrackUncollectedItems)
+                                {
+                                    <span>Collected</span>
+                                }
+                                else
+                                {
+                                    <span>Add</span>
+                                }
                             </button>
 
                             @if (TrackUncollectedItems)
@@ -727,7 +740,7 @@ else
     [Parameter]
     public bool CanTrackUncollectedItems { get; set; } = false;
 
-    
+
     [Parameter]
     public bool NoPackSize { get; set; } = false;
 
@@ -1352,6 +1365,10 @@ else
         if (!UserSettings.EnableLadder || item == null || item.GetType() != typeof(Unique) || item.BaseType.ToString().Contains("Relic"))
             return string.Empty;
 
+
+        if (itemName.Contains("Screams of the Desiccated"))
+            itemName = "Screams of the Desiccated";
+
         return LadderRecords?.OwnedUniques?.Contains(itemName, StringComparer.OrdinalIgnoreCase) == true ? string.Empty : "unowned";
     }
 
@@ -1617,6 +1634,8 @@ else
             NotCollectedSelectedDrops.Add(key);
 
         CurrentMultidropRecords.Add(key);
+        if (!BonusItemSearch.Contains("Replica", StringComparison.InvariantCultureIgnoreCase)) //forseeable annoyance
+            BonusItemSearch = string.Empty;
 
         await JS.InvokeAsync<string?>("notificationUtilities.success", string.Format("{0} added to drop table.", item.DisplayName));
     }
