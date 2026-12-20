@@ -1,0 +1,1198 @@
+﻿@page "/inventory-test"
+@implements IAsyncDisposable
+
+@using Microsoft.JSInterop
+@using SoloSelfTracking.Interfaces
+@using SoloSelfTracking.Models.Inventory
+
+@rendermode InteractiveServer
+
+@inject IInventoryScanningService Scanner
+@inject IJSRuntime JS
+@inject IInventoryItemRecognitionService ItemRecognitionService
+
+<h3>Inventory Recognition Test</h3>
+
+<p>Copy an inventory screenshot and press Ctrl+V to scan it.</p>
+
+<div class="scan-settings">
+    <div class="scan-setting">
+        <label>Occupancy Threshold</label>
+        <input type="number"
+               class="form-control form-control-sm"
+               min="0"
+               max="1"
+               step="0.01"
+               @bind="OccupancyThreshold" />
+    </div>
+
+    <div class="scan-setting">
+        <label>Minimum OCR Confidence</label>
+        <input type="number"
+               class="form-control form-control-sm"
+               min="0"
+               max="1"
+               step="0.01"
+               @bind="MinimumStackCountConfidence" />
+    </div>
+
+    <div class="scan-setting">
+        <label>Minimum Item Similarity</label>
+        <input type="number"
+               class="form-control form-control-sm"
+               min="0"
+               max="1"
+               step="0.01"
+               @bind="MinimumItemRecognitionSimilarity" />
+    </div>
+
+    <div class="scan-setting">
+        <label>Minimum Recognition Margin</label>
+        <input type="number"
+               class="form-control form-control-sm"
+               min="0"
+               max="1"
+               step="0.01"
+               @bind="MinimumItemRecognitionMargin" />
+    </div>
+
+    <div class="scan-setting">
+        <label>Recognition Candidates</label>
+        <input type="number"
+               class="form-control form-control-sm"
+               min="2"
+               max="20"
+               @bind="MaximumRecognitionCandidates" />
+    </div>
+
+    <div class="scan-setting scan-setting-checkbox">
+        <label>
+            <input type="checkbox"
+                   @bind="EnableItemRecognition" />
+
+            Enable Item Recognition
+        </label>
+    </div>
+
+    <button class="btn btn-outline-secondary btn-sm"
+            disabled="@(IsScanning || LastImageBytes == null)"
+            @onclick="Rescan">
+        Rescan Image
+    </button>
+    <div class="scan-setting scan-setting-checkbox">
+        <label>
+            <input type="checkbox"
+                   @bind="AutoDetectGrid" />
+
+            Auto Detect Grid
+        </label>
+    </div>
+
+    <div class="scan-setting">
+        <label>Minimum Grid Coverage</label>
+
+        <input type="number"
+               class="form-control form-control-sm"
+               min="0.1"
+               max="1"
+               step="0.01"
+               @bind="MinimumGridCoverage" />
+    </div>
+
+    <div class="scan-setting">
+        <label>Minimum Grid Detection Score</label>
+
+        <input type="number"
+               class="form-control form-control-sm"
+               min="0"
+               max="1"
+               step="0.01"
+               @bind="MinimumGridDetectionScore" />
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(ScanError))
+{
+    <div class="alert alert-danger">
+        @ScanError
+    </div>
+}
+
+@if (IsScanning)
+{
+    <p>Scanning inventory...</p>
+}
+
+@if (!string.IsNullOrEmpty(ImageDataUrl))
+{
+    <div class="overlay-controls">
+        <label>
+            <input type="checkbox"
+                   @bind="ShowOverlay" />
+            Overlay
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   @bind="ShowOccupancyScores" />
+            Occupancy Scores
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   @bind="ShowStackCounts" />
+            Stack Counts
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   @bind="ShowItemNames" />
+            Item Names
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   @bind="ShowRecognitionScores" />
+            Recognition Scores
+        </label>
+    </div>
+
+    <div class="inventory-preview">
+        <img src="@ImageDataUrl"
+             alt="Inventory screenshot" />
+
+        @if (ScanResult != null && ShowOverlay)
+        {
+            <svg class="inventory-overlay"
+                 viewBox="@($"0 0 {ScanResult.ImageWidth} {ScanResult.ImageHeight}")"
+                 preserveAspectRatio="none">
+
+                @foreach (var slot in ScanResult.Slots)
+                {
+                    <rect x="@slot.X"
+                          y="@slot.Y"
+                          width="@slot.Width"
+                          height="@slot.Height"
+                          fill="@GetSlotFill(slot)"
+                          stroke="@GetSlotStroke(slot)"
+                          stroke-width="@(slot.IsItemOriginCandidate ? 2 : 1)" />
+
+                    @if (ShowOccupancyScores)
+                    {
+                        <foreignObject x="@(slot.X + 4)"
+                                       y="@(slot.Y + 2)"
+                                       width="40"
+                                       height="16">
+
+                            <div xmlns="http://www.w3.org/1999/xhtml"
+                                 class="occupancy-label">
+                                @slot.OccupancyScore.ToString("0.00")
+                            </div>
+
+                        </foreignObject>
+                    }
+
+                    @if (ShowStackCounts && slot.StackCount.HasValue)
+                    {
+                        <foreignObject x="@(slot.X + slot.Width - 35)"
+                                       y="@(slot.Y + slot.Height - 20)"
+                                       width="32"
+                                       height="18">
+
+                            <div xmlns="http://www.w3.org/1999/xhtml"
+                                 class="stack-count-label">
+                                @slot.StackCount
+                            </div>
+
+                        </foreignObject>
+                    }
+
+                    @if (ShowItemNames && slot.RecognizedItem != null)
+                    {
+                        <foreignObject x="@(slot.X + 2)"
+                                       y="@(slot.Y + 20)"
+                                       width="@(slot.Width - 4)"
+                                       height="@(slot.Height - 22)">
+
+                            <div xmlns="http://www.w3.org/1999/xhtml"
+                                 class="recognized-item-label">
+                                @slot.RecognizedItem.Name
+                            </div>
+
+                        </foreignObject>
+                    }
+
+                    @if (ShowRecognitionScores &&
+                         slot.IsItemOriginCandidate &&
+                         slot.RecognitionCandidates.Count > 0)
+                    {
+                        <foreignObject x="@(slot.X + slot.Width - 42)"
+                                       y="@(slot.Y + 2)"
+                                       width="40"
+                                       height="16">
+
+                            <div xmlns="http://www.w3.org/1999/xhtml"
+                                 class="recognition-score-label">
+                                @slot.RecognitionCandidates[0].Similarity.ToString("P0")
+                            </div>
+
+                        </foreignObject>
+                    }
+                }
+            </svg>
+        }
+    </div>
+
+    <div class="overlay-legend">
+        <div class="legend-entry">
+            <span class="legend-color legend-empty"></span>
+            Empty
+        </div>
+
+        <div class="legend-entry">
+            <span class="legend-color legend-occupied"></span>
+            Occupied
+        </div>
+
+        <div class="legend-entry">
+            <span class="legend-color legend-candidate"></span>
+            Item Origin
+        </div>
+
+        <div class="legend-entry">
+            <span class="legend-color legend-recognized"></span>
+            Recognized
+        </div>
+    </div>
+}
+
+@if (ScanResult != null)
+{
+    <h4 class="mt-4">Scan Summary</h4>
+
+    <div class="scan-summary">
+        <div class="summary-entry">
+            <span class="summary-label">Occupied Slots</span>
+
+            <span class="summary-value">
+                @ScanResult.OccupiedSlotCount /
+                @ScanResult.Slots.Count
+            </span>
+        </div>
+
+        <div class="summary-entry">
+            <span class="summary-label">Item Origins</span>
+
+            <span class="summary-value">
+                @ScanResult.ItemOriginCount
+            </span>
+        </div>
+
+        <div class="summary-entry">
+            <span class="summary-label">Recognized Items</span>
+
+            <span class="summary-value text-success">
+                @ScanResult.RecognizedItemCount
+            </span>
+        </div>
+
+        <div class="summary-entry">
+            <span class="summary-label">Unrecognized Items</span>
+
+            <span class="summary-value text-danger">
+                @ScanResult.UnrecognizedItemCount
+            </span>
+        </div>
+
+        <div class="summary-entry">
+            <span class="summary-label">Reference Images</span>
+
+            <span class="summary-value">
+                @(EnableItemRecognition
+                    ? ItemRecognitionService.ReferenceCount.ToString("N0")
+                    : "Disabled")
+            </span>
+        </div>
+
+        <div class="summary-entry">
+            <span class="summary-label">Scan Duration</span>
+
+            <span class="summary-value">
+                @ScanDuration.TotalMilliseconds.ToString("N0") ms
+            </span>
+        </div>
+        <div class="summary-entry">
+            <span class="summary-label">Grid Origin</span>
+
+            <span class="summary-value">
+                @ScanResult.GridX, @ScanResult.GridY
+            </span>
+        </div>
+
+        <div class="summary-entry">
+            <span class="summary-label">Grid Dimensions</span>
+
+            <span class="summary-value">
+                @ScanResult.GridWidth × @ScanResult.GridHeight
+            </span>
+        </div>
+
+        <div class="summary-entry">
+            <span class="summary-label">Cell Dimensions</span>
+
+            <span class="summary-value">
+                @ScanResult.CellWidth.ToString("F2") ×
+                @ScanResult.CellHeight.ToString("F2")
+            </span>
+        </div>
+    </div>
+
+    <div class="section-heading mt-4">
+        <h4>Item Recognition Results</h4>
+
+        <label>
+            <input type="checkbox"
+                   @bind="OnlyShowUnrecognized" />
+
+            Only Show Unrecognized
+        </label>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Cell</th>
+                    <th>Recognized Item</th>
+                    <th>Stack Count</th>
+                    <th>Similarity</th>
+                    <th>Margin</th>
+                    <th>Alternative Matches</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var slot in VisibleItemOrigins)
+                {
+                    var best = slot.RecognitionCandidates.FirstOrDefault();
+                    var margin = GetRecognitionMargin(slot);
+
+                    <tr>
+                        <td>
+                            <div class="cell-coordinates">
+                                <span>Row: @slot.Row</span>
+                                <span>Col: @slot.Column</span>
+                            </div>
+                        </td>
+
+                        <td>
+                            @if (slot.RecognizedItem is { } item)
+                            {
+                                <div class="recognition-item">
+                                    <img src="@item.ImagePath"
+                                         class="recognition-icon"
+                                         alt="@item.Name" />
+
+                                    <div>
+                                        <div class="recognized-name">
+                                            @item.Name
+                                        </div>
+
+                                        <div class="item-metadata">
+                                            @item.Category
+                                            ·
+                                            @item.WidthInCells × @item.HeightInCells
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-danger">
+                                    Unrecognized
+                                </div>
+
+                                @if (best != null)
+                                {
+                                    <div class="item-metadata">
+                                        Best match: @best.Name
+                                    </div>
+                                }
+
+                                <div class="rejection-reason">
+                                    @GetRejectionReason(slot)
+                                </div>
+                            }
+                        </td>
+
+                        <td>
+                            <div>
+                                @(slot.StackCount?.ToString() ?? "-")
+                            </div>
+
+                            @if (slot.StackCountConfidence.HasValue)
+                            {
+                                <small class="item-metadata">
+                                    @slot.StackCountConfidence.Value.ToString("P1")
+                                    OCR
+                                </small>
+                            }
+                        </td>
+
+                        <td>
+                            @if (best != null)
+                            {
+                                <div class="similarity-container">
+                                    <span class="@(slot.RecognizedItem != null
+                                          ? "text-success"
+                                          : "text-warning")">
+
+                                        @best.Similarity.ToString("P1")
+                                    </span>
+
+                                    <div class="similarity-track">
+                                        <div class="similarity-fill"
+                                             style="@GetSimilarityStyle(best.Similarity)">
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+
+                        <td>
+                            @if (margin.HasValue)
+                            {
+                                <span class="@(margin.Value >= MinimumItemRecognitionMargin
+                                      ? "text-success"
+                                      : "text-danger")">
+
+                                    @margin.Value.ToString("P1")
+                                </span>
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+
+                        <td>
+                            <div class="recognition-candidates">
+                                @foreach (var candidate in slot.RecognitionCandidates)
+                                {
+                                    bool accepted =
+                                        slot.RecognizedItem?.ImagePath ==
+                                        candidate.ImagePath;
+
+                                    <div class="recognition-candidate @(accepted
+                                         ? "accepted-candidate"
+                                         : "")">
+
+                                        <img src="@candidate.ImagePath"
+                                             class="recognition-icon-small"
+                                             alt="@candidate.Name" />
+
+                                        <div class="candidate-details">
+                                            <span>
+                                                @candidate.Name
+                                            </span>
+
+                                            <small class="item-metadata">
+                                                @candidate.Category
+                                                ·
+                                                @candidate.WidthInCells × @candidate.HeightInCells
+                                            </small>
+                                        </div>
+
+                                        <span class="candidate-score">
+                                            @candidate.Similarity.ToString("P1")
+                                        </span>
+                                    </div>
+                                }
+
+                                @if (slot.RecognitionCandidates.Count == 0)
+                                {
+                                    <span class="item-metadata">
+                                        No candidates
+                                    </span>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <details class="slot-diagnostics mt-4">
+        <summary>
+            Inventory Slot Diagnostics
+            (@ScanResult.Slots.Count slots)
+        </summary>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-sm table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Row</th>
+                        <th>Column</th>
+                        <th>Occupied</th>
+                        <th>Item Origin</th>
+                        <th>Occupancy Score</th>
+                        <th>Stack Count</th>
+                        <th>OCR Confidence</th>
+                        <th>Recognized Item</th>
+                        <th>Similarity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var slot in ScanResult.Slots)
+                    {
+                        <tr>
+                            <td>@slot.Row</td>
+                            <td>@slot.Column</td>
+
+                            <td class="@(slot.IsOccupied
+                                ? "text-success"
+                                : "text-muted")">
+
+                                @slot.IsOccupied
+                            </td>
+
+                            <td class="@(slot.IsItemOriginCandidate
+                                ? "text-warning"
+                                : "text-muted")">
+
+                                @slot.IsItemOriginCandidate
+                            </td>
+
+                            <td>
+                                @slot.OccupancyScore.ToString("P1")
+                            </td>
+
+                            <td>
+                                @(slot.StackCount?.ToString() ?? "-")
+                            </td>
+
+                            <td>
+                                @(slot.StackCountConfidence?.ToString("P1") ?? "-")
+                            </td>
+
+                            <td>
+                                @(slot.RecognizedItem?.Name ?? "-")
+                            </td>
+
+                            <td>
+                                @(slot.RecognizedItem?.Similarity.ToString("P1") ?? "-")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </details>
+}
+
+<style>
+    .scan-settings {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 12px;
+        padding: 14px;
+        margin-bottom: 16px;
+        background: #191715;
+        border: 1px solid #514334;
+        border-radius: 3px;
+    }
+
+    .scan-setting {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 130px;
+    }
+
+        .scan-setting label {
+            color: #b89a5a;
+            font-size: 12px;
+        }
+
+        .scan-setting input[type="number"] {
+            width: 100%;
+            max-width: 170px;
+            background: #11100f;
+            color: #d4c8b0;
+            border: 1px solid #514334;
+        }
+
+    .scan-setting-checkbox {
+        justify-content: center;
+        min-height: 31px;
+    }
+
+    .overlay-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 10px;
+        color: #d4c8b0;
+        font-size: 13px;
+    }
+
+        .overlay-controls label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+    .inventory-preview {
+        position: relative;
+        width: 100%;
+        max-width: 872px;
+        line-height: 0;
+        overflow: hidden;
+        border: 1px solid #514334;
+        background: #11100f;
+    }
+
+        .inventory-preview img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+    .inventory-overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .occupancy-label,
+    .stack-count-label,
+    .recognized-item-label,
+    .recognition-score-label {
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        line-height: 1.15;
+        text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    .occupancy-label {
+        color: #ffffff;
+        font-size: 10px;
+    }
+
+    .stack-count-label {
+        color: #ffe66d;
+        font-size: 16px;
+        text-align: right;
+    }
+
+    .recognized-item-label {
+        color: #eee1c5;
+        font-size: 10px;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .recognition-score-label {
+        color: #8dc9ff;
+        font-size: 10px;
+        text-align: right;
+    }
+
+    .overlay-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 10px;
+        font-size: 12px;
+        color: #d4c8b0;
+    }
+
+    .legend-entry {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .legend-color {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border: 1px solid;
+        border-radius: 2px;
+    }
+
+    .legend-empty {
+        background: rgba(220, 50, 50, 0.15);
+        border-color: #ff5555;
+    }
+
+    .legend-occupied {
+        background: rgba(40, 200, 80, 0.15);
+        border-color: #39ff70;
+    }
+
+    .legend-candidate {
+        background: rgba(220, 170, 50, 0.22);
+        border-color: #e9b949;
+    }
+
+    .legend-recognized {
+        background: rgba(60, 140, 255, 0.22);
+        border-color: #6ab4ff;
+    }
+
+    .scan-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        padding: 16px;
+        background: #211e1b;
+        border: 1px solid #514334;
+        border-radius: 3px;
+    }
+
+    .summary-entry {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 110px;
+    }
+
+    .summary-label {
+        color: #a69b88;
+        font-size: 12px;
+    }
+
+    .summary-value {
+        color: #eee1c5;
+        font-size: 20px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+        .section-heading h4 {
+            margin: 0;
+        }
+
+        .section-heading label {
+            font-size: 13px;
+            color: #d4c8b0;
+        }
+
+    .cell-coordinates {
+        display: flex;
+        flex-direction: column;
+        white-space: nowrap;
+        font-size: 12px;
+        color: #a69b88;
+    }
+
+    .recognition-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 180px;
+    }
+
+    .recognition-icon {
+        width: 54px;
+        height: 54px;
+        object-fit: contain;
+        flex-shrink: 0;
+        background: #11100f;
+        border: 1px solid #514334;
+        border-radius: 3px;
+    }
+
+    .recognized-name {
+        color: #eee1c5;
+        font-weight: 500;
+    }
+
+    .item-metadata {
+        color: #a69b88;
+        font-size: 11px;
+    }
+
+    .rejection-reason {
+        color: #b89a5a;
+        font-size: 11px;
+        margin-top: 4px;
+    }
+
+    .similarity-container {
+        min-width: 80px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .similarity-track {
+        height: 4px;
+        margin-top: 5px;
+        background: #38312a;
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    .similarity-fill {
+        height: 100%;
+        border-radius: 2px;
+    }
+
+    .recognition-candidates {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 240px;
+    }
+
+    .recognition-candidate {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 8px;
+        background: #191715;
+        border: 1px solid #38312a;
+        border-radius: 3px;
+        font-size: 12px;
+    }
+
+        .recognition-candidate.accepted-candidate {
+            background: rgba(102, 128, 90, 0.12);
+            border-color: #66805a;
+        }
+
+    .recognition-icon-small {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    .candidate-details {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .candidate-score {
+        margin-left: auto;
+        padding-left: 12px;
+        color: #b89a5a;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .slot-diagnostics {
+        padding: 12px;
+        background: #191715;
+        border: 1px solid #514334;
+        border-radius: 3px;
+    }
+
+        .slot-diagnostics summary {
+            color: #b89a5a;
+            cursor: pointer;
+            user-select: none;
+        }
+</style>
+
+@code {
+    private InventoryScanResult? ScanResult;
+
+    private string? ImageDataUrl;
+    private string? ScanError;
+
+    private byte[]? LastImageBytes;
+
+    private bool IsScanning;
+
+    private TimeSpan ScanDuration;
+
+    // Scan configuration
+    private double OccupancyThreshold = 0.25;
+    private double MinimumStackCountConfidence = 0.35;
+
+    private bool EnableItemRecognition = true;
+    private double MinimumItemRecognitionSimilarity = 0.85;
+    private double MinimumItemRecognitionMargin = 0.001;
+    private int MaximumRecognitionCandidates = 3;
+
+    // Display configuration
+    private bool ShowOverlay = true;
+    private bool ShowOccupancyScores = true;
+    private bool ShowStackCounts = true;
+    private bool ShowItemNames = true;
+    private bool ShowRecognitionScores = true;
+    private bool AutoDetectGrid = true;
+
+    private double MinimumGridCoverage = 0.80;
+
+    private double MinimumGridDetectionScore = 0.15;
+    private bool OnlyShowUnrecognized;
+
+    private IJSObjectReference? _module;
+    private DotNetObjectReference<TestPage>? _dotNetReference;
+
+    private IEnumerable<InventorySlotResult> VisibleItemOrigins =>
+        ScanResult == null
+            ? Enumerable.Empty<InventorySlotResult>()
+            : ScanResult.ItemOrigins.Where(slot =>
+                !OnlyShowUnrecognized ||
+                slot.RecognizedItem == null);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        _module = await JS.InvokeAsync<IJSObjectReference>(
+            "import", "./js/pastehelper.js");
+
+        _dotNetReference = DotNetObjectReference.Create(this);
+
+        await _module.InvokeVoidAsync(
+            "attachPasteHandler", _dotNetReference);
+    }
+
+    [JSInvokable]
+    public async Task HandlePastedImage(
+        byte[] imageBytes,
+        string contentType)
+    {
+        if (IsScanning)
+            return;
+
+        if (!contentType.StartsWith(
+            "image/", StringComparison.OrdinalIgnoreCase))
+        {
+            ScanError = "Clipboard content is not an image.";
+
+            await InvokeAsync(StateHasChanged);
+            return;
+        }
+
+        if (imageBytes.Length > 20 * 1024 * 1024)
+        {
+            ScanError = "Image exceeds the 20 MB size limit.";
+
+            await InvokeAsync(StateHasChanged);
+            return;
+        }
+
+        LastImageBytes = imageBytes;
+
+        ImageDataUrl =
+            $"data:{contentType};base64,{Convert.ToBase64String(imageBytes)}";
+
+        await ScanImage(imageBytes);
+    }
+
+    private async Task Rescan()
+    {
+        if (LastImageBytes == null || IsScanning)
+            return;
+
+        await ScanImage(LastImageBytes);
+    }
+
+    private async Task ScanImage(byte[] imageBytes)
+    {
+        if (IsScanning)
+            return;
+
+        IsScanning = true;
+        ScanError = null;
+        ScanResult = null;
+        ScanDuration = TimeSpan.Zero;
+
+        await InvokeAsync(StateHasChanged);
+
+        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+
+        try
+        {
+            await using var stream = new MemoryStream(imageBytes);
+
+            var profile = new InventoryScanProfile
+            {
+                GridX = 15,
+                GridY = 23,
+                GridWidth = 840,
+                GridHeight = 350,
+
+                Columns = 12,
+                Rows = 5,
+
+                InsetRatio = 0.10,
+                OccupancyThreshold = OccupancyThreshold,
+
+                CountCropX = 0.05,
+                CountCropY = 0.03,
+                CountCropWidth = 0.45,
+                CountCropHeight = 0.35,
+
+                MinimumStackCountConfidence =
+                    MinimumStackCountConfidence,
+
+                EnableItemRecognition =
+                    EnableItemRecognition,
+
+                MinimumItemRecognitionSimilarity =
+                    MinimumItemRecognitionSimilarity,
+
+                MinimumItemRecognitionMargin =
+                    MinimumItemRecognitionMargin,
+
+                MaximumRecognitionCandidates =
+                    MaximumRecognitionCandidates,
+                ReferenceImageWidth = 872,
+                ReferenceImageHeight = 391,
+                ScaleGridToImage = true,
+                AutoDetectGrid = AutoDetectGrid,
+
+                MinimumGridCoverage = MinimumGridCoverage,
+
+                MinimumGridDetectionScore = MinimumGridDetectionScore,
+            };
+
+            ScanResult = await Scanner.ScanAsync(stream, profile);
+        }
+        catch (Exception ex)
+        {
+            ScanError = ex.Message;
+        }
+        finally
+        {
+            stopwatch.Stop();
+
+            ScanDuration = stopwatch.Elapsed;
+            IsScanning = false;
+
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private static string GetSlotFill(InventorySlotResult slot)
+    {
+        if (slot.RecognizedItem != null)
+            return "rgba(60, 140, 255, 0.22)";
+
+        if (slot.IsPartOfRecognizedItem)
+            return "rgba(60, 140, 255, 0.08)";
+
+        if (slot.IsItemOriginCandidate)
+            return "rgba(220, 170, 50, 0.22)";
+
+        if (!slot.IsOccupied)
+            return "rgba(220, 50, 50, 0.15)";
+
+        return "rgba(40, 200, 80, 0.15)";
+    }
+
+    private static string GetSlotStroke(InventorySlotResult slot)
+    {
+        if (slot.RecognizedItem != null)
+            return "#6ab4ff";
+
+        if (slot.IsPartOfRecognizedItem)
+            return "#416a99";
+
+        if (slot.IsItemOriginCandidate)
+            return "#e9b949";
+
+        if (!slot.IsOccupied)
+            return "#ff5555";
+
+        return "#39ff70";
+    }
+
+    private static double? GetRecognitionMargin(
+        InventorySlotResult slot)
+    {
+        if (slot.RecognitionCandidates.Count < 2)
+            return null;
+
+        return slot.RecognitionCandidates[0].Similarity -
+               slot.RecognitionCandidates[1].Similarity;
+    }
+
+    private string GetRejectionReason(InventorySlotResult slot)
+    {
+        if (!EnableItemRecognition)
+            return "Item recognition disabled.";
+
+        if (slot.RecognitionCandidates.Count == 0)
+            return "No matching reference images.";
+
+        var best = slot.RecognitionCandidates[0];
+
+        if (best.Similarity < MinimumItemRecognitionSimilarity)
+            return "Similarity below threshold.";
+
+        var margin = GetRecognitionMargin(slot);
+
+        if (margin.HasValue &&
+            margin.Value < MinimumItemRecognitionMargin)
+        {
+            return "Insufficient separation between matches.";
+        }
+
+        return "Match not accepted.";
+    }
+
+    private static string GetSimilarityStyle(double similarity)
+    {
+        similarity = Math.Clamp(similarity, 0, 1);
+
+        string color = similarity switch
+        {
+            >= 0.90 => "#66805a",
+            >= 0.80 => "#b89a5a",
+            _ => "#8f302b"
+        };
+
+        string percentage = (similarity * 100).ToString(
+            "0.##",
+            System.Globalization.CultureInfo.InvariantCulture);
+
+        return $"width: {percentage}%; background: {color};";
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_module != null)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("detachPasteHandler");
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // Blazor circuit already disconnected.
+            }
+        }
+
+        _dotNetReference?.Dispose();
+    }
+}
