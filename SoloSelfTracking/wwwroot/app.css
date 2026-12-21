@@ -2623,3 +2623,43 @@ min-width:250px;
         height: 32px;
         object-fit: contain;
     }
+
+.drop-tier-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 3px;
+    padding: 1px 3px;
+    margin: 2px;
+    font-size: 10px;
+    font-weight: 300;
+    line-height: 1;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    background: var(--poe-bg, #11100f);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.drop-tier-0 {
+    color: #e5bc62;
+}
+
+.drop-tier-1 {
+    color: #d38b4d;
+}
+
+.drop-tier-2 {
+    color: #b985c9;
+}
+
+.drop-tier-3 {
+    color: #7e9fc4;
+}
+
+.drop-tier-4 {
+    color: #8ca67b;
+}
+
+.drop-tier-5 {
+    color: #8c857b;
+}
