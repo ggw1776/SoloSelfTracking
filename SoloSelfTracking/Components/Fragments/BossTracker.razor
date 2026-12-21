@@ -768,7 +768,7 @@ else
     private int _mapDivCards = 0;
     private int _mapMaps = 0;
     private int _mapAtlasDrops = 0;
-    private int _wings = 0;
+    private int _wings = 1;
     private int _abyssThreads = 0;
     private int _betrayalThreads = 0;
     private int _breachThreads = 0;
@@ -1139,7 +1139,7 @@ else
                     _mapMaps = ParseMapData(currentLine, "More Maps");
                 if (_mapAtlasDrops == 0)
                     _mapAtlasDrops = ParseMapData(currentLine, "Atlas Drops");
-                if (_wings == 0)
+                if (_wings <= 1)
                     _wings = ParseWingsData(currentLine);
                 currentLineIndex++;
             }
@@ -1303,7 +1303,7 @@ else
         _mapDivCards = 0;
         _mapMaps = 0;
         _mapAtlasDrops = 0;
-        _wings = 0;
+        _wings = 1;
     }
 
 
