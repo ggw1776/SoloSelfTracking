@@ -27,7 +27,7 @@
                    placeholder="Account name-discriminator" />
             <button class="btn btn-primary"
                     @onclick="LoadLeaguesAsync"
-                    disabled="@string.IsNullOrWhiteSpace(UserId)">
+                    disabled="@(IsLoading || string.IsNullOrWhiteSpace(UserId))">
                 Load Leagues
             </button>
         </div>
@@ -69,6 +69,7 @@
             <LinkPreview Url="@LadderProfileUrl" />
             <br />
             <p>@OwnershipData.Count entries downloaded.</p>
+            <p>@ItemTierCount item tiers synchronized.</p>
             <p>Last Updated: @LastUpdated.ToLocalTime()</p>
             <p>Paste an item on this page to check if it has been collected.</p>
 
@@ -120,6 +121,7 @@
     private Item MatchedItem = null;
 
     private string LadderProfileUrl { get; set; } = string.Empty;
+    private int ItemTierCount { get; set; }
 
 
     protected override async Task OnInitializedAsync()
@@ -130,6 +132,7 @@
         SelectedLeague = LadderData.League;
         OwnershipData = LadderData.OwnedUniques;
         LastUpdated = LadderData.LastUpdate;
+        ItemTierCount = (await LadderRepository.GetItemTierDictionaryAsync()).Count;
         if (OwnershipData.Count > 0)
             SetLadderProfileUrl();
     }
@@ -184,38 +187,59 @@
 
     private async Task DownloadOwnershipAsync()
     {
-        if (string.IsNullOrWhiteSpace(SelectedLeague))
+        if (IsLoading || string.IsNullOrWhiteSpace(SelectedLeague))
             return;
-
 
         var lastUpdateDiff = DateTime.UtcNow - LastUpdated;
         if (lastUpdateDiff < TimeSpan.FromMinutes(5))
         {
-            ErrorMessage = string.Format("Please wait {0} seconds between requests", (int)(TimeSpan.FromMinutes(5) - lastUpdateDiff).TotalSeconds);
+            ErrorMessage = string.Format("Please wait {0} seconds between requests",(int)(TimeSpan.FromMinutes(5) - lastUpdateDiff).TotalSeconds);
             return;
         }
 
         IsLoading = true;
         ErrorMessage = string.Empty;
-        OwnershipData.Clear();
 
         try
         {
-            var result = await PoELadder.GetFilteredUserOwnershipAsync(UserId.Trim(), SelectedLeague, "owned", "active");
-            OwnershipData = LadderRecord.ExtractOwnership(result);
-            LadderData = new LadderRecord()
+            var username = UserId.Trim();
+            var league = SelectedLeague;
+
+            var result = await PoELadder.GetFilteredUserOwnershipAsync(
+                username,
+                league,
+                "owned",
+                "active");
+
+            var ownership = LadderRecord.ExtractOwnership(result);
+
+            var uniqueItems = await PoELadder.GetUniqueItemTiersAsync(league);
+            var curioItems = await PoELadder.GetCurioItemTiersAsync();
+
+            await LadderRepository.UpsertItemTiersAsync(
+                uniqueItems.Concat(curioItems));
+
+            var ladderData = new LadderRecord()
             {
                 LastUpdate = DateTime.UtcNow,
-                Username = UserId,
-                League = SelectedLeague,
-                OwnedUniques = OwnershipData
+                Username = username,
+                League = league,
+                OwnedUniques = ownership
             };
-            await LadderRepository.SaveAsync(LadderData);
+
+            await LadderRepository.SaveAsync(ladderData);
+
+            LadderData = ladderData;
+            OwnershipData = ownership;
+            LastUpdated = ladderData.LastUpdate;
+
+            ItemTierCount = (await LadderRepository.GetItemTierDictionaryAsync()).Count;
+
             SetLadderProfileUrl();
         }
         catch (Exception ex)
         {
-            ErrorMessage = $"Failed to download ownership data: {ex.Message}";
+            ErrorMessage = $"Failed to download ladder data: {ex.Message}";
         }
         finally
         {

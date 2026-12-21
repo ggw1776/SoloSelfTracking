@@ -49,4 +49,73 @@ public class LadderRepository
 
         await db.SaveChangesAsync();
     }
+
+    public async Task<List<LadderItemTier>> GetItemTiersAsync()
+    {
+        await using var db = await _contextFactory.CreateDbContextAsync();
+
+        return await db.Set<LadderItemTier>()
+            .AsNoTracking()
+            .ToListAsync();
+    }
+
+    public async Task<int?> GetItemTierAsync(string name)
+    {
+        await using var db = await _contextFactory.CreateDbContextAsync();
+
+        return await db.Set<LadderItemTier>()
+            .Where(x => x.Name == name)
+            .Select(x => (int?)x.Tier)
+            .FirstOrDefaultAsync();
+    }
+
+    public async Task<Dictionary<string, int>> GetItemTierDictionaryAsync()
+    {
+        await using var db = await _contextFactory.CreateDbContextAsync();
+
+        return await db.Set<LadderItemTier>()
+            .AsNoTracking()
+            .ToDictionaryAsync(
+                x => x.Name,
+                x => x.Tier,
+                StringComparer.OrdinalIgnoreCase
+            );
+    }
+
+    public async Task UpsertItemTiersAsync(
+    IEnumerable<LadderItemTier> items)
+    {
+        await using var db = await _contextFactory.CreateDbContextAsync();
+
+        var incoming = items
+            .Where(x => !string.IsNullOrWhiteSpace(x.Name))
+            .GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(x => x.Last())
+            .ToList();
+
+        var existing = await db.Set<LadderItemTier>()
+            .ToDictionaryAsync(
+                x => x.Name,
+                StringComparer.OrdinalIgnoreCase
+            );
+
+        foreach (var item in incoming)
+        {
+            if (existing.TryGetValue(item.Name, out var stored))
+            {
+                if (stored.Tier != item.Tier)
+                    stored.Tier = item.Tier;
+            }
+            else
+            {
+                db.Set<LadderItemTier>().Add(new LadderItemTier
+                {
+                    Name = item.Name,
+                    Tier = item.Tier
+                });
+            }
+        }
+
+        await db.SaveChangesAsync();
+    }
 }

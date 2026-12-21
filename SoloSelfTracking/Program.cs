@@ -36,7 +36,7 @@ builder.Services.AddScoped<ShippingRecordRepository>();
 
 builder.Services.AddScoped<TriggerService>();
 
-var UserAgent = "SoloSelfTracking/beta-0.4.1";
+var UserAgent = "SoloSelfTracking/beta-0.5.0";
 
 builder.Services.AddHttpClient<PoELadderApiAdapter>(client =>
 {

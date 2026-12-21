@@ -249,25 +249,33 @@ else if (ShowSoloTitle)
                 <div class="
                     @(!string.IsNullOrWhiteSpace(DropSearch) && !isMatch && UserSettings.EnableHideOnSearch ? "drop-hidden" : "")
                     @(IsSmartDisplay && !isSelected ? "drop-hidden" : "")">
+
                     <ItemHoverInfo Item="drop.Item">
                         <button type="button"
-                                class="btn @(isSelected
+                                class="btn position-relative @(isSelected
                                     ? "btn-success"
                                     : "btn-outline-secondary")
-                            @(isMatch ? "drop-search-match" : "") 
+                            @(isMatch ? "drop-search-match" : "")
                             @(isNonDrop ? "btn-outline-warning" : GetOwned(drop.Item.DisplayName))
                             @(!string.IsNullOrWhiteSpace(DropSearch) && !isMatch ? "drop-search-dimmed" : "")"
                                 @onclick="(args) =>
-                                {
-                                    if (args.CtrlKey)
-                                        HandleCtrlClick(drop.Item.DisplayName);
-                                    else if (args.AltKey)
-                                        ToggleNonDrop(drop);
-                                    else
-                                        ToggleDrop(drop);
-                                }"
+                                            {
+                                                if (args.CtrlKey)
+                                                    HandleCtrlClick(drop.Item.DisplayName);
+                                                else if (args.AltKey)
+                                                    ToggleNonDrop(drop);
+                                                else
+                                                    ToggleDrop(drop);
+                                            }"
                                 @oncontextmenu="() => DecrementDrop(drop)"
                                 @oncontextmenu:preventDefault>
+
+                            @if (ItemTiers.TryGetValue(drop.Item.DisplayName, out var tier))
+                            {
+                                <span class="drop-tier-badge drop-tier-@tier">
+                                    T @tier
+                                </span>
+                            }
 
                             @if (!string.IsNullOrWhiteSpace(drop.Item.IconUrl))
                             {
@@ -276,7 +284,8 @@ else if (ShowSoloTitle)
                                     @if (drop.IsMultiple)
                                     {
                                         <span class="drop-button-name">
-                                            @drop.Item.DisplayName  &nbsp; (@CurrentMultidropRecords.Where(x => string.Equals(x, drop.Key)).Count())
+                                            @drop.Item.DisplayName
+                                            &nbsp; (@CurrentMultidropRecords.Where(x => string.Equals(x, drop.Key)).Count())
                                         </span>
                                     }
                                     else
@@ -285,8 +294,6 @@ else if (ShowSoloTitle)
                                             @drop.Item.DisplayName
                                         </span>
                                     }
-
-                                
 
                                     <img src="@drop.Item.IconUrl"
                                          class="drop-button-icon"
@@ -305,7 +312,7 @@ else if (ShowSoloTitle)
                             else if (isSelected && drop.IsMultiple && string.IsNullOrWhiteSpace(drop.Item.IconUrl))
                             {
                                 <span>
-                                    &nbsp (@CurrentMultidropRecords.Where(x => string.Equals(x, drop.Key)).Count())
+                                    &nbsp; (@CurrentMultidropRecords.Where(x => string.Equals(x, drop.Key)).Count())
                                 </span>
                             }
                         </button>
@@ -789,6 +796,7 @@ else
     private Settings UserSettings;
     private TriggerService _navigateService;
     private LadderRecord LadderRecords;
+    private Dictionary<string, int> ItemTiers = new();
 
     private bool TrackUncollectedItems = false;
 
@@ -835,6 +843,8 @@ else
         if (UserSettings.EnableLadder)
         {
             LadderRecords = await LadderRepository.GetAsync();
+            if (UserSettings.EnableLadderTiers)
+                ItemTiers = await LadderRepository.GetItemTierDictionaryAsync();
         }
     }
 

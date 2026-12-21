@@ -680,6 +680,26 @@
                            <span class="setting-slider"></span>
                        </label>
             </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableLadderTiers">
+                        Show PoE Ladder Tiering Information
+                    </label>
+                    <p>
+                        Shows tiering information originating from PoE Ladder Integration. When enabled, adds an indicator for uniques' drop tiers, if applicable. IMPORTANT: Tiering information is based on estimates and data collected from community sources, including the Prohibited Library Discord. It may appear to be inaccurate based on actual droprates in-game; only use tiers as a way of estimating the rarity and nothing else. Do not make wild claims in 773 about item rarity using information from this tool, please.
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="EnableLadderTiers"
+                           type="checkbox"
+                           checked="@StoredSettings.EnableLadderTiers"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.EnableLadderTiers), e)" />
+<span class="setting-slider"></span>
+</label>
+            </div>
         </div>
 
         <div class="settings-section">
@@ -935,6 +955,9 @@
                 break;
             case nameof(StoredSettings.EnableVaults):
                 StoredSettings.EnableVaults = value;
+                break;
+            case nameof(StoredSettings.EnableLadderTiers):
+                StoredSettings.EnableLadderTiers = value;
                 break;
             default:
                 return;
