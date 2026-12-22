@@ -25,6 +25,12 @@ else
     var kills = FilteredKills;
     var totalKills = kills.Count;
     var totalDrops = kills.Sum(k => k.Drops.Count);
+    var timedKills = kills
+    .Where(k => k.ElapsedTime > TimeSpan.Zero)
+    .ToList();
+
+    var totalTime = TimeSpan.FromTicks(
+        timedKills.Sum(k => k.ElapsedTime.Ticks));
 
     var mostRecentKill = kills.Count > 0
         ? kills.Max(k => k.Date)
@@ -71,6 +77,21 @@ else
                     <h3>
                         @(mostRecentKill?.ToString("g") ?? "N/A")
                     </h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Total Time Spent</div>
+
+                    <h3>
+                        @($"{(int)totalTime.TotalHours}h {totalTime.Minutes:D2}m")
+                    </h3>
+
+                    <div class="text-muted small">
+                        @timedKills.Count of @totalKills timed records
+                    </div>
                 </div>
             </div>
         </div>
@@ -223,6 +244,145 @@ else
         </section>
     }
 
+    @if (Maps == true)
+    {
+        var modifierRows = MapModifierStats;
+
+        <section class="mb-5">
+            <h4>Item Modifier Analysis</h4>
+
+            <div class="d-flex flex-wrap gap-3 mb-3">
+                <div>
+                    <label class="form-label">Modifier</label>
+
+                    <select class="form-select"
+                            style="min-width: 200px"
+                            @bind="selectedMapModifier">
+
+                        @foreach (var modifier in GetMapModifiers())
+                        {
+                            <option value="@modifier.Key">
+                                @modifier.Label
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label class="form-label">Item</label>
+
+                    <select class="form-select"
+                            style="min-width: 250px"
+                            @bind="selectedMapItem">
+
+                        <option value="">
+                            Select an item...
+                        </option>
+
+                        @foreach (var item in MapItemOptions)
+                        {
+                            <option value="@item">
+                                @item
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            @if (string.IsNullOrWhiteSpace(selectedMapItem))
+            {
+                <p class="text-muted">
+                    Select an item to analyze its drop rates
+                    across modifier ranges.
+                </p>
+            }
+            else if (modifierRows.Count == 0)
+            {
+                <p class="text-muted">
+                    No modifier data is available for this item.
+                </p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Modifier Range</th>
+                                <th class="text-end">Average Modifier</th>
+                                <th class="text-end">@VerbPlural</th>
+                                <th class="text-end">Total Drops</th>
+                                <th class="text-end">Observed Rate</th>
+                                <th class="text-end">Drops per @Verb</th>
+                                <th class="text-end">Relative Yield</th>
+                                <th class="text-end">Drops per Hour</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var row in modifierRows)
+                            {
+                                <tr @key="row.LowerBound">
+                                    <td>@row.Range</td>
+
+                                    <td class="text-end">
+                                        @row.AverageModifier.ToString("0.##")
+                                    </td>
+
+                                    <td class="text-end">
+                                        @row.Kills
+                                    </td>
+
+                                    <td class="text-end">
+                                        @row.TotalDrops
+                                    </td>
+
+                                    <td class="text-end">
+                                        @row.DropRate.ToString("P2")
+                                    </td>
+
+                                    <td class="text-end">
+                                        @row.DropsPerKill.ToString("0.000")
+                                    </td>
+
+                                    <td class="text-end">
+                                        @if (modifierRows.Any(r => r.TotalDrops > 0))
+                                        {
+                                            <span class="@GetRelativeYieldClass(row)">
+                                                @row.RelativeYield.ToString("0.00")x
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">N/A</span>
+                                        }
+                                    </td>
+
+                                    <td class="text-end">
+                                        @(row.DropsPerHour?.ToString("0.00")
+                                            ?? "N/A")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <ApexChart TItem="MapModifierStat"
+                           @key="(selectedMapModifier, selectedMapItem, selectedBoss, timelineStartDate, timelineEndDate)"
+                           Height="300">
+
+                    <ApexPointSeries TItem="MapModifierStat"
+                                     Items="modifierRows"
+                                     Name="Drops per Run"
+                                     SeriesType="SeriesType.Bar"
+                                     XValue="@(r => r.Range)"
+                                     YValue="@(r => (decimal)r.DropsPerKill)" />
+
+                </ApexChart>
+            }
+        </section>
+    }
+
 
 
     <section class="mb-5">
@@ -273,6 +433,12 @@ else
                             @if (UserSettings.ShowExpectedDrops)
                             {
                                 <th class="text-end">Expected Count</th>
+                                @if (UserSettings.ShowAdvancedDropStatistics)
+                                {
+                                    <th class="text-end">95% Confidence Interval</th>
+                                    <th class="text-end">Dry Streak</th>
+                                    <th class="text-end">Dry Streak Probability</th>
+                                }
                             }
                         </tr>
                     </thead>
@@ -330,6 +496,31 @@ else
                                 @if (UserSettings.ShowExpectedDrops)
                                 {
                                     <td class="text-end">@row.ExpectedDrops</td>
+                                    @if (UserSettings.ShowAdvancedDropStatistics)
+                                    {
+                                        <td class="text-end text-nowrap">
+                                            @row.ConfidenceLower.ToString("P2")
+                                            –
+                                            @row.ConfidenceUpper.ToString("P2")
+                                        </td>
+
+                                        <td class="text-end">
+                                            @row.CurrentDryStreak
+                                        </td>
+
+                                        <td class="text-end">
+                                            @if (row.DryStreakProbability.HasValue)
+                                            {
+                                                <span class="@GetDryStreakClass(row.DryStreakProbability)">
+                                                    @row.DryStreakProbability.Value.ToString("P2")
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">N/A</span>
+                                            }
+                                        </td>
+                                    }
                                 }
                             </tr>
                         }
@@ -465,7 +656,10 @@ else
 
             foreach (var group in FilteredKills.GroupBy(k => k.Boss))
             {
-                var bossKills = group.ToList();
+                var bossKills = group
+                    .OrderBy(k => k.Date)
+                    .ThenBy(k => k.Id)
+                    .ToList();
 
                 var recordedItems = bossKills
                     .SelectMany(k => k.Drops)
@@ -481,11 +675,23 @@ else
 
                 foreach (var item in items)
                 {
-                    var matchingKills = bossKills.Count(k =>
-                        k.Drops.Concat(k.UncollectedDrops).Any(d => string.Equals(
-                            d.Drop,
-                            item,
-                            StringComparison.OrdinalIgnoreCase)));
+                    bool ContainsDrop(KillRecord kill)
+                    {
+                        return kill.Drops
+                            .Concat(kill.UncollectedDrops)
+                            .Any(d => string.Equals(
+                                d.Drop,
+                                item,
+                                StringComparison.OrdinalIgnoreCase));
+                    }
+
+                    var matchingKills = bossKills.Count(ContainsDrop);
+
+                    var currentDryStreak = bossKills
+                        .AsEnumerable()
+                        .Reverse()
+                        .TakeWhile(k => !ContainsDrop(k))
+                        .Count();
 
                     int dropCount = bossKills.Sum(k =>
                         k.Drops
@@ -516,6 +722,21 @@ else
                                 : 0,
                             ReportedRate = DropRateLookup.Find(group.Key, item)
                         };
+
+                    row.CurrentDryStreak = currentDryStreak;
+
+                    if (row.ReportedRate is float reportedRate && float.IsFinite(reportedRate) && reportedRate > 0 && reportedRate <= 100)
+                    {
+                        row.DryStreakProbability = Math.Pow(1.0 - reportedRate / 100.0, currentDryStreak);
+                    }
+
+                    var confidence = CalculateConfidenceInterval(
+                        matchingKills,
+                        bossKills.Count);
+
+                    row.ConfidenceLower = confidence.Lower;
+                    row.ConfidenceUpper = confidence.Upper;
+
                     if (row.ReportedRate != null && row.ReportedRate != float.NegativeInfinity && row.ReportedRate != float.PositiveInfinity && row.ReportedRate != 0)
                         row.ExpectedDrops = Math.Round((decimal)(row.ReportedRate / 100f * bossKills.Count)).ToString();
                     else
@@ -719,6 +940,10 @@ else
         public float Rate { get; set; }
         public float? ReportedRate { get; set; }
         public string ExpectedDrops { get; set; } = string.Empty;
+        public int CurrentDryStreak { get; set; }
+        public double? DryStreakProbability { get; set; }
+        public double ConfidenceLower { get; set; }
+        public double ConfidenceUpper { get; set; }
     }
 
     private sealed class BossStat
@@ -751,4 +976,286 @@ else
         public string Boss { get; set; } = string.Empty;
         public List<TimelinePoint> Points { get; set; } = new();
     }
+
+    // Wilson score interval
+    // (probably implemented incorrectly)
+    private static (double Lower, double Upper)
+    CalculateConfidenceInterval(int successes, int attempts)
+    {
+        if (attempts <= 0)
+            return (0, 1);
+
+        const double z = 1.95996398454;
+        const double zSquared = z * z;
+
+        double p = (double)successes / attempts;
+
+        double denominator = 1 + zSquared / attempts;
+
+        double center = (p + zSquared / (2 * attempts))
+            / denominator;
+
+        double margin = z * Math.Sqrt(
+            p * (1 - p) / attempts
+            + zSquared / (4.0 * attempts * attempts))
+            / denominator;
+
+        return (
+            Math.Max(0, center - margin),
+            Math.Min(1, center + margin)
+        );
+    }
+
+    private static string GetDryStreakClass(double? probability)
+    {
+        return probability switch
+        {
+            null => "text-muted",
+            < 0.01 => "text-danger fw-bold",
+            < 0.05 => "text-warning",
+            _ => ""
+        };
+    }
+
+    private sealed record MapModifierDefinition(string Key, string Label, Func<KillRecord, double> Selector, double BucketSize = 25, bool IsPercentage = true);
+
+    private sealed class MapModifierStat
+    {
+        public string Range { get; set; } = string.Empty;
+
+        public double LowerBound { get; set; }
+        public double AverageModifier { get; set; }
+
+        public int Kills { get; set; }
+        public int KillsWithDrop { get; set; }
+        public long TotalDrops { get; set; }
+
+        public double DropRate { get; set; }
+        public double DropsPerKill { get; set; }
+        public double RelativeYield { get; set; }
+        public double? DropsPerHour { get; set; }
+    }
+
+    private string selectedMapModifier = "rarity";
+    private string selectedMapItem = string.Empty;
+
+    private IEnumerable<MapModifierDefinition> GetMapModifiers()
+    {
+        yield return new(
+            "quantity",
+            "Item Quantity",
+            k => k.MapQuantity);
+
+        yield return new(
+            "rarity",
+            "Item Rarity",
+            k => k.MapRarity);
+
+        yield return new(
+            "atlas",
+            "Atlas Drop Chance",
+            k => k.MapAtlasDrops);
+
+        yield return new(
+            "packsize",
+            "Monster Pack Size",
+            k => k.MapMonsterPackSize);
+
+        if (Nightmare == true)
+        {
+            yield return new(
+                "currency",
+                "Currency Modifier",
+                k => k.MapCurrency);
+
+            yield return new(
+                "maps",
+                "Map Modifier",
+                k => k.MapMaps);
+
+            yield return new(
+                "scarabs",
+                "Thread Modifier",
+                k => k.MapScarabs);
+
+            yield return new(
+                "divcards",
+                "Divination Card Modifier",
+                k => k.MapDivCards);
+        }
+
+        if (HasWings)
+        {
+            yield return new(
+                "wings",
+                "Blueprint Wings",
+                k => k.Wings,
+                BucketSize: 1,
+                IsPercentage: false);
+        }
+    }
+
+    private static long CountEncounteredDrops(KillRecord record, string item)
+    {
+        return record.Drops
+            .Concat(record.UncollectedDrops)
+            .Where(d => string.Equals(
+                d.Drop,
+                item,
+                StringComparison.OrdinalIgnoreCase))
+            .Sum(d => (long)Math.Max(1, d.Count));
+    }
+
+    private List<MapModifierStat> MapModifierStats
+    {
+        get
+        {
+            var modifier = GetMapModifiers()
+                .FirstOrDefault(m => m.Key == selectedMapModifier);
+
+            if (modifier == null ||
+                string.IsNullOrWhiteSpace(selectedMapItem))
+            {
+                return new();
+            }
+
+            var eligibleBosses = FilteredKills
+                .Select(k => k.Boss)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Where(boss => GetActivityItems(boss).Contains(
+                    selectedMapItem,
+                    StringComparer.OrdinalIgnoreCase))
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            var kills = FilteredKills
+                .Where(k => k.IsMapStatsSet())
+                .Where(k => eligibleBosses.Contains(k.Boss))
+                .ToList();
+
+            if (kills.Count == 0)
+                return new();
+
+            var records = kills
+                .Select(k => new
+                {
+                    Record = k,
+                    Modifier = modifier.Selector(k),
+                    DropCount = CountEncounteredDrops(
+                        k, selectedMapItem)
+                })
+                .ToList();
+
+            double baselineDropsPerKill =
+                (double)records.Sum(r => r.DropCount)
+                / records.Count;
+
+            return records
+                .GroupBy(r => Math.Floor(
+                    r.Modifier / modifier.BucketSize)
+                    * modifier.BucketSize)
+                .OrderBy(g => g.Key)
+                .Select(bucket =>
+                {
+                    int killCount = bucket.Count();
+
+                    int killsWithDrop = bucket.Count(
+                        r => r.DropCount > 0);
+
+                    long totalDrops = bucket.Sum(
+                        r => r.DropCount);
+
+                    double dropsPerKill =
+                        (double)totalDrops / killCount;
+
+                    var timedKills = bucket
+                        .Where(r => r.Record.ElapsedTime > TimeSpan.Zero)
+                        .ToList();
+
+                    double totalHours = timedKills.Sum(
+                        r => r.Record.ElapsedTime.TotalHours);
+
+                    long timedDrops = timedKills.Sum(
+                        r => r.DropCount);
+
+                    double lowerBound = bucket.Key;
+                    double upperBound =
+                        lowerBound + modifier.BucketSize;
+
+                    string range = modifier.IsPercentage
+                        ? $"{lowerBound:0.##}% – <{upperBound:0.##}%"
+                        : $"{lowerBound:0}";
+
+                    return new MapModifierStat
+                    {
+                        Range = range,
+
+                        LowerBound = lowerBound,
+
+                        AverageModifier = bucket.Average(
+                            r => r.Modifier),
+
+                        Kills = killCount,
+
+                        KillsWithDrop = killsWithDrop,
+
+                        TotalDrops = totalDrops,
+
+                        DropRate = (double)killsWithDrop
+                            / killCount,
+
+                        DropsPerKill = dropsPerKill,
+
+                        RelativeYield = baselineDropsPerKill > 0
+                            ? dropsPerKill / baselineDropsPerKill
+                            : 0,
+
+                        DropsPerHour = totalHours > 0
+                            ? timedDrops / totalHours
+                            : null
+                    };
+                })
+                .ToList();
+        }
+    }
+
+    private static string GetRelativeYieldClass(MapModifierStat row)
+    {
+        // Avoid emphasizing results from very small samples.
+        if (row.Kills < 10)
+            return "text-muted";
+
+        return row.RelativeYield switch
+        {
+            >= 1.25 => "text-success fw-bold",
+            <= 0.75 => "text-danger",
+            _ => ""
+        };
+    }
+
+    private IEnumerable<string> GetActivityItems(string boss)
+    {
+        var recordedItems = History
+            .Where(k => string.Equals(
+                k.Boss,
+                boss,
+                StringComparison.OrdinalIgnoreCase))
+            .SelectMany(k => k.Drops.Concat(k.UncollectedDrops))
+            .Select(d => d.Drop);
+
+        var tableItems = GetDropTable(boss)
+            .Select(d => d.Drop.DisplayName);
+
+        return recordedItems
+            .Concat(tableItems)
+            .Distinct(StringComparer.OrdinalIgnoreCase);
+    }
+
+    private List<string> MapItemOptions => FilteredKills
+        .Where(k => k.IsMapStatsSet())
+        .Select(k => k.Boss)
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .SelectMany(GetActivityItems)
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .OrderBy(x => x)
+        .ToList();
 }

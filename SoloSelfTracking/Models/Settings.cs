@@ -24,6 +24,8 @@
         public bool ShowOreInShipping { get; set; } = true;
         public bool EnableConfetti { get; set; } = true;
         public bool EnableLadderTiers { get; set; } = true;
+        public bool ShowAdvancedDropStatistics { get; set; } = true;
+
         //pages
 
         public bool EnableFates { get; set; } = true;
