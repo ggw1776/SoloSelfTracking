@@ -723,6 +723,27 @@
                            <span class="setting-slider"></span>
                        </label>
             </div>
+
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="ShowAdvancedDropStatistics">
+                        Show Advanced Drop Statistics
+                    </label>
+                    <p>
+                        If Expected Counts are displayed, also shows a 95% confidence interval, dry streak, and dry streak probability.
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="ShowAdvancedDropStatistics"
+                           type="checkbox"
+                           checked="@StoredSettings.ShowAdvancedDropStatistics"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.ShowAdvancedDropStatistics), e)" />
+<span class="setting-slider"></span>
+</label>
+            </div>
         </div>
 
         <div class="settings-section">
@@ -957,6 +978,9 @@
                 break;
             case nameof(StoredSettings.EnableLadderTiers):
                 StoredSettings.EnableLadderTiers = value;
+                break;
+            case nameof(StoredSettings.ShowAdvancedDropStatistics):
+                StoredSettings.ShowAdvancedDropStatistics = value;
                 break;
             default:
                 return;
