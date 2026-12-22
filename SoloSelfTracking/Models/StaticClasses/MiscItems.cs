@@ -58,7 +58,7 @@
         public static readonly MiscItem SoulCoreOfIntellect = new("Soul Core Of Intellect", "78px-Soul_Core_of_Intellect_inventory_icon.png");
 
         public static readonly MiscItem RoyalVisage = new("Royal Visage", "78px-Mortal_Set_inventory_icon.png");
-        public static readonly MiscItem VaultOpened = new("Vault Opened", "magic-portal.svg");
+        public static readonly MiscItem VaultOpened = new("Vault Opened", "magic-portal.png");
 
         public static readonly MiscItem BlightedMap = new("Blighted Map", "blighted.png");
         public static readonly MiscItem BlightRavagedMap = new("Blight-ravaged Map", "blight-ravaged.png");
@@ -86,5 +86,23 @@
         public static readonly MiscItem BlightThread = new("Blight Thread", "78px-Blight_Thread_inventory_icon.png");
         public static readonly MiscItem UltimatumThread = new("Ultimatum Thread", "78px-Ultimatum_Thread_inventory_icon.png");
         public static readonly MiscItem SacredBlossom = new ("Sacred Blossom", "Sacred_Blossom_inventory_icon.png");
+
+        public static readonly MiscItem FragmentofConstriction = new("Fragment of Constriction", "Fragment_of_Constriction_inventory_icon.png");
+        public static readonly MiscItem FragmentofEnslavement = new("Fragment of Enslavement", "Fragment_of_Enslavement_inventory_icon.png");
+        public static readonly MiscItem FragmentofEradication = new("Fragment of Eradication", "Fragment_of_Eradication_inventory_icon.png");
+        public static readonly MiscItem FragmentofPurification = new("Fragment of Purification", "Fragment_of_Purification_inventory_icon.png");
+        public static readonly MiscItem CrescentSplinter = new("Crescent Splinter", "Crescent_Splinter_inventory_icon.png");
+        public static readonly MiscItem TheMavensWrit = new("The Maven's Writ", "The_Maven's_Writ_inventory_icon.png");
+        public static readonly MiscItem EchoofLoneliness = new("Echo of Loneliness", "78px-Echo_of_Loneliness_inventory_icon.png");
+        public static readonly MiscItem EchoofReverence = new("Echo of Reverence", "78px-Echo_of_Reverence_inventory_icon.png");
+        public static readonly MiscItem EchoofTrauma = new("Echo of Trauma", "78px-Echo_of_Trauma_inventory_icon.png");
+        public static readonly MiscItem FragmentofthePhoenix = new("Fragment of the Phoenix", "Fragment_of_the_Phoenix_inventory_icon.png");
+        public static readonly MiscItem FragmentoftheMinotaur = new("Fragment of the Minotaur", "Fragment_of_the_Minotaur_inventory_icon.png");
+        public static readonly MiscItem FragmentoftheHydra = new("Fragment of the Hydra", "Fragment_of_the_Hydra_inventory_icon.png");
+        public static readonly MiscItem FragmentoftheChimera = new("Fragment of the Chimera", "Fragment_of_the_Chimera_inventory_icon.png");
+        public static readonly MiscItem AlHezminsCrest = new("Al-Hezmin's Crest", "78px-Al-Hezmin's_Crest_inventory_icon.png");
+        public static readonly MiscItem BaransCrest = new("Baran's Crest", "78px-Baran's_Crest_inventory_icon.png");
+        public static readonly MiscItem DroxsCrest = new("Drox's Crest", "78px-Drox's_Crest_inventory_icon.png");
+        public static readonly MiscItem VeritaniasCrest = new("Veritania's Crest", "78px-Veritania's_Crest_inventory_icon.png");
     }
 }

@@ -204,5 +204,15 @@
         public static readonly CurrencyItem PrimalCrystallisedLifeforce = new("Primal Crystallised Lifeforce", "", "78px-Primal_Crystallised_Lifeforce_inventory_icon.png");
         public static readonly CurrencyItem SacredCrystallisedLifeforce = new("Sacred Crystallised Lifeforce", "", "78px-Sacred_Crystallised_Lifeforce_inventory_icon.png");
         public static readonly CurrencyItem CrystallisedRancour = new("Crystallised Rancour", "", "78px-Crystallised_Rancour_inventory_icon.png");
+
+        public static readonly CurrencyItem MavensChiselofAvarice= new("Maven's Chisel of Avarice", "", "78px-Maven's_Chisel_of_Avarice_inventory_icon.png");
+        public static readonly CurrencyItem MavensChiselofDivination= new("Maven's Chisel of Divination", "", "78px-Maven's_Chisel_of_Divination_inventory_icon.png");
+        public static readonly CurrencyItem MavensChiselofProcurement= new("Maven's Chisel of Procurement", "", "78px-Maven's_Chisel_of_Procurement_inventory_icon.png");
+        public static readonly CurrencyItem MavensChiselofProliferation= new("Maven's Chisel of Proliferation", "", "78px-Maven's_Chisel_of_Proliferation_inventory_icon.png");
+        public static readonly CurrencyItem MavensChiselofThreads= new("Maven's Chisel of Threads", "", "78px-Maven's_Chisel_of_Threads_inventory_icon.png");
+        public static readonly CurrencyItem CrusadersExaltedOrb = new("Crusader's Exalted Orb", "", "Crusader's_Exalted_Orb_inventory_icon.png");
+        public static readonly CurrencyItem HuntersExaltedOrb = new("Hunter's Exalted Orb", "", "Hunter's_Exalted_Orb_inventory_icon.png");
+        public static readonly CurrencyItem RedeemersExaltedOrb = new("Redeemer's Exalted Orb", "", "Redeemer's_Exalted_Orb_inventory_icon.png");
+        public static readonly CurrencyItem WarlordsExaltedOrb = new("Warlord's Exalted Orb", "", "Warlord's_Exalted_Orb_inventory_icon.png");
     }
 }

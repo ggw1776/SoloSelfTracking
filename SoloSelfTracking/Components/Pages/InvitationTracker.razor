@@ -17,7 +17,14 @@
         "Exarch",
         "Eater",
         "Black Star",
-        "Infinite Hunger"
+        "Infinite Hunger",
+        "The Twisted",
+        "The Remembered",
+        "The Formed",
+        "The Forgotten",
+        "The Feared",
+        "The Elderslayers",
+        "The Atlas"
     };
 
     private List<DropTableEntry> GetBossDrops(string boss)
@@ -28,6 +35,13 @@
             "Eater" => DropTables.Eater,
             "Black Star" => DropTables.BlackStar,
             "Infinite Hunger" => DropTables.InfiniteHunger,
+            "The Twisted" => DropTables.TheTwisted,
+            "The Remembered" => DropTables.TheRemembered,
+            "The Formed" => DropTables.TheFormed,
+            "The Forgotten" => DropTables.TheForgotten,
+            "The Feared" => DropTables.TheFeared,
+            "The Elderslayers" => DropTables.TheElderslayers,
+            "The Atlas" => DropTables.TheAtlas,
             _ => new List<DropTableEntry>()
         };
     }

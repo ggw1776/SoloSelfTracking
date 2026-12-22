@@ -1224,7 +1224,7 @@ else
                 }
             }
 
-            int count = int.Parse(lines[4].Split("Stack Size: ")[1].Split("/")[0]);
+            int count = int.Parse(lines[4].Split("Stack Size: ")[1].Split("/")[0], System.Globalization.NumberStyles.AllowThousands);
             for (int x = 0; x < count; x++)
             {
                 CurrentMultidropRecords.Add(matchingDrop.Key);
