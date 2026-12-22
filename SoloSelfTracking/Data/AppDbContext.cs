@@ -21,6 +21,7 @@ namespace SoloSelfTracking.Data
         public DbSet<LadderRecord> LadderRecords => Set<LadderRecord>();
         public DbSet<LinkRecord> LinkRecords => Set<LinkRecord>();
         public DbSet<ShippingRecord> ShippingRecords => Set<ShippingRecord>();
+        public DbSet<LadderItemTier> LadderTiers => Set<LadderItemTier>();
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -140,6 +141,13 @@ namespace SoloSelfTracking.Data
 
                 entity.Property(x => x.Drops)
                     .HasConversion(dropsConverter)
+                    .IsRequired();
+            });
+
+            modelBuilder.Entity<LadderItemTier>(entity =>
+            {
+                entity.HasKey(x => x.Name);
+                entity.Property(x => x.Tier)
                     .IsRequired();
             });
         }

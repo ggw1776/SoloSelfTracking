@@ -151,6 +151,21 @@ namespace SoloSelfTracking.Migrations
                     b.UseTphMappingStrategy();
                 });
 
+            modelBuilder.Entity("SoloSelfTracking.Models.LadderItemTier", b =>
+                {
+                    b.Property<string>("Name")
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("name");
+
+                    b.Property<int>("Tier")
+                        .HasColumnType("INTEGER")
+                        .HasJsonPropertyName("tier");
+
+                    b.HasKey("Name");
+
+                    b.ToTable("LadderTiers");
+                });
+
             modelBuilder.Entity("SoloSelfTracking.Models.LadderRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -273,6 +288,9 @@ namespace SoloSelfTracking.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("EnableLadder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("EnableLadderTiers")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("EnableLinkDirectory")

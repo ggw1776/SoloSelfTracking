@@ -1,4 +1,6 @@
-﻿using System.Text.Json;
+﻿using SoloSelfTracking.Models;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace SoloSelfTracking.Utilities.API;
 
@@ -61,5 +63,38 @@ public class PoELadderApiAdapter
         var query = string.Join("&", parameters.Where(x => x.Value != null).Select(x => $"{Uri.EscapeDataString(x.Key)}=" + $"{Uri.EscapeDataString(x.Value!)}"));
 
         return string.IsNullOrEmpty(query) ? path : $"{path}?{query}";
+    }
+
+    public async Task<List<LadderItemTier>> GetCurioItemTiersAsync()
+    {
+        return await _httpClient.GetFromJsonAsync<List<LadderItemTier>>("https://poeladder.com/api/v1/curio") ?? throw new InvalidOperationException("The Curio endpoint returned no data.");
+    }
+
+    public async Task<List<LadderItemTier>> GetUniqueItemTiersAsync(string ladderIdentifier)
+    {
+        var items = new List<LadderItemTier>();
+
+        for (int tier = 0; tier <= 5; tier++)
+        {
+            var url = "https://poeladder.com/api/v1/export/uniques"
+                + $"?ladderIdentifier={Uri.EscapeDataString(ladderIdentifier)}"
+                + $"&tier={tier}"
+                + "&excludeLeagueUniques=1";
+
+            var result = await _httpClient.GetFromJsonAsync<LadderUniqueExportResponse>(url) ?? throw new InvalidOperationException($"The export endpoint returned no data for T{tier}.");
+
+            items.AddRange(result.Uniques);
+        }
+
+        return items;
+    }
+
+    public class LadderUniqueExportResponse
+    {
+        [JsonPropertyName("count")]
+        public int Count { get; set; }
+
+        [JsonPropertyName("uniques")]
+        public List<LadderItemTier> Uniques { get; set; } = new();
     }
 }
