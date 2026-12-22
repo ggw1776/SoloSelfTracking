@@ -214,5 +214,10 @@
         public static readonly CurrencyItem HuntersExaltedOrb = new("Hunter's Exalted Orb", "", "Hunter's_Exalted_Orb_inventory_icon.png");
         public static readonly CurrencyItem RedeemersExaltedOrb = new("Redeemer's Exalted Orb", "", "Redeemer's_Exalted_Orb_inventory_icon.png");
         public static readonly CurrencyItem WarlordsExaltedOrb = new("Warlord's Exalted Orb", "", "Warlord's_Exalted_Orb_inventory_icon.png");
+
+        public static readonly CurrencyItem Astragali = new("Astragali", "", "Astragali_inventory_icon.png");
+        public static readonly CurrencyItem ExoticCoinage = new("Exotic Coinage", "", "Exotic_Coinage_inventory_icon.png");
+        public static readonly CurrencyItem ScrapMetal = new("Scrap Metal", "", "Scrap_Metal_inventory_icon.png");
+        public static readonly CurrencyItem BurialMedallion = new("Burial Medallion", "", "Burial_Medallion_inventory_icon.png");
     }
 }

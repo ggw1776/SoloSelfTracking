@@ -18,7 +18,7 @@
         public static DivinationCard AliviasGrace = new("Alivia's Grace");
         public static DivinationCard AlluringBounty = new("Alluring Bounty");
         public static DivinationCard AloneInTheDarkness = new("Alone in the Darkness");
-        public static DivinationCard AlteredPerception = new("Altered Perception");
+        public static DivinationCard AlteredPerception = new("Altered Perception", "Altered_Perception_card_art.png");
         public static DivinationCard AmbitiousObsession = new("Ambitious Obsession");
         public static DivinationCard AnarchysPrice = new("Anarchy's Price");
         public static DivinationCard ArroganceOfTheVaal = new("Arrogance of the Vaal");

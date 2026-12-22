@@ -2222,5 +2222,59 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(Uniques.RewrittenDistantMemory, 0f, true),
             new(Uniques.TwistedDistantMemory, 0f, true)
         ];
+
+        public readonly static List<DropTableEntry> KnightsoftheSun = [
+            new(Currencies.Astragali, 0f, true),
+            new(Currencies.ExoticCoinage, 0f, true),
+            new(Currencies.ScrapMetal, 0f, true),
+            new(Currencies.BurialMedallion, 0f, true),
+            new(Uniques.Faithguard, 0f, true),
+            new(Uniques.MedvedsChallenge, 0f, true),
+            new(Uniques.Nightgrip, 0f, true),
+            new(Uniques.OlrothsCharge, 0f, true),
+            new(new EquipmentItem( "Iron Flask", Enumerations.EItemType.IronFlask, Enumerations.EItemRarity.Normal), 0f, true),
+            new(Uniques.VoranasMarch, 80f),
+            new(Uniques.CadigansCrown, 15f),
+            new(Uniques.OlrothsResolve, 5f),
+            new(Uniques.HeroicTragedy, 0f)
+        ];
+
+        public readonly static List<DropTableEntry> DruidsoftheBrokenCircle = [
+            new(Currencies.Astragali, 0f, true),
+            new(Currencies.ExoticCoinage, 0f, true),
+            new(Currencies.ScrapMetal, 0f, true),
+            new(Currencies.BurialMedallion, 0f, true),
+            new(Uniques.Faithguard, 0f, true),
+            new(Uniques.MedvedsChallenge, 0f, true),
+            new(Uniques.Nightgrip, 0f, true),
+            new(Uniques.OlrothsCharge, 0f, true),
+            new(new EquipmentItem( "Iron Flask", Enumerations.EItemType.IronFlask, Enumerations.EItemRarity.Normal), 0f, true),
+            new(Uniques.ElixiroftheUnbrokenCircle, 0f)
+        ];
+        public readonly static List<DropTableEntry> OrderoftheChalice = [
+            new(Currencies.Astragali, 0f, true),
+            new(Currencies.ExoticCoinage, 0f, true),
+            new(Currencies.ScrapMetal, 0f, true),
+            new(Currencies.BurialMedallion, 0f, true),
+            new(Uniques.Faithguard, 0f, true),
+            new(Uniques.MedvedsChallenge, 0f, true),
+            new(Uniques.Nightgrip, 0f, true),
+            new(Uniques.OlrothsCharge, 0f, true),
+            new(new EquipmentItem( "Iron Flask", Enumerations.EItemType.IronFlask, Enumerations.EItemRarity.Normal), 0f, true),
+            new(Uniques.StarlightChalice, 0f),
+            new(DivinationCards.AlteredPerception, 0f, true)
+        ];
+        public readonly static List<DropTableEntry> BlackScytheMercenaries = [
+            new(Currencies.Astragali, 0f, true),
+            new(Currencies.ExoticCoinage, 0f, true),
+            new(Currencies.ScrapMetal, 0f, true),
+            new(Currencies.BurialMedallion, 0f, true),
+            new(Uniques.Faithguard, 0f, true),
+            new(Uniques.MedvedsChallenge, 0f, true),
+            new(Uniques.Nightgrip, 0f, true),
+            new(Uniques.OlrothsCharge, 0f, true),
+            new(new EquipmentItem( "Iron Flask", Enumerations.EItemType.IronFlask, Enumerations.EItemRarity.Normal), 0f, true),
+            new(Uniques.VoranasPreparation, 0f),
+        ];
     }
 }

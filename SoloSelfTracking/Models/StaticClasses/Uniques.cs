@@ -1381,5 +1381,7 @@ namespace SoloSelfTracking.Models.StaticClasses
 
         public static readonly Unique UnwillingEmbrace = new("Unwilling Embrace", EItemType.BoneRing);
         public static readonly Unique ReplicaDragonfangsFlight = new ("Replica Dragonfang's Flight", EItemType.OnyxAmulet, "Replica_Dragonfang's_Flight_inventory_icon.png");
+
+        public static readonly Unique VoranasMarch = new("Vorana's March", EItemType.RunicSabatons);
     }
 }
