@@ -2,13 +2,32 @@
 
 export function attachPasteHandler(dotNetReference) {
     pasteHandler = async (event) => {
-
         if (event.target.closest?.("[data-allow-native-paste]")) {
             return;
         }
 
-
         event.preventDefault();
+
+        const imageItem = Array.from(event.clipboardData?.items ?? [])
+            .find(item =>
+                item.kind === "file" &&
+                item.type.startsWith("image/"));
+
+        if (imageItem) {
+            const file = imageItem.getAsFile();
+
+            if (file) {
+                const bytes = new Uint8Array(await file.arrayBuffer());
+
+                await dotNetReference.invokeMethodAsync(
+                    "HandlePastedImage",
+                    bytes,
+                    file.type
+                );
+            }
+
+            return;
+        }
 
         const pastedText = event.clipboardData?.getData("text/plain");
 
@@ -29,9 +48,9 @@ async function processPastedText(dotNetReference, text) {
         toastr.error("item not found");
 }
 
-
 export function detachPasteHandler() {
-    document.removeEventListener("paste", pasteHandler);
+    if (pasteHandler)
+        document.removeEventListener("paste", pasteHandler);
 
     pasteHandler = null;
 }

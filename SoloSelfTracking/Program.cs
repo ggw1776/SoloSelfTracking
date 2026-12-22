@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SoloSelfTracking.Components;
 using SoloSelfTracking.Data;
+using SoloSelfTracking.Interfaces;
 using SoloSelfTracking.Repositories;
 using SoloSelfTracking.Services;
 using SoloSelfTracking.Utilities;
@@ -11,6 +12,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddSignalR(options =>
+{
+    options.MaximumReceiveMessageSize = 30 * 1024 * 1024;
+});
 
 var dataDirectory = Path.Combine(
     Environment.GetFolderPath(
@@ -35,6 +41,8 @@ builder.Services.AddScoped<LinkRecordRepository>();
 builder.Services.AddScoped<ShippingRecordRepository>();
 
 builder.Services.AddScoped<TriggerService>();
+builder.Services.AddSingleton<IInventoryItemRecognitionService, InventoryItemRecognitionService>();
+builder.Services.AddScoped<IInventoryScanningService, InventoryScanningService>();
 
 var UserAgent = "SoloSelfTracking/beta-0.5.0";
 
