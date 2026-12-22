@@ -1,0 +1,15 @@
+﻿@page "/expedition-analysis"
+@rendermode InteractiveServer
+@using SoloSelfTracking.Components.Fragments
+
+<BossAnalysis Title="Expedition Analysis" Bosses="Bosses" Maps="true" />
+
+@code {
+    private static readonly List<string> Bosses = new()
+    {
+        "Knights of the Sun",
+        "Druids of the Broken Circle",
+        "Order of the Chalice",
+        "Black Scythe Mercenaries",
+    };
+}

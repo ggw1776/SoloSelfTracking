@@ -118,6 +118,9 @@
 .bi-anomaly-reward-fill-nav-menu {
     background-image: url('../../img/strongbox.svg');
 }
+.bi-expedition-fill-nav-menu {
+    background-image: url('../../img/open-treasure-chest.svg');
+}
 
 .nav-item {
     font-size: 0.9rem;

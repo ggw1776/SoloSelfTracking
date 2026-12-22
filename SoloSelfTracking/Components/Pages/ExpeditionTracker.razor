@@ -1,0 +1,33 @@
+﻿@page "/expedition"
+@rendermode InteractiveServer
+@using SoloSelfTracking.Components.Fragments
+@using SoloSelfTracking.Models
+@using SoloSelfTracking.Models.StaticClasses
+
+<BossTracker Title="Expedition Tracker"
+             Bosses="bosses"
+             DropProvider="GetBossDrops"
+             AnalysisHref="expedition-analysis"
+             Maps="true" />
+
+@code {
+    private readonly string[] bosses =
+    {
+        "Knights of the Sun",
+        "Druids of the Broken Circle",
+        "Order of the Chalice",
+        "Black Scythe Mercenaries",
+    };
+
+    private List<DropTableEntry> GetBossDrops(string boss)
+    {
+        return boss switch
+        {
+            "Knights of the Sun" => DropTables.KnightsoftheSun,
+            "Druids of the Broken Circle" => DropTables.DruidsoftheBrokenCircle,
+            "Order of the Chalice" => DropTables.OrderoftheChalice,
+            "Black Scythe Mercenaries" => DropTables.BlackScytheMercenaries,
+            _ => new List<DropTableEntry>()
+        };
+    }
+}

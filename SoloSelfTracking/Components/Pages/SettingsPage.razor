@@ -452,6 +452,19 @@
 
             <div class="setting-row">
                 <div class="setting-info">
+                    <label for="EnableExpedition">Expedition</label>
+                    <p>Show or hide the Expedition page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableExpedition" type="checkbox"
+                           checked="@StoredSettings.EnableExpedition"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableExpedition), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
                     <label for="EnableKingsmarchShipping">Kingsmarch Shipping</label>
                     <p>Show or hide the Kingsmarch Shipping page.</p>
                 </div>
@@ -595,20 +608,6 @@
                     <input id="EnableWombgifts" type="checkbox"
                            checked="@StoredSettings.EnableWombgifts"
                            @onchange="e => UpdateSetting(nameof(StoredSettings.EnableWombgifts), e)" />
-                    <span class="setting-slider"></span>
-                </label>
-            </div>
-
-
-            <div class="setting-row">
-                <div class="setting-info">
-                    <label for="EnableExpedition">Expedition</label>
-                    <p>Show or hide the Expedition page.(future release).</p>
-                </div>
-                <label class="setting-switch">
-                    <input id="EnableExpedition" type="checkbox"
-                           checked="@StoredSettings.EnableExpedition"
-                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableExpedition), e)" />
                     <span class="setting-slider"></span>
                 </label>
             </div>

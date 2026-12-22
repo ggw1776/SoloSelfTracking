@@ -11,7 +11,7 @@
 
     @ChildContent
 
-    @if (_showTooltip)
+    @if (_showTooltip && !IsOnBlacklist())
     {
         <div class="item-hover-tooltip"
              style="@($"left: {_tooltipX}px; top: {_tooltipY}px;")">
@@ -149,5 +149,12 @@
     {
         _hoverCts?.Cancel();
         _hoverCts?.Dispose();
+    }
+
+    private bool IsOnBlacklist()
+    {
+        if (!string.IsNullOrEmpty(Item.Name) && Item.Name.Contains("Placeholder"))
+            return true;
+        return false;
     }
 }

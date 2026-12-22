@@ -479,6 +479,7 @@
         Map,
         MyceliumCore,
         TwilightRegalia,
-        BoneRing
+        BoneRing,
+        RunicSabatons
     }
 }
