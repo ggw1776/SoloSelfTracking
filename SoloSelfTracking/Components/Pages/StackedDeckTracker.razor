@@ -1,0 +1,32 @@
+﻿@page "/stacked-deck"
+@rendermode InteractiveServer
+@using SoloSelfTracking.Components.Fragments
+@using SoloSelfTracking.Models
+@using SoloSelfTracking.Models.StaticClasses
+
+<span>Note: This tracker uses the Client.txt monitor to automatically record card draws. If the monitor has not been configured, this usability of this page is limited. Only cards drawn directly into the inventory will be recorded automatically.</span>
+<span>It is recommended that you turn off all global chats when drawing cards to improve detection. </span>
+<br />
+
+<BossTracker Title="Stacked Deck Tracker"
+             Bosses="bosses"
+             DropProvider="GetBossDrops"
+             AnalysisHref="stacked-deck-analysis"
+             Verb="Draw"
+             VerbPlural="Draws"
+             Timeless="true"
+             OnePortal="true"
+             AutoComplete="true" />
+
+
+@code {
+    private readonly string[] bosses =
+    {
+        "Stacked Deck Cards"
+    };
+
+    private List<DropTableEntry> GetBossDrops(string boss)
+    {
+        return DropTables.EmptyTable;
+    }
+}

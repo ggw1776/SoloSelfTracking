@@ -121,6 +121,9 @@
 .bi-expedition-fill-nav-menu {
     background-image: url('../../img/open-treasure-chest.svg');
 }
+.bi-div-fill-nav-menu {
+    background-image: url('../../img/card-random.svg');
+}
 
 .nav-item {
     font-size: 0.9rem;

@@ -1,0 +1,12 @@
+﻿@page "/stacked-deck-analysis"
+@rendermode InteractiveServer
+@using SoloSelfTracking.Components.Fragments
+
+<BossAnalysis Title="Stacked Deck Analysis" Bosses="Bosses" Verb="Draw" VerbPlural="Draws" Noun="Card" NounPlural="Cards" OnePortal="true" />
+
+@code {
+    private static readonly List<string> Bosses = new()
+    {
+        "Stacked Deck Cards",
+    };
+}

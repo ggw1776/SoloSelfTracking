@@ -432,7 +432,10 @@ else
                     {
                         <th>Uncollected</th>
                     }
-                    <th>Time</th>
+                    @if (!Timeless)
+                    {
+                        <th>Time</th>
+                    }
                     @if (!OnePortal)
                     {
                         <th>Deaths</th>
@@ -511,17 +514,27 @@ else
                                     var it = ItemIndex.FindItem(drop.Drop);
                                     @if(it != null)
                                     {
-                                        <span class="badge bg-secondary me-1 mb-1" 
+                                        <span class="badge bg-secondary me-1 mb-1"
                                               @onclick="(args) =>
-                                                {
-                                                    if (args.CtrlKey)
-                                                        HandleCtrlClick(it.DisplayName);
-                                                }">
+                                                  {
+                                                      if (args.CtrlKey)
+                                                          HandleCtrlClick(it.DisplayName);
+                                                  }">
+
                                             <ItemHoverInfo Item="it">
                                                 @drop.Drop
+
                                                 @if (drop.Count > 1)
                                                 {
                                                     <span>(@drop.Count)</span>
+                                                }
+
+                                                @if (it is DivinationCard card && card.CardWeight > 0)
+                                                {
+                                                    <span class="card-weight-badge @GetWeightClass(card.CardWeight)"
+                                                          title="Estimated Stacked Deck weight">
+                                                        @card.CardWeight.ToString("N0")
+                                                    </span>
                                                 }
                                             </ItemHoverInfo>
                                         </span>
@@ -584,11 +597,14 @@ else
                                 }
                             </td>
                         }
-                        <td>
-                            <span class="badge bg-secondary me-1 mb-1">
-                                @FormatDuration(kill.ElapsedTime)
-                            </span>
-                        </td>
+                        @if(!Timeless)
+                        {
+                            <td>
+                                <span class="badge bg-secondary me-1 mb-1">
+                                    @FormatDuration(kill.ElapsedTime)
+                                </span>
+                            </td>
+                        }
                         @if(!OnePortal)
                         {
                             <td>
@@ -747,9 +763,11 @@ else
     [Parameter]
     public bool CanTrackUncollectedItems { get; set; } = false;
 
-
     [Parameter]
     public bool NoPackSize { get; set; } = false;
+
+    [Parameter]
+    public bool AutoComplete { get; set; } = false;
 
     private bool IsSmartDisplay;
 
@@ -833,6 +851,7 @@ else
         _navigateService.OnTriggerTimerAsync = HandleTimerTrigger;
         _navigateService.OnTriggerTimerPauseAsync = HandleTimerPauseTrigger;
         _navigateService.OnTriggerDeathAsync = HandleDeathTrigger;
+        _navigateService.OnTriggerDivCardAsync = HandleDivCardTrigger;
 
         IsSmartDisplay = UserSettings.EnableSmartDisplay || ForceSmartDisplay;
 
@@ -1332,6 +1351,8 @@ else
 
     private async Task HandleTimerTrigger(string location)
     {
+        if (_performanceTracker is null)
+            return;
         if (!Bosses.Any(boss => boss.Contains(location, StringComparison.OrdinalIgnoreCase)))
         {
             return;
@@ -1347,6 +1368,9 @@ else
 
     private async Task HandleTimerPauseTrigger()
     {
+        if (_performanceTracker is null)
+            return;
+
         if (UserSettings.EnableTimerSounds && _performanceTracker.IsRunning)
         {
             await JS.InvokeAsync<string?>("notificationUtilities.stopTimer", "Timer Paused");
@@ -1357,6 +1381,8 @@ else
 
     private async Task HandleDeathTrigger()
     {
+        if (_performanceTracker is null)
+            return;
         await _performanceTracker.IncreaseDeaths();
 
         if (UserSettings.EnableTimerSounds && _performanceTracker.IsRunning)
@@ -1368,6 +1394,27 @@ else
         StateHasChanged();
         await Task.CompletedTask;
     }
+
+    private async Task HandleDivCardTrigger(string card)
+    {
+        var foundCard = ArtLocator.GetDivinationCard(card.Split('{')[1].Split('}')[0]);
+
+        if (foundCard == null)
+            return;
+
+        if (UserSettings.PlayTinkSounds && ((foundCard.CardWeight < 200 && foundCard.CardWeight > 0) || DivinationCard.IsTink(foundCard)))
+        {
+            await JS.InvokeAsync<string?>("notificationUtilities.tink");
+        }
+
+        BonusDrops.Add(new DropOption(foundCard.GetItemKey(), foundCard, false));
+        SelectedDrops.Add(foundCard.GetItemKey());
+        StateHasChanged();
+        if (AutoComplete)
+            await RecordKill();
+        await Task.CompletedTask;
+    }
+
 
     private string GetOwned(string itemName)
     {
@@ -1648,5 +1695,17 @@ else
             BonusItemSearch = string.Empty;
 
         await JS.InvokeAsync<string?>("notificationUtilities.success", string.Format("{0} added to drop table.", item.DisplayName));
+    }
+
+    private static string GetWeightClass(int weight)
+    {
+        return weight switch
+        {
+            <= 200 => "card-weight-exceptional",
+            <= 500 => "card-weight-rare",
+            <= 1000 => "card-weight-uncommon",
+            <= 2000 => "card-weight-common",
+            _ => "card-weight-very-common"
+        };
     }
 }

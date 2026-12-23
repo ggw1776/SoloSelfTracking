@@ -2276,5 +2276,9 @@ namespace SoloSelfTracking.Models.StaticClasses
             new(new EquipmentItem( "Iron Flask", Enumerations.EItemType.IronFlask, Enumerations.EItemRarity.Normal), 0f, true),
             new(Uniques.VoranasPreparation, 0f),
         ];
+
+        public readonly static List<DropTableEntry> EmptyTable = [
+
+        ];
     }
 }

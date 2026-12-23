@@ -2,6 +2,7 @@
 var confettiBurst = new Audio('../audio/458398__breviceps__balloon-pop-christmas-cracker-confetti-cannon.wav')
 var cheering = new Audio('../audio/337000__timkahn__cheer-01.wav')
 var music = new Audio('../audio/254644__klankbeeld__intro-brass-01.wav')
+var tink = new Audio('../audio/tink.mp3')
 
 let strudelInitialization = null;
 
@@ -126,5 +127,8 @@ window.notificationUtilities = {
         confettiBurst.play();
         cheering.play();
         music.play();
+    },
+    tink: async function () {
+        tink.play();
     }
 };

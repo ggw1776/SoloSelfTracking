@@ -74,6 +74,19 @@
             </div>
         }
 
+        @if (StoredSettings != null && StoredSettings.EnableDivCard)
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="stacked-deck" title="Stacked Deck">
+                    <span class="bi bi-div-fill-nav-menu" aria-hidden="true"></span>
+                    @if (!IsCollapsed)
+                    {
+                        <span>Stacked Deck</span>
+                    }
+                </NavLink>
+            </div>
+        }
+
         @if (StoredSettings != null && StoredSettings.EnableAnomaly)
         {
             <div class="nav-item px-3">

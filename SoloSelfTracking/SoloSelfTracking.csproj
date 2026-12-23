@@ -31,6 +31,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Update="wwwroot\img\item\div\cards.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Update="wwwroot\img\item\unique\item-images.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

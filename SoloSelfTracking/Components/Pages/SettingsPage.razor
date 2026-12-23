@@ -284,6 +284,25 @@
                            <span class="setting-slider"></span>
                        </label>
             </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="PlayTinkSounds">
+                        Play Drop Sounds
+                    </label>
+                    <p>
+                        Plays a drop sound (tink) for when some rare drops are collected. Currently only enabled for Stacked Deck tracking.
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="PlayTinkSounds"
+                           type="checkbox"
+                           checked="@StoredSettings.PlayTinkSounds"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.PlayTinkSounds), e)" />
+                           <span class="setting-slider"></span>
+                       </label>
+            </div>
         </div>
 
         <div class="settings-section">
@@ -340,6 +359,19 @@
                     <input id="EnableFates" type="checkbox"
                            checked="@StoredSettings.EnableFates"
                            @onchange="e => UpdateSetting(nameof(StoredSettings.EnableFates), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableDivCard">Stacked Deck Tracker</label>
+                    <p>Show or hide the Stacked Deck tracking page. Intended to be used with the Client.txt monitor enabled.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableDivCard" type="checkbox"
+                           checked="@StoredSettings.EnableDivCard"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableDivCard), e)" />
                     <span class="setting-slider"></span>
                 </label>
             </div>
@@ -981,6 +1013,12 @@
                 break;
             case nameof(StoredSettings.ShowAdvancedDropStatistics):
                 StoredSettings.ShowAdvancedDropStatistics = value;
+                break;
+            case nameof(StoredSettings.EnableDivCard):
+                StoredSettings.EnableDivCard = value;
+                break;
+            case nameof(StoredSettings.PlayTinkSounds):
+                StoredSettings.PlayTinkSounds = value;
                 break;
             default:
                 return;

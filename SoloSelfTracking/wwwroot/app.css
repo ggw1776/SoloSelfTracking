@@ -2662,77 +2662,114 @@ min-width:250px;
 
 .drop-tier-5 {
     color: #8c857b;
-.occupancy-label,
-.stack-count-label {
-    color: white;
-    font-weight: bold;
-    line-height: 1;
-    text-shadow: 1px 1px 2px black;
-    white-space: nowrap;
 }
 
-.occupancy-label {
-    font-size: 10px;
-}
+    .occupancy-label,
+    .stack-count-label {
+        color: white;
+        font-weight: bold;
+        line-height: 1;
+        text-shadow: 1px 1px 2px black;
+        white-space: nowrap;
+    }
 
-.stack-count-label {
-    color: #ffe66d;
-    font-size: 14px;
-    text-align: right;
-}
-.recognition-summary {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    padding: 12px;
-    margin-bottom: 12px;
-    background: #211e1b;
-    border: 1px solid #514334;
-    border-radius: 3px;
-    color: #d4c8b0;
-}
+    .occupancy-label {
+        font-size: 10px;
+    }
 
-.recognition-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
+    .stack-count-label {
+        color: #ffe66d;
+        font-size: 14px;
+        text-align: right;
+    }
 
-.recognition-icon {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    background: #11100f;
-    border: 1px solid #514334;
-    border-radius: 3px;
-}
+    .recognition-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        padding: 12px;
+        margin-bottom: 12px;
+        background: #211e1b;
+        border: 1px solid #514334;
+        border-radius: 3px;
+        color: #d4c8b0;
+    }
 
-.recognition-icon-small {
-    width: 26px;
-    height: 26px;
-    object-fit: contain;
-}
+    .recognition-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
 
-.recognition-candidates {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
+    .recognition-icon {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        background: #11100f;
+        border: 1px solid #514334;
+        border-radius: 3px;
+    }
 
-.recognition-candidate {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 3px 6px;
-    background: #191715;
-    border: 1px solid #38312a;
-    border-radius: 3px;
-    font-size: 0.85rem;
-}
+    .recognition-icon-small {
+        width: 26px;
+        height: 26px;
+        object-fit: contain;
+    }
 
-.candidate-score {
-    margin-left: auto;
-    padding-left: 12px;
-    color: #b89a5a;
-    font-variant-numeric: tabular-nums;
-}
+    .recognition-candidates {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .recognition-candidate {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 3px 6px;
+        background: #191715;
+        border: 1px solid #38312a;
+        border-radius: 3px;
+        font-size: 0.85rem;
+    }
+
+    .candidate-score {
+        margin-left: auto;
+        padding-left: 12px;
+        color: #b89a5a;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .card-weight-badge {
+        display: inline-block;
+        margin-left: 4px;
+        padding: 1px 4px;
+        font-size: 0.70rem;
+        font-weight: 1;
+        line-height: 1;
+        border: 1px solid currentColor;
+        border-radius: 2px;
+        padding: 2px;
+        background: var(--poe-bg, #11100f);
+        vertical-align: middle;
+    }
+
+    .card-weight-exceptional {
+        color: #e5bc62;
+    }
+
+    .card-weight-rare {
+        color: #b985c9;
+    }
+
+    .card-weight-uncommon {
+        color: #7e9fc4;
+    }
+
+    .card-weight-common {
+        color: #8ca67b;
+    }
+
+    .card-weight-very-common {
+        color: #8c857b;
+    }
