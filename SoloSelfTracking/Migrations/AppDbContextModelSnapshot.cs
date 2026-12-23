@@ -260,6 +260,9 @@ namespace SoloSelfTracking.Migrations
                     b.Property<bool>("EnableConfetti")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("EnableDivCard")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("EnableExpedition")
                         .HasColumnType("INTEGER");
 
@@ -357,6 +360,9 @@ namespace SoloSelfTracking.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("EnableWombgifts")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("PlayTinkSounds")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("ShowAdvancedDropStatistics")

@@ -7,6 +7,7 @@
         public Func<Task>? OnTriggerTimerPauseAsync { get; set; }
         public Func<Task>? OnTriggerDeathAsync { get; set; }
         public Func<Task>? OnTriggerMapParseAsync { get; set; }
+        public Func<string, Task>? OnTriggerDivCardAsync { get; set; }
 
         public async Task TriggerNavigateAsync(string location)
         {
@@ -41,6 +42,13 @@
             if (OnTriggerMapParseAsync != null)
             {
                 await OnTriggerMapParseAsync.Invoke();
+            }
+        }
+        public async Task TriggerDivCardAsync(string card)
+        {
+            if (OnTriggerDivCardAsync != null)
+            {
+                await OnTriggerDivCardAsync.Invoke(card);
             }
         }
     }

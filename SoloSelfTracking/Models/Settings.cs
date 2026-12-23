@@ -25,6 +25,7 @@
         public bool EnableConfetti { get; set; } = true;
         public bool EnableLadderTiers { get; set; } = true;
         public bool ShowAdvancedDropStatistics { get; set; } = true;
+        public bool PlayTinkSounds { get; set; } = true;
 
         //pages
 
@@ -53,6 +54,7 @@
         public bool EnableLinkDirectory { get; set; } = true;
         public bool EnableSyndicate { get; set; } = true;
         public bool EnableVaults { get; set; } = true;
+        public bool EnableDivCard { get; set; } = true;
 
         //Advanced
         public bool TrackUncollectedItems { get; set; } = true;

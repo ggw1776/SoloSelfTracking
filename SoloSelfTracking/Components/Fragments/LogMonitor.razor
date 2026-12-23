@@ -1,5 +1,6 @@
 ﻿@using System.Text
 @using Repositories
+@using SoloSelfTracking.Models
 @using SoloSelfTracking.Utilities
 @rendermode InteractiveServer
 @implements IAsyncDisposable
@@ -74,27 +75,19 @@
     private CancellationTokenSource? _pollingCts;
     private Task? _pollingTask;
 
-    private bool _enableTpScrollAlarm = false;
     private readonly int MAX_HIDEOUT_BEFORE_TP_SCROLL_ALARM = 35;
     private List<string> _detectedHideoutLines = new List<string>();
     private List<string> _detectedDeathLines = new List<string>();
+    private List<string> _detectedDivCardLines = new List<string>();
 
-    private bool _enableTabNavigate = false;
-    private bool _enableTimerStart = false;
-    private bool _enableTimerStop = false;
-    private bool _enableAutoDeathCounter = false;
     private TriggerService _trigger; 
 
     private readonly SemaphoreSlim _refreshLock = new(1, 1);
+    private Settings UserSettings;
 
     protected override async Task OnInitializedAsync()
     {
-        var settingsRepo = await Repository.GetAsync();
-        _enableTpScrollAlarm = settingsRepo.EnableTeleportScrollNotification;
-        _enableTabNavigate = settingsRepo.EnableAutoTabNavigation;
-        _enableTimerStart = settingsRepo.EnableAutomaticTimerStart;
-        _enableTimerStop = settingsRepo.EnablePauseTimerOnEnterHideout;
-        _enableAutoDeathCounter = settingsRepo.EnableAutoDeathCounter;
+        UserSettings = await Repository.GetAsync();
 
         _trigger = TriggerService;
     }
@@ -206,19 +199,23 @@
 
             await HandleHideoutDetection();
 
-            if (_enableTabNavigate)
+            if (UserSettings.EnableAutoTabNavigation)
             {
                 var navigateLocation = FindNavigationTrigger();
                 if (navigateLocation != "NOTFOUND")
                 {
                     await _trigger.TriggerNavigateAsync(navigateLocation);
-                    if (_enableTimerStart)
+                    if (UserSettings.EnableAutomaticTimerStart)
                         await _trigger.TriggerTimerAsync(navigateLocation);
                 }
             }
 
-            if (_enableAutoDeathCounter)
+            if (UserSettings.EnableAutoDeathCounter)
                 await HandleDeathDetection();
+
+
+            if (UserSettings.EnableDivCard)
+                await HandleDivCardDetection();
 
 
             _lastUpdated = DateTime.Now;
@@ -234,6 +231,25 @@
         }
 
         await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task HandleDivCardDetection()
+    {
+        var divCardLines = _lines.Where(x => x.Contains("Card drawn from the deck:"));
+        foreach (var line in divCardLines)
+        {
+            if (!_detectedDivCardLines.Contains(line))
+            {
+                _detectedDivCardLines.Add(line);
+                if (_trigger.OnTriggerDivCardAsync != null)
+                    await _trigger.OnTriggerDivCardAsync(line);
+            }
+        }
+
+        if (_detectedDivCardLines.Count > LineCount) // very sloppy rolling counter but i care very little
+        {
+            _detectedDivCardLines.RemoveAt(0);
+        }
     }
 
     private string FindNavigationTrigger()
@@ -482,7 +498,7 @@
             if (!_detectedHideoutLines.Contains(line) && line.Contains("You have entered"))
             {
                 _detectedHideoutLines.Add(line);
-                if (_enableTimerStop && _trigger.OnTriggerTimerPauseAsync != null)
+                if (UserSettings.EnablePauseTimerOnEnterHideout && _trigger.OnTriggerTimerPauseAsync != null)
                     await _trigger.OnTriggerTimerPauseAsync();
                     
             }
@@ -490,7 +506,7 @@
 
         if (_detectedHideoutLines.Count > MAX_HIDEOUT_BEFORE_TP_SCROLL_ALARM)
         {
-            if (_enableTpScrollAlarm)
+            if (UserSettings.EnableTeleportScrollNotification)
                 await JS.InvokeAsync<string?>("notificationUtilities.warning", "You might be running low on teleportation scrolls!");
             _detectedHideoutLines.Clear();
         }

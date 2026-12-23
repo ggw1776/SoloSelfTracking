@@ -83,11 +83,15 @@ idk make a PR and I'll look at it
 
 A local LLM was leveraged for code formatting (e.g. EBaseType), some light linting, the thread radial component, and CSS class creation. All mission-critical code was architected and written by a flesh-and-blood human. Contributors to this repository are encouraged to use LLM-generated code minimally and disclose LLM usage in pull requests.
 
+OCR code is primarily LLM generated, but configured, architected, and finalized by a human.
+
 
 
 # CREDITS
 
-All Path of Exile related content, including item descriptions and images Copyright (c) Grinding Gear Games
+All Path of Exile related content, including item descriptions and images, and all divination card data, descriptions, flavour text, and artwork are the intellectual property of Grinding Gear Games. Copyright (c) Grinding Gear Games
+
+Item drop (tink.mp3) sound - Copyright (c) Grinding Gear Games
 
 https://github.com/PathOfBuildingCommunity/PathOfBuilding/ - Unique item definitions
 
@@ -108,3 +112,8 @@ Balloon Pop / Christmas cracker / Confetti Cannon by Breviceps -- https://freeso
 cheer 01.wav by tim.kahn -- https://freesound.org/s/337000/ -- License: Attribution 4.0
 
 intro brass 01.wav by klankbeeld -- https://freesound.org/s/254644/ -- License: Attribution 4.0
+
+Divination Card package from https://www.npmjs.com/package/@navali/poe1-divination-cards
+
+Divination Card weights sourced from the above package: "Current weight refreshes use community estimates from Wraeclast Cards. Historical weights and retained boss metadata include contributions from @Nerdyjoe and the Prohibited Library community through empirical testing."
+
