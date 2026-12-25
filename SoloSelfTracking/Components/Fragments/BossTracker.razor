@@ -1424,7 +1424,7 @@ else
 
         BonusDrops.Add(new DropOption(foundCard.GetItemKey(), foundCard, false));
         SelectedDrops.Add(foundCard.GetItemKey());
-        StateHasChanged();
+        //StateHasChanged();
         if (AutoComplete)
             await RecordKill();
         await Task.CompletedTask;
