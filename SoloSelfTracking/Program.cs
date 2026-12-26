@@ -44,7 +44,7 @@ builder.Services.AddScoped<TriggerService>();
 builder.Services.AddSingleton<IInventoryItemRecognitionService, InventoryItemRecognitionService>();
 builder.Services.AddScoped<IInventoryScanningService, InventoryScanningService>();
 
-var UserAgent = "SoloSelfTracking/beta-0.7.0";
+var UserAgent = "SoloSelfTracking/beta-0.7.1";
 
 builder.Services.AddHttpClient<PoELadderApiAdapter>(client =>
 {
