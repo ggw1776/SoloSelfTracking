@@ -2,10 +2,20 @@
 @rendermode InteractiveServer
 @using SoloSelfTracking.Components.Fragments
 @using SoloSelfTracking.Models
+@using SoloSelfTracking.Models.StaticClasses
 @using SoloSelfTracking.Repositories
 @inject IncursionRecordRepository Repository
 
-<BossAnalysis Title="Incursion Analysis" Bosses="Bosses" Verb="Temple" VerbPlural="Temples" Maps="true" />
+@if (!isLoading)
+{
+    <BossAnalysis Title="Incursion Analysis"
+                  Bosses="Bosses"
+                  Verb="Temple"
+                  VerbPlural="Temples"
+                  Maps="true"
+                  Records="@History"
+                  DropEligibility="@IncursionDropEligibility.IsEligible" />
+}
 
 @if (isLoading)
 {

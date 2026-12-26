@@ -61,7 +61,7 @@
 
 @code {
     private const string StorageKey = "terminal-file-path";
-    private const int LineCount = 8;
+    private const int LineCount = 20;
 
     private string _path = string.Empty;
     private string? _error;
@@ -288,6 +288,7 @@
             case "Prohibited Library":
             case "Repository":
             case "Tunnels":
+            case "Records Office":
                 result = location;
                 break;
             case "Eye of the Storm":
@@ -368,6 +369,9 @@
                 break;
             case "Starfall Crater":
                 result = "Black Knight";
+                break;
+            case "The Temple of Atzoatl":
+                result = "Incursion";
                 break;
             // don't look at me i'm hideous
             // LLM generated from copy/paste of poe wiki quadrants

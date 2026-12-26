@@ -420,6 +420,10 @@ else
                             {
                                 <th class="text-end">Uncollected Count</th>
                             }
+                            @if (DropEligibility != null)
+                            {
+                                <th class="text-end">Eligible @VerbPlural</th>
+                            }
                             <th class="text-end">
                                 <button class="btn btn-link p-0 text-reset"
                                         @onclick="() => SortDropRates(nameof(DropRateRow.Rate))">
@@ -480,6 +484,12 @@ else
                                 @if (TrackUncollectedItems)
                                 {
                                     <th class="text-end">@row.UncollectedCount</th>
+                                }
+                                @if (DropEligibility != null)
+                                {
+                                    <td class="text-end">
+                                        @row.BossKills / @row.TotalBossKills
+                                    </td>
                                 }
                                 <td class="text-end">@row.Rate.ToString("P2")</td>
                                 @if (UserSettings.ShowReportedRate)
@@ -562,6 +572,12 @@ else
 
     [Parameter]
     public bool CanTrackUncollectedItems { get; set; } = false;
+
+    [Parameter]
+    public Func<KillRecord, string, bool?>? DropEligibility { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<KillRecord>? Records { get; set; }
 
     private Settings UserSettings; 
 
@@ -675,6 +691,17 @@ else
 
                 foreach (var item in items)
                 {
+                    var eligibleKills = bossKills
+                        .Where(k => IsDropEligible(k, item))
+                        .OrderBy(k => k.Date)
+                        .ThenBy(k => k.Id)
+                        .ToList();
+
+                    int eligibleCount = eligibleKills.Count;
+
+                    if (eligibleCount == 0)
+                        continue;
+
                     bool ContainsDrop(KillRecord kill)
                     {
                         return kill.Drops
@@ -685,15 +712,9 @@ else
                                 StringComparison.OrdinalIgnoreCase));
                     }
 
-                    var matchingKills = bossKills.Count(ContainsDrop);
+                    int matchingKills = eligibleKills.Count(ContainsDrop);
 
-                    var currentDryStreak = bossKills
-                        .AsEnumerable()
-                        .Reverse()
-                        .TakeWhile(k => !ContainsDrop(k))
-                        .Count();
-
-                    int dropCount = bossKills.Sum(k =>
+                    int dropCount = eligibleKills.Sum(k =>
                         k.Drops
                             .Where(d => string.Equals(
                                 d.Drop,
@@ -701,7 +722,7 @@ else
                                 StringComparison.OrdinalIgnoreCase))
                             .Sum(d => Math.Max(1, d.Count)));
 
-                    int uncollectedCount = bossKills.Sum(k =>
+                    int uncollectedCount = eligibleKills.Sum(k =>
                         k.UncollectedDrops
                             .Where(d => string.Equals(
                                 d.Drop,
@@ -709,38 +730,57 @@ else
                                 StringComparison.OrdinalIgnoreCase))
                             .Sum(d => Math.Max(1, d.Count)));
 
+                    int currentDryStreak = eligibleKills
+                        .AsEnumerable()
+                        .Reverse()
+                        .TakeWhile(k => !ContainsDrop(k))
+                        .Count();
+
                     var row = new DropRateRow
-                        {
-                            Boss = group.Key,
-                            Item = item,
-                            BossKills = bossKills.Count,
-                            DropCount = dropCount,
-                            UncollectedCount = uncollectedCount,
-                            KillsWithDrop = matchingKills,
-                            Rate = bossKills.Count > 0
-                                ? (float)matchingKills / bossKills.Count
-                                : 0,
-                            ReportedRate = DropRateLookup.Find(group.Key, item)
-                        };
-
-                    row.CurrentDryStreak = currentDryStreak;
-
-                    if (row.ReportedRate is float reportedRate && float.IsFinite(reportedRate) && reportedRate > 0 && reportedRate <= 100)
                     {
-                        row.DryStreakProbability = Math.Pow(1.0 - reportedRate / 100.0, currentDryStreak);
+                        Boss = group.Key,
+                        Item = item,
+
+                        BossKills = eligibleCount,
+                        TotalBossKills = bossKills.Count,
+
+                        DropCount = dropCount,
+                        UncollectedCount = uncollectedCount,
+                        KillsWithDrop = matchingKills,
+
+                        Rate = (float)matchingKills / eligibleCount,
+
+                        ReportedRate = DropRateLookup.Find(group.Key, item),
+
+                        CurrentDryStreak = currentDryStreak
+                    };
+
+                    if (row.ReportedRate is float reportedRate &&
+                        float.IsFinite(reportedRate) &&
+                        reportedRate > 0 &&
+                        reportedRate <= 100)
+                    {
+                        double probability = reportedRate / 100.0;
+
+                        row.ExpectedDrops = Math.Round(
+                            probability * eligibleCount).ToString();
+
+                        row.DryStreakProbability = Math.Pow(
+                            1.0 - probability,
+                            currentDryStreak);
+                    }
+                    else
+                    {
+                        row.ExpectedDrops = "N/A";
                     }
 
                     var confidence = CalculateConfidenceInterval(
                         matchingKills,
-                        bossKills.Count);
+                        eligibleCount);
 
                     row.ConfidenceLower = confidence.Lower;
                     row.ConfidenceUpper = confidence.Upper;
 
-                    if (row.ReportedRate != null && row.ReportedRate != float.NegativeInfinity && row.ReportedRate != float.PositiveInfinity && row.ReportedRate != 0)
-                        row.ExpectedDrops = Math.Round((decimal)(row.ReportedRate / 100f * bossKills.Count)).ToString();
-                    else
-                        row.ExpectedDrops = "N/A";
                     rows.Add(row);
                 }
             }
@@ -854,7 +894,11 @@ else
     {
         try
         {
-            if (Bosses.Count == 1 && string.Equals(Bosses.Single(), "All"))
+            if (Records != null)
+            {
+                History = Records.ToList();
+            }
+            else if (Bosses.Count == 1 && string.Equals(Bosses.Single(), "All"))
             {
                 History = await Repository.GetAllAsync();
             }
@@ -944,6 +988,7 @@ else
         public double? DryStreakProbability { get; set; }
         public double ConfidenceLower { get; set; }
         public double ConfidenceUpper { get; set; }
+        public int TotalBossKills { get; set; }
     }
 
     private sealed class BossStat
@@ -1130,6 +1175,7 @@ else
             var kills = FilteredKills
                 .Where(k => k.IsMapStatsSet())
                 .Where(k => eligibleBosses.Contains(k.Boss))
+                .Where(k => IsDropEligible(k, selectedMapItem))
                 .ToList();
 
             if (kills.Count == 0)
@@ -1258,4 +1304,10 @@ else
         .Distinct(StringComparer.OrdinalIgnoreCase)
         .OrderBy(x => x)
         .ToList();
+
+    private bool IsDropEligible(KillRecord record, string item)
+    {
+        return DropEligibility == null
+            || DropEligibility(record, item) == true;
+    }
 }

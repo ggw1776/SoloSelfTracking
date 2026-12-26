@@ -1285,8 +1285,23 @@ else
                 }
             }
 
-            if (SelectedDrops.Add(matchingDrop.Key))
+            try
+            {
+                int count = int.Parse(lines[4].Split("Stack Size: ")[1].Split("/")[0], System.Globalization.NumberStyles.AllowThousands);
+                for (int x = 0; x < count-1; x++)
+                {
+                    CurrentMultidropRecords.Add(matchingDrop.Key);
+                    SelectedDrops.Add(matchingDrop.Key);
+                }
+            }
+            catch (Exception _)
+            {
+                SelectedDrops.Add(matchingDrop.Key);
+            }
+            finally
+            {
                 StateHasChanged();
+            }
         }
         return true;
     }
@@ -1409,7 +1424,7 @@ else
 
         BonusDrops.Add(new DropOption(foundCard.GetItemKey(), foundCard, false));
         SelectedDrops.Add(foundCard.GetItemKey());
-        StateHasChanged();
+        //StateHasChanged();
         if (AutoComplete)
             await RecordKill();
         await Task.CompletedTask;
