@@ -79,6 +79,7 @@
     private List<string> _detectedHideoutLines = new List<string>();
     private List<string> _detectedDeathLines = new List<string>();
     private List<string> _detectedDivCardLines = new List<string>();
+    private List<string> _detectedNavigationLines = new List<string>();
 
     private TriggerService _trigger; 
 
@@ -259,13 +260,21 @@
         navTrigger.Reverse();
         foreach(var line in navTrigger)
         {
-            if (line.Contains("LOADING SCREEN"))
+            if (line.Contains("LOADING SCREEN") && !_detectedNavigationLines.Contains(line))
             {
                 var text = line.Split("[LOADING SCREEN] (")[1].Split(')')[0];
                 location = MatchLocation(text);
+                if (location != "NOTFOUND")
+                    _detectedNavigationLines.Add(location);
                 break;
             }
         }
+
+        if (_detectedNavigationLines.Count > LineCount) // very sloppy rolling counter but i care very little
+        {
+            _detectedNavigationLines.RemoveAt(0);
+        }
+
         return location;
     }
 
