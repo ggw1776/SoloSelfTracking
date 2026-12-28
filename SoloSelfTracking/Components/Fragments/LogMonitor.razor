@@ -265,7 +265,7 @@
                 var text = line.Split("[LOADING SCREEN] (")[1].Split(')')[0];
                 location = MatchLocation(text);
                 if (location != "NOTFOUND")
-                    _detectedNavigationLines.Add(location);
+                    _detectedNavigationLines.Add(line);
                 break;
             }
         }
