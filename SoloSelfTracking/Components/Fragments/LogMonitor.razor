@@ -291,6 +291,9 @@
             case "Records Office":
                 result = location;
                 break;
+            case "Estate Path":
+                result = "_LABNAV_";
+                break;
             case "Eye of the Storm":
                 result = "Sirus";
                 break;
@@ -496,7 +499,7 @@
 
     private async Task HandleHideoutDetection()
     {
-        var hideoutLines = _lines.Where(x => x.Contains("Hideout") || x.Contains("The Rogue Harbour")).ToList();
+        var hideoutLines = _lines.Where(x => x.Contains("Hideout") || x.Contains("The Rogue Harbour") || x.Contains("The Sarn Encampment")).ToList();
         foreach (var line in hideoutLines)
         {
             if (!_detectedHideoutLines.Contains(line) && line.Contains("You have entered"))

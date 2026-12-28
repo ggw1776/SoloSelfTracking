@@ -768,6 +768,8 @@ else
 
     [Parameter]
     public bool AutoComplete { get; set; } = false;
+    [Parameter]
+    public string AlternateTimerStartString { get; set; } = string.Empty;
 
     private bool IsSmartDisplay;
 
@@ -1368,7 +1370,9 @@ else
     {
         if (_performanceTracker is null)
             return;
-        if (!Bosses.Any(boss => boss.Contains(location, StringComparison.OrdinalIgnoreCase)))
+
+        var bossSet = string.IsNullOrEmpty(AlternateTimerStartString) ? Bosses : Bosses.Append(AlternateTimerStartString);
+        if (!bossSet.Any(boss => boss.Contains(location, StringComparison.OrdinalIgnoreCase)))
         {
             return;
         }
