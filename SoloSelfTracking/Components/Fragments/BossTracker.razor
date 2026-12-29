@@ -787,6 +787,8 @@ else
     private int _deaths;
     private PerformanceTracker? _performanceTracker;
 
+    private bool DoAutoComplete;
+
     private int _mapQuantity = 0;
     private int _mapRarity = 0;
     private int _mapPackSize = 0;
@@ -860,6 +862,8 @@ else
         HasStrategy = HasStrategy || HasThreads;
 
         TrackUncollectedItems = UserSettings.TrackUncollectedItems && CanTrackUncollectedItems;
+
+        DoAutoComplete = UserSettings.AutoCompleteOnePortalRuns || AutoComplete;
 
         if (UserSettings.EnableLadder)
         {
@@ -1395,6 +1399,9 @@ else
             await JS.InvokeAsync<string?>("notificationUtilities.stopTimer", "Timer Paused");
         }
         await _performanceTracker.StopTimer();
+        
+        if (DoAutoComplete)
+            await RecordKill();
         await Task.CompletedTask;
     }
 
@@ -1429,7 +1436,7 @@ else
         BonusDrops.Add(new DropOption(foundCard.GetItemKey(), foundCard, false));
         SelectedDrops.Add(foundCard.GetItemKey());
         //StateHasChanged();
-        if (AutoComplete)
+        if (DoAutoComplete)
             await RecordKill();
         await Task.CompletedTask;
     }

@@ -1062,7 +1062,7 @@ else
         };
     }
 
-    private sealed record MapModifierDefinition(string Key, string Label, Func<KillRecord, double> Selector, double BucketSize = 25, bool IsPercentage = true);
+    private sealed record MapModifierDefinition(string Key, string Label, Func<KillRecord, double> Selector, double BucketSize = 10, bool IsPercentage = true);
 
     private sealed class MapModifierStat
     {

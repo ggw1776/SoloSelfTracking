@@ -776,6 +776,27 @@
 <span class="setting-slider"></span>
 </label>
             </div>
+
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="AutoCompleteOnePortalRuns">
+                        Show Advanced Drop Statistics
+                    </label>
+                    <p>
+                        Automatically completes runs if they're one portal and you return to a town (e.g. Lab or Sanctum)
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="AutoCompleteOnePortalRuns"
+                           type="checkbox"
+                           checked="@StoredSettings.AutoCompleteOnePortalRuns"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.AutoCompleteOnePortalRuns), e)" />
+<span class="setting-slider"></span>
+</label>
+            </div>
         </div>
 
         <div class="settings-section">
@@ -1019,6 +1040,9 @@
                 break;
             case nameof(StoredSettings.PlayTinkSounds):
                 StoredSettings.PlayTinkSounds = value;
+                break;
+            case nameof(StoredSettings.AutoCompleteOnePortalRuns):
+                StoredSettings.AutoCompleteOnePortalRuns = value;
                 break;
             default:
                 return;
