@@ -56,11 +56,29 @@ namespace SoloSelfTracking.Services
                 return;
             }
 
-            var result = await api.GetUserOwnershipAsync(record.Username, record.League, cancellationToken);
+            var result = await api.GetFilteredUserOwnershipAsync(
+                record.Username,
+                record.League,
+                "owned",
+                "active");
+
             var ownership = LadderRecord.ExtractOwnership(result);
-            record.OwnedUniques = ownership;
-            record.LastUpdate = DateTime.UtcNow;
-            await repository.SaveAsync(record);
+
+            var uniqueItems = await api.GetUniqueItemTiersAsync(record.League);
+            var curioItems = await api.GetCurioItemTiersAsync();
+
+            await repository.UpsertItemTiersAsync(
+                uniqueItems.Concat(curioItems));
+
+            var ladderData = new LadderRecord()
+            {
+                LastUpdate = DateTime.UtcNow,
+                Username = record.Username,
+                League = record.League,
+                OwnedUniques = ownership
+            };
+
+            await repository.SaveAsync(ladderData);
         }
     }
 }

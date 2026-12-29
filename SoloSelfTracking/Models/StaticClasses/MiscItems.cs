@@ -104,5 +104,8 @@
         public static readonly MiscItem BaransCrest = new("Baran's Crest", "78px-Baran's_Crest_inventory_icon.png");
         public static readonly MiscItem DroxsCrest = new("Drox's Crest", "78px-Drox's_Crest_inventory_icon.png");
         public static readonly MiscItem VeritaniasCrest = new("Veritania's Crest", "78px-Veritania's_Crest_inventory_icon.png");
+
+        public static readonly MiscItem ZorathsEyeofMalevolence = new("Zorath's Eye of Malevolence", "78px-Zorath's_Eye_of_Malevolence_inventory_icon.png");
+        public static readonly MiscItem ZorathsEyeofAuthority = new("Zorath's Eye of Authority", "78px-Zorath's_Eye_of_Authority_inventory_icon.png");
     }
 }

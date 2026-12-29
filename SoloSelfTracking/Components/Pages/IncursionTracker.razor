@@ -70,6 +70,18 @@
                 {
                     <span class="badge bg-secondary me-1 mb-1">Lapidary Lens</span>
                 }
+                else if (string.Equals(room.Name, "Surveyor's Study", StringComparison.OrdinalIgnoreCase))
+                {
+                    <span class="badge bg-secondary me-1 mb-1">Map Corruption (1)</span>
+                }
+                else if (string.Equals(room.Name, "Office of Cartography", StringComparison.OrdinalIgnoreCase))
+                {
+                    <span class="badge bg-secondary me-1 mb-1">Map Corruption (3)</span>
+                }
+                else if (string.Equals(room.Name, "Atlas of Worlds", StringComparison.OrdinalIgnoreCase))
+                {
+                    <span class="badge bg-secondary me-1 mb-1">Map Corruption (5)</span>
+                }
 
                 <button class="temple-remove"
                         title="Remove room"

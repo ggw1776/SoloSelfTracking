@@ -236,6 +236,9 @@ namespace SoloSelfTracking.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("AutoCompleteOnePortalRuns")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("EnableAnomaly")
                         .HasColumnType("INTEGER");
 

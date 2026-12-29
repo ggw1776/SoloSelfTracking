@@ -26,6 +26,7 @@
         public bool EnableLadderTiers { get; set; } = true;
         public bool ShowAdvancedDropStatistics { get; set; } = true;
         public bool PlayTinkSounds { get; set; } = true;
+        public bool AutoCompleteOnePortalRuns { get; set; } = true;
 
         //pages
 
