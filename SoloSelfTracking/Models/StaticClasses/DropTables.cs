@@ -2280,5 +2280,19 @@ namespace SoloSelfTracking.Models.StaticClasses
         public readonly static List<DropTableEntry> EmptyTable = [
 
         ];
+
+        public readonly static List<DropTableEntry> AbyssalDepths = [
+            new(Uniques.Lightpoacher, 30f),
+            new(Uniques.Tombfist, 27f),
+            new(Uniques.BubonicTrail, 27f),
+            new(Uniques.ShroudoftheLightless, 3f),
+            new(Uniques.AmanamusGaze, 2.5f),
+            new(Uniques.KurgalsGaze, 2.5f),
+            new(Uniques.TecrodsGaze, 2.5f),
+            new(Uniques.UlamansGaze, 2.5f),
+            new(Uniques.DarknessEnthroned, 50f),
+            new(MiscItems.ZorathsEyeofMalevolence, 20f),
+            new(MiscItems.ZorathsEyeofAuthority, 20f)
+        ];
     }
 }
