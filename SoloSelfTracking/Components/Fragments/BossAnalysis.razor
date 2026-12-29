@@ -152,7 +152,7 @@ else
         </section>
     }
 
-    @if (Bosses.Count > 1)
+    @if (HasMultipleBosses)
     {
         <section class="mb-5">
             <h4>@Noun Stats</h4>
@@ -453,7 +453,7 @@ else
                                 continue;
                             var it = ItemIndex.FindItem(row.Item);
                             <tr @key="(row.Boss, row.Item)">
-                                @if (Bosses.Count > 1)
+                                @if (HasMultipleBosses)
                                 {
                                     <td>@row.Boss</td>
                                 }
@@ -579,6 +579,23 @@ else
     [Parameter]
     public IReadOnlyList<KillRecord>? Records { get; set; }
 
+    [Parameter]
+    public int? CutoffSeconds { get; set; }
+    private bool HasCutoff => CutoffSeconds is > 0;
+
+    private bool HasMultipleBosses => Bosses.Count > 1 || HasCutoff;
+
+    private string GetAnalysisBossName(KillRecord record)
+    {
+        if (!HasCutoff)
+            return record.Boss;
+
+        return record.ElapsedTime.TotalSeconds < CutoffSeconds!.Value
+            ? $"{record.Boss} (< {CutoffSeconds} seconds)"
+            : $"{record.Boss} (>= {CutoffSeconds} seconds)";
+    }
+
+
     private Settings UserSettings; 
 
     private List<KillRecord> History = new();
@@ -637,7 +654,7 @@ else
 
     private List<TimelineSeries> TimelineGroups =>
         TimelineKills
-            .GroupBy(k => k.Boss)
+            .GroupBy(GetAnalysisBossName)
             .OrderBy(g => g.Key)
             .Select((group, index) => new TimelineSeries
             {
@@ -652,17 +669,22 @@ else
 
 
     private List<string> BossOptions => History
-        .Select(k => k.Boss)
+        .Select(GetAnalysisBossName)
         .Distinct(StringComparer.OrdinalIgnoreCase)
         .OrderBy(b => b)
         .ToList();
 
-    private List<KillRecord> FilteredKills =>
-        selectedBoss == "All bosses"
-            ? History.Where(k => k.Date >= timelineStartDate && k.Date <= timelineEndDate.Value.Date.AddDays(1)).ToList()
-            : History.Where(k =>
-                string.Equals(k.Boss, selectedBoss,
-                    StringComparison.OrdinalIgnoreCase)).Where(k => k.Date >= timelineStartDate && k.Date <= timelineEndDate.Value.Date.AddDays(1)).ToList();
+    private List<KillRecord> FilteredKills => History
+    .Where(k =>
+        selectedBoss == "All bosses" ||
+        string.Equals(
+            GetAnalysisBossName(k),
+            selectedBoss,
+            StringComparison.OrdinalIgnoreCase))
+    .Where(k =>
+        k.Date >= timelineStartDate &&
+        k.Date <= timelineEndDate.Value.Date.AddDays(1))
+    .ToList();
 
     private List<DropRateRow> DropRateRows
     {
@@ -670,20 +692,21 @@ else
         {
             var rows = new List<DropRateRow>();
 
-            foreach (var group in FilteredKills.GroupBy(k => k.Boss))
+            foreach (var group in FilteredKills.GroupBy(GetAnalysisBossName))
             {
                 var bossKills = group
                     .OrderBy(k => k.Date)
                     .ThenBy(k => k.Id)
                     .ToList();
-
+                    
+                var originalBoss = bossKills.First().Boss;
                 var recordedItems = bossKills
                     .SelectMany(k => k.Drops)
                     .Select(d => d.Drop);
 
                 recordedItems = recordedItems.Concat(bossKills.SelectMany(k => k.UncollectedDrops).Select(d => d.Drop));
 
-                var tableItems = GetDropTable(group.Key).Select(d => d.Drop.DisplayName);
+                var tableItems = GetDropTable(originalBoss).Select(d => d.Drop.DisplayName);
 
                 var items = recordedItems
                     .Concat(tableItems)
@@ -750,7 +773,7 @@ else
 
                         Rate = (float)matchingKills / eligibleCount,
 
-                        ReportedRate = DropRateLookup.Find(group.Key, item),
+                        ReportedRate = DropRateLookup.Find(originalBoss, item),
 
                         CurrentDryStreak = currentDryStreak
                     };
@@ -813,7 +836,7 @@ else
         get
         {
             var stats = FilteredKills
-                .GroupBy(k => k.Boss)
+                .GroupBy(GetAnalysisBossName)
                 .Select(group =>
                 {
                     var kills = group.Count();

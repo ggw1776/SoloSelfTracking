@@ -2,7 +2,7 @@
 @rendermode InteractiveServer
 @using SoloSelfTracking.Components.Fragments
 
-<BossAnalysis Title="Lab Analysis" Bosses="Bosses" Verb="Run" VerbPlural="Runs" Noun="Lab" NounPlural="Labs" OnePortal="true" />
+<BossAnalysis Title="Lab Analysis" Bosses="Bosses" Verb="Run" VerbPlural="Runs" Noun="Lab" NounPlural="Labs" OnePortal="true" CutoffSeconds="100" />
 
 @code {
     private static readonly List<string> Bosses = new()
