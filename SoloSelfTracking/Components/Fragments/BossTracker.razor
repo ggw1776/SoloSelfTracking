@@ -1397,11 +1397,16 @@ else
         if (UserSettings.EnableTimerSounds && _performanceTracker.IsRunning)
         {
             await JS.InvokeAsync<string?>("notificationUtilities.stopTimer", "Timer Paused");
+
+            await _performanceTracker.StopTimer();
+            if (DoAutoComplete)
+                await RecordKill();
         }
-        await _performanceTracker.StopTimer();
+        else
+        {
+            await _performanceTracker.StopTimer();
+        }
         
-        if (DoAutoComplete)
-            await RecordKill();
         await Task.CompletedTask;
     }
 
