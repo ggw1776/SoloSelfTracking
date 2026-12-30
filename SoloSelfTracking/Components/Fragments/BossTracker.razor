@@ -863,7 +863,7 @@ else
 
         TrackUncollectedItems = UserSettings.TrackUncollectedItems && CanTrackUncollectedItems;
 
-        DoAutoComplete = UserSettings.AutoCompleteOnePortalRuns || AutoComplete;
+        DoAutoComplete = (UserSettings.AutoCompleteOnePortalRuns && OnePortal) || AutoComplete;
 
         if (UserSettings.EnableLadder)
         {
