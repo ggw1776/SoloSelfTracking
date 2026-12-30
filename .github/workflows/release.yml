@@ -40,6 +40,11 @@ jobs:
           --runtime ${{ matrix.runtime }}
           --self-contained true
           --output ./publish
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:PublishTrimmed=false
+          -p:DebugType=embedded
 
       # Windows packaging
       - name: Package Windows application
