@@ -698,7 +698,7 @@ else
                     .OrderBy(k => k.Date)
                     .ThenBy(k => k.Id)
                     .ToList();
-                    
+
                 var originalBoss = bossKills.First().Boss;
                 var recordedItems = bossKills
                     .SelectMany(k => k.Drops)
@@ -711,6 +711,11 @@ else
                 var items = recordedItems
                     .Concat(tableItems)
                     .Distinct(StringComparer.OrdinalIgnoreCase);
+
+                if (UserSettings.MingMode && !items.Contains(Uniques.MingsHeart.GetItemKey()))
+                {
+                    items = items.Append(Uniques.MingsHeart.DisplayName);
+                }
 
                 foreach (var item in items)
                 {
