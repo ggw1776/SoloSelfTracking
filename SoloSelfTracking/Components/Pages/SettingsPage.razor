@@ -484,6 +484,19 @@
 
             <div class="setting-row">
                 <div class="setting-info">
+                    <label for="EnableTransGem">Transfigured Gems</label>
+                    <p>Show or hide the Transfigured Gem checklist page.</p>
+                </div>
+                <label class="setting-switch">
+                    <input id="EnableTransGem" type="checkbox"
+                           checked="@StoredSettings.EnableTransGem"
+                           @onchange="e => UpdateSetting(nameof(StoredSettings.EnableTransGem), e)" />
+                    <span class="setting-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
                     <label for="EnableExpedition">Expedition</label>
                     <p>Show or hide the Expedition page.</p>
                 </div>

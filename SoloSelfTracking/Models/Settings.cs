@@ -57,6 +57,7 @@
         public bool EnableSyndicate { get; set; } = true;
         public bool EnableVaults { get; set; } = true;
         public bool EnableDivCard { get; set; } = true;
+        public bool EnableTransGem { get; set; } = true;
 
         //Advanced
         public bool TrackUncollectedItems { get; set; } = true;

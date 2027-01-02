@@ -1,0 +1,30 @@
+﻿@page "/transfigured-gems"
+@rendermode InteractiveServer
+@using SoloSelfTracking.Components.Fragments
+@using SoloSelfTracking.Models
+@using SoloSelfTracking.Models.StaticClasses
+
+<BossTracker Title="Transfigured Gems"
+             Bosses="bosses"
+             DropProvider="GetBossDrops"
+             OnePortal=true
+             Timeless="true"
+             Verb="Collection"
+             VerbPlural="Collections"
+             AlternateOwnership="true" />
+
+@code {
+    private readonly string[] bosses =
+    {
+        "Transfigured Gems"
+    };
+
+    private List<DropTableEntry> GetBossDrops(string boss)
+    {
+        return boss switch
+        {
+            "Transfigured Gems" => DropTables.TransfiguredGems,
+            _ => new List<DropTableEntry>()
+        };
+    }
+}

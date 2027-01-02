@@ -353,6 +353,9 @@ namespace SoloSelfTracking.Migrations
                     b.Property<bool>("EnableTimerSounds")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("EnableTransGem")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("EnableUbers")
                         .HasColumnType("INTEGER");
 
