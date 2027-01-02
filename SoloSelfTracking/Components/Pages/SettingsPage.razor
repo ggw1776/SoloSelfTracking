@@ -841,6 +841,27 @@
 <span class="setting-slider"></span>
 </label>
             </div>
+
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="EnableConfetti">
+                        Ming Mode
+                    </label>
+                    <p>
+                        Ming Mode
+                    </p>
+                </div>
+
+                <label class="setting-switch">
+                    <input id="MingMode"
+                           type="checkbox"
+                           checked="@StoredSettings.MingMode"
+                           @onchange="e => UpdateSetting(
+                               nameof(StoredSettings.MingMode), e)" />
+<span class="setting-slider"></span>
+</label>
+            </div>
         </div>
 
         <div class="settings-save-status">
@@ -868,185 +889,17 @@
 
     private async Task UpdateSetting(string settingName, ChangeEventArgs args)
     {
-        if (StoredSettings == null)
+        if (StoredSettings == null || args.Value is not bool value)
             return;
 
-        bool value = args.Value is bool enabled && enabled;
+        var property = typeof(Settings).GetProperty(settingName);
 
-        switch (settingName)
-        {
-            case nameof(StoredSettings.EnableLogReader):
-                StoredSettings.EnableLogReader = value;
-                break;
-            case nameof(StoredSettings.EnableTeleportScrollNotification):
-                StoredSettings.EnableTeleportScrollNotification = value;
-                break;
-            case nameof(StoredSettings.EnableAutomaticTimerStart):
-                StoredSettings.EnableAutomaticTimerStart = value;
-                break;
-            case nameof(StoredSettings.EnableShopMusic):
-                StoredSettings.EnableShopMusic = value;
-                break;
-            case nameof(StoredSettings.EnableMoralSupport):
-                StoredSettings.EnableMoralSupport = value;
-                break;
-            case nameof(StoredSettings.EnableAutoTabNavigation):
-                StoredSettings.EnableAutoTabNavigation = value;
-                break;
-            case nameof(StoredSettings.EnableAutoDeathCounter):
-                StoredSettings.EnableAutoDeathCounter = value;
-                break;
-            case nameof(StoredSettings.EnableAutoMapParse):
-                StoredSettings.EnableAutoMapParse = value;
-                break;
-            case nameof(StoredSettings.EnablePauseTimerOnEnterHideout):
-                StoredSettings.EnablePauseTimerOnEnterHideout = value;
-                break;
-            case nameof(StoredSettings.EnableFates):
-                StoredSettings.EnableFates = value;
-                break;
+        if (property == null ||
+            property.PropertyType != typeof(bool) ||
+            property.SetMethod?.IsPublic != true)
+            return;
 
-            case nameof(StoredSettings.EnableAnomaly):
-                StoredSettings.EnableAnomaly = value;
-                break;
-
-            case nameof(StoredSettings.EnableSimulacrum):
-                StoredSettings.EnableSimulacrum = value;
-                break;
-
-            case nameof(StoredSettings.EnableSanctum):
-                StoredSettings.EnableSanctum = value;
-                break;
-
-            case nameof(StoredSettings.EnableIncursion):
-                StoredSettings.EnableIncursion = value;
-                break;
-
-            case nameof(StoredSettings.EnableNightmares):
-                StoredSettings.EnableNightmares = value;
-                break;
-
-            case nameof(StoredSettings.EnableBosses):
-                StoredSettings.EnableBosses = value;
-                break;
-
-            case nameof(StoredSettings.EnableInviteBosses):
-                StoredSettings.EnableInviteBosses = value;
-                break;
-
-            case nameof(StoredSettings.EnableUbers):
-                StoredSettings.EnableUbers = value;
-                break;
-
-            case nameof(StoredSettings.EnableT0s):
-                StoredSettings.EnableT0s = value;
-                break;
-
-            case nameof(StoredSettings.EnableTimeline):
-                StoredSettings.EnableTimeline = value;
-                break;
-
-            case nameof(StoredSettings.EnableStash):
-                StoredSettings.EnableStash = value;
-                break;
-
-            case nameof(StoredSettings.EnableRegexDictionary):
-                StoredSettings.EnableRegexDictionary = value;
-                break;
-
-            case nameof(StoredSettings.EnableHeist):
-                StoredSettings.EnableHeist = value;
-                break;
-
-            case nameof(StoredSettings.EnableLab):
-                StoredSettings.EnableLab = value;
-                break;
-
-            case nameof(StoredSettings.EnableWombgifts):
-                StoredSettings.EnableWombgifts = value;
-                break;
-
-            case nameof(StoredSettings.EnableMappingStrats):
-                StoredSettings.EnableMappingStrats = value;
-                break;
-
-            case nameof(StoredSettings.EnableExpedition):
-                StoredSettings.EnableExpedition = value;
-                break;
-
-            case nameof(StoredSettings.EnableKingsmarchShipping):
-                StoredSettings.EnableKingsmarchShipping = value;
-                break;
-                
-            case nameof(StoredSettings.EnableKingsmarchMapping):
-                StoredSettings.EnableKingsmarchMapping = value;
-                break;
-            case nameof(StoredSettings.EnableWikiSearch):
-                StoredSettings.EnableWikiSearch = value;
-                break;
-            case nameof(StoredSettings.EnablePoeDbSearch):
-                StoredSettings.EnablePoeDbSearch = value;
-                break;
-            case nameof(StoredSettings.EnableBlight):
-                StoredSettings.EnableBlight = value;
-                break;
-            case nameof(StoredSettings.EnableHideOnSearch):
-                StoredSettings.EnableHideOnSearch = value;
-                break;
-            case nameof(StoredSettings.EnableSmartDisplay):
-                StoredSettings.EnableSmartDisplay = value;
-                break;
-            case nameof(StoredSettings.EnableTimerSounds):
-                StoredSettings.EnableTimerSounds = value;
-                break;
-            case nameof(StoredSettings.EnableLadder):
-                StoredSettings.EnableLadder = value;
-                break;
-            case nameof(StoredSettings.ShowZeroDrops):
-                StoredSettings.ShowZeroDrops = value;
-                break;
-            case nameof(StoredSettings.EnableLinkDirectory):
-                StoredSettings.EnableLinkDirectory = value;
-                break;
-            case nameof(StoredSettings.ShowReportedRate):
-                StoredSettings.ShowReportedRate = value;
-                break;
-            case nameof(StoredSettings.ShowExpectedDrops):
-                StoredSettings.ShowExpectedDrops = value;
-                break;
-            case nameof(StoredSettings.ShowOreInShipping):
-                StoredSettings.ShowOreInShipping = value;
-                break;
-            case nameof(StoredSettings.EnableSyndicate):
-                StoredSettings.EnableSyndicate = value;
-                break;
-            case nameof(StoredSettings.EnableConfetti):
-                StoredSettings.EnableConfetti = value;
-                break;
-            case nameof(StoredSettings.TrackUncollectedItems):
-                StoredSettings.TrackUncollectedItems = value;
-                break;
-            case nameof(StoredSettings.EnableVaults):
-                StoredSettings.EnableVaults = value;
-                break;
-            case nameof(StoredSettings.EnableLadderTiers):
-                StoredSettings.EnableLadderTiers = value;
-                break;
-            case nameof(StoredSettings.ShowAdvancedDropStatistics):
-                StoredSettings.ShowAdvancedDropStatistics = value;
-                break;
-            case nameof(StoredSettings.EnableDivCard):
-                StoredSettings.EnableDivCard = value;
-                break;
-            case nameof(StoredSettings.PlayTinkSounds):
-                StoredSettings.PlayTinkSounds = value;
-                break;
-            case nameof(StoredSettings.AutoCompleteOnePortalRuns):
-                StoredSettings.AutoCompleteOnePortalRuns = value;
-                break;
-            default:
-                return;
-        }
+        property.SetValue(StoredSettings, value);
 
         IsSaving = true;
         HasSaved = false;

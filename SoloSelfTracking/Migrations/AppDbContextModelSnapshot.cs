@@ -365,6 +365,9 @@ namespace SoloSelfTracking.Migrations
                     b.Property<bool>("EnableWombgifts")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("MingMode")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("PlayTinkSounds")
                         .HasColumnType("INTEGER");
 
