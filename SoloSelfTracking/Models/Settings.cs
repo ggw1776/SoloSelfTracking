@@ -19,14 +19,15 @@
         public bool EnableSmartDisplay{ get; set; } = false;
         public bool EnableTimerSounds { get; set; } = false;
         public bool ShowZeroDrops { get; set; } = false;
-        public bool ShowReportedRate { get; set; } = true;
-        public bool ShowExpectedDrops { get; set; } = true;
-        public bool ShowOreInShipping { get; set; } = true;
-        public bool EnableConfetti { get; set; } = true;
-        public bool EnableLadderTiers { get; set; } = true;
-        public bool ShowAdvancedDropStatistics { get; set; } = true;
-        public bool PlayTinkSounds { get; set; } = true;
-        public bool AutoCompleteOnePortalRuns { get; set; } = true;
+        public bool ShowReportedRate { get; set; } = false;
+        public bool ShowExpectedDrops { get; set; } = false;
+        public bool ShowOreInShipping { get; set; } = false;
+        public bool EnableConfetti { get; set; } = false;
+        public bool EnableLadderTiers { get; set; } = false;
+        public bool ShowAdvancedDropStatistics { get; set; } = false;
+        public bool PlayTinkSounds { get; set; } = false;
+        public bool AutoCompleteOnePortalRuns { get; set; } = false;
+        public bool MingMode { get; set; } = false;
 
         //pages
 
