@@ -124,6 +124,9 @@
 .bi-div-fill-nav-menu {
     background-image: url('../../img/card-random.svg');
 }
+.bi-trans-gem-fill-nav-menu {
+    background-image: url('../../img/fire-gem.svg');
+}
 
 .nav-item {
     font-size: 0.9rem;
